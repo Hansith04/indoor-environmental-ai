@@ -109,3 +109,7 @@ Groq GPT-OSS-120B chat with GROQ_API_KEY; NVIDIA Nemotron 3.5 Embed 1B (2048d) w
 Trusted structured request -> pinned development snapshot/stream -> bounded LangGraph plan -> latest/window and/or Chroma guideline retrieval -> deterministic evidence gate -> structured provenance and abstention. Offline token-hash smoke only; no hosted generation or free-form interpretation. See PHASE3A_AGENT.md; runtime acceptance pending.
 
 Phase 3A offline acceptance passed in user Codespaces transcript at 40fab2f: 34 tests, 66 replay graph invocations, no hosted requests. Phase 3B will integrate the selected semantic retriever and bounded LLM planning while preserving deterministic evidence gates.
+
+## Phase 3B.1 (authored, runtime pending)
+
+Groq bounded plan proposal -> unchanged Phase 3A LangGraph -> bound telemetry or lazy NVIDIA/Chroma semantic retrieval -> deterministic evidence gate -> constrained Groq canonical answer submission and exact citation validation. Generation runs after graph, never on abstention. Max two attempted requests per provider; no retries. See PHASE3B_AGENT.md.
