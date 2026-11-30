@@ -81,3 +81,7 @@ has been verified.
 ## 2026-11-30 — Hosted endpoint migration
 
 - User reported HTTP 410 at original embedding-first provider check; catalog confirms deprecated free endpoints. Revised to Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B; added independent stage checks, distinct credentials and updated setup. No successful authenticated request or research result yet.
+
+## 2026-11-30 — Environment troubleshooting
+
+- User verified sync to 84e40cd. Embedding check failed before API request at langchain_core import; virtual environment appears inactive. Reactivate existing environment and retry; no new model or scientific results.

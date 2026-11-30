@@ -53,6 +53,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: original NVIDIA embedding check HTTP 410; migrate to Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B. Verify independent --stage embeddings and --stage llm checks; then audit dataset/hardware before Phase 3. See MODEL_SELECTION.md for current setup. No successful authenticated results yet.
+Current next action: user synced to 84e40cd; embedding check failed before request with missing langchain_core, likely inactive venv. Activate .venv, verify Python/pip check and retry --stage embeddings. Then verify Groq --stage llm and audit dataset/hardware. No successful authenticated results yet.
 
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.

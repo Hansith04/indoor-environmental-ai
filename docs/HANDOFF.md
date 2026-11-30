@@ -94,9 +94,14 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Retain GPT-OSS-120B via Groq free plan; select NVIDIA Nemotron 3.5 Embed 1B (2048d) using existing key. Official references and scientific rationale in MODEL_SELECTION.md; both replacements conditional on access. No paid usage authorized. New code authored, not executed.
 - Dataset audit, hardware verification and MLflow remain pending. Phase 3 on hold. No experimental results.
 
+## Environment troubleshooting checkpoint (2026-11-30)
+
+- User terminal confirms clean tree and successful fast-forward from 23e14ce to 84e40cd. Embedding check failed at import with ModuleNotFoundError: langchain_core; prompt lacked (.venv), strongly indicating inactive virtual environment. No network request reached; replacement endpoint remains untested.
+- Reactivate existing .venv before retry; do not reinstall packages unless dependency diagnostics show a genuine issue. No model changes or research results.
+
 ## Exact next step
 
-Pull current main, activate venv, run python -m backend.app.ai.provider_check --stage embeddings using existing NVIDIA key; then create free Groq key, scope GROQ_API_KEY Codespaces secret, restart and run python -m backend.app.ai.provider_check --stage llm. Share safe outputs, never keys. Verify both gates, then dataset/hardware audit per PRE_PHASE3_VERIFICATION.md. Do not retry deprecated models.
+In Codespaces repository root, run `source .venv/bin/activate`, `python --version`, `python -m pip check`, then `python -m backend.app.ai.provider_check --stage embeddings`. Send safe output. Once verified, configure Groq secret and run independent LLM check; then dataset/hardware audit per PRE_PHASE3_VERIFICATION.md. No secrets in chat or paid services. Phase 3 remains on hold.
 
 ## Previous next step (superseded)
 
