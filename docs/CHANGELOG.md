@@ -49,3 +49,9 @@ has been verified.
 - User transcript confirms Python 3.14.2; langchain-core 1.8.5; langgraph 1.2.24; langchain-chroma 1.2.0; langchain-openai 1.8.5; chromadb 1.5.9.
 - Local pip freeze generated; grep screening returned no matches for direct URLs, editable or file references. Lock commit and remote verification pending.
 - Retain working Python environment; no new model or sensor results.
+
+## 2026-11-30 — Phase 1 closure / Phase 2 initial telemetry
+
+- Verified remote lock commit b204845a595354ad1ec5dd6d42b58c8213eb6e66 with 109 pinned package entries; fresh reconstruction untested.
+- Added provenance-aware SQLite observation contract, validated ingestion and bounded read-only latest/window tools, plus 16 synthetic test cases.
+- Local Python 3.13.5: 16 passed in 0.10s. Codespaces full regression pending; no scientific performance or real sensor data.

@@ -16,6 +16,7 @@ Before beginning, read:
 - docs/CHANGELOG.md
 - docs/NEXT_CHAT_PROMPT.md
 - docs/PHASE1_SETUP.md
+- docs/PHASE2_TELEMETRY.md
 
 Treat the repository as our canonical project record.
 
@@ -50,4 +51,4 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: exact Python 3.14.2 and core package versions recorded, local freeze and reference-pattern screen completed. Verify pushed dependency lock, then begin Phase 2 provenance-aware telemetry and read-only analytical tools. No LLM generation or scientific evaluation yet.
+Current next action: Phase 1 closed, Phase 2 telemetry implementation locally passed 16 tests on Python 3.13.5. Pull main and run full Codespaces tests (expected 20); verify actual output before closing Phase 2. Then integrate bounded telemetry tools with LangGraph/RAG and evidence sufficiency checks. No live data, LLM results or research evaluation yet.

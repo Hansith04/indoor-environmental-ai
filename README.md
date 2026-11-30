@@ -35,8 +35,6 @@ missing pollutant measurements with invented values.
 
 ## Current status
 
-Phase 1 guideline retrieval and LangGraph CLI smoke-tested in Codespaces:
-4 infrastructure tests passed, dependency check clean, expected guideline IDs retrieved.
-Python 3.14.2 and key package versions recorded; local freeze generated.
-See [Phase 1 setup](docs/PHASE1_SETUP.md). Remote lock commit, model generation,
-hardware and research results remain pending. Revised scope requires supervisor approval.
+Phase 1 closed: 4 infrastructure tests passed in Codespaces and 109 pinned dependency entries verified remotely. Python 3.14.2 recorded; clean reconstruction untested.
+Phase 2 initial SQLite telemetry and deterministic evidence tools implemented: 16 synthetic tests passed locally on Python 3.13.5; full Codespaces regression pending.
+See [Phase 1 setup](docs/PHASE1_SETUP.md) and [Phase 2 telemetry](docs/PHASE2_TELEMETRY.md). Agent integration, real hardware, model generation and research results remain pending. Revised scope requires supervisor approval.

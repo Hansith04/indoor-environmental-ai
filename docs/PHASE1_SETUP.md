@@ -54,3 +54,7 @@ Runtime smoke gate passed. Exact Python version, inspected dependency freeze and
 
 Python 3.14.2; langchain-core 1.8.5; langgraph 1.2.24; langchain-chroma 1.2.0; langchain-openai 1.8.5; chromadb 1.5.9.
 User-generated `backend/requirements.lock.txt` has no matches for the grep screening pattern `@|://|^-e|file:`. Review the file and commit from Codespaces; remote verification pending. Python 3.14.2 supersedes the initial version recommendation for this particular tested environment. Fresh installation from the lock has not been tested.
+
+## Phase 1 closure
+
+Remote dependency lock verified at b204845a595354ad1ec5dd6d42b58c8213eb6e66: 109 pinned entries, core versions match prior transcript. Fresh reconstruction untested. Use existing Codespaces venv for Phase 2; for a future fresh environment use Python 3.14.2 and install backend/requirements.lock.txt then rerun checks.

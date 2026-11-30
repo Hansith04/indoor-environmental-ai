@@ -91,3 +91,7 @@ Citation membership check rejects unknown IDs; not a factual entailment check. N
 agent tool planning, API, UI, alerting or persistent semantic index implemented in this step.
 Default hash embeddings are an offline test double. OpenAI chat and embedding adapter requires
 explicit model configuration and authorization; model selection is still pending.
+
+## Phase 2 initial implementation
+
+Trusted Python Observation -> validated batch ingest -> SQLite -> stream-bound read-only EvidenceTools.latest/window. UTC observation/ingestion timestamps, explicit provenance/run/quality, snapshot cutoff, null missing values, strict complete-window summaries. Agent integration, authenticated ingestion, immutable dataset snapshots and alerting pending. See PHASE2_TELEMETRY.md.

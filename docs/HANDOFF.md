@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Phase 1 — runtime and version checks passed; local dependency lock awaiting commit
+Current phase: Phase 2 — telemetry infrastructure implemented and locally unit-tested; Codespaces regression pending
 
 ## Verified progress
 
@@ -52,7 +52,19 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Retain Python 3.14.2 for this verified environment; do not change working dependencies merely for the earlier deprecation warnings.
 - Lock file is not yet committed or available to GitHub connector; full environment reconstruction has not been tested.
 
+## Phase 1 closure and Phase 2 checkpoint (2026-11-30)
+
+- Remote dependency lock commit b204845a595354ad1ec5dd6d42b58c8213eb6e66 verified. Lock contains 109 pinned entries, core versions match prior transcript, no direct URL/editable patterns. Phase 1 checkpoint closed; clean reconstruction still untested.
+- Added backend/app/telemetry/store.py and backend/tests/test_telemetry.py; contract, limitations and acceptance gate in docs/PHASE2_TELEMETRY.md. No new dependencies.
+- Local isolated Python 3.13.5: 16 synthetic telemetry tests passed in 0.10s; code/test blob hashes recorded in Phase 2 document. Full suite in Codespaces Python 3.14.2 pending. No live measurements or model evaluation.
+- Provenance and timestamp validation, SQLite batch ingestion, read-only latest and complete-window summaries implemented. Missing/invalid/stale values withheld. Strict window is a prototype policy, not a compliance test. LLM tools not wired yet.
+- Blockers remain: actual sensors, safe PM connector, documented public dataset/license, model/embedding provider approval, supervisor approval, prior ML/MLflow audit. No costs incurred by this step.
+
 ## Exact next step
+
+Open Codespaces in active .venv, check git status, pull --ff-only if clean, run python -m pip check and python -m pytest -q backend/tests. Expected 20 cases, verify actual result before marking Phase 2 complete. Then wire bound telemetry evidence and RAG into controlled LangGraph workflow; distinguish unsupported room claims from guideline answers, preserve provenance and test abstention. Confirm model access/budget, and select verified public dataset for matched baseline evaluation. Deadline 2026-12-01 23:59 Asia/Colombo.
+
+## Earlier exact next step (historical)
 
 1. In Codespaces, review `backend/requirements.lock.txt` (ordinary name==version entries, no secrets), stage only that file, commit and push. Pull current remote main with `git pull --rebase origin main` after local commit if needed; report `git log -1 --oneline`, `git status` and successful push. Do not force push.
 2. Verify remote lock commit and close Phase 1 reproducibility checkpoint (clean reinstall still untested).

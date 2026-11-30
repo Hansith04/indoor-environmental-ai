@@ -78,3 +78,17 @@ Provenance: user-provided Codespaces transcript, 2026-11-30. No independent reru
 - Observed (user Codespaces transcript): Python 3.14.2; langchain-core 1.8.5; langgraph 1.2.24; langchain-chroma 1.2.0; langchain-openai 1.8.5; chromadb 1.5.9.
 - PASS: exact core versions recorded; local freeze command completed and reference-pattern screen returned no matches.
 - CONDITIONAL: full dependency lock not yet inspected remotely or committed; clean-environment reconstruction untested. Retain verified Python 3.14.2 despite nonfatal deprecations; document platform limitations. No new scientific performance evidence.
+
+## 2026-11-30 — Phase 2 telemetry checkpoint
+
+| Decision | Rationale and acceptance | Verdict |
+|---|---|---|
+| Dependency lock | Remote 109 pinned entries, exact core versions match transcript; fresh reconstruction untested | PASS for repository checkpoint |
+| SQLite vs vector retrieval for measurements | Bound SQL and explicit units/timestamps; deterministic numeric tests | PASS for local infrastructure |
+| Explicit provenance and snapshot cutoff | Prevent source mixing and future leakage; tested simulated live cutoff, synthetic stream | PASS for tested cases; real source provenance and frozen dataset pending |
+| Null missing/stale/invalid evidence | Avoid invented values; unit tests cover missing and stale paths | PASS for tested cases |
+| Strict 100% regular window | EPA QA guidance motivates completeness; exact-grid policy deliberately conservative, not a regulatory requirement | CONDITIONAL for real data; PASS for tested synthetic cases |
+| 300-second freshness default | Engineering placeholder; tune by validated cadence and use case | CONDITIONAL |
+| Treat arithmetic sample mean as proof of safety or compliance | Requires validated sampling/averaging and applicable guidance | FAIL |
+
+Observed: 16 local synthetic-fixture tests passed in 0.10s on Python 3.13.5. Full Codespaces regression on locked environment pending. No actual sensor accuracy, measurements, LLM generation or scientific comparison. See PHASE2_TELEMETRY.md for implementation sources and limitations.
