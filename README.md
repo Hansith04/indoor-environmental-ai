@@ -41,6 +41,6 @@ See [Phase 1 setup](docs/PHASE1_SETUP.md) and [Phase 2 telemetry](docs/PHASE2_TE
 
 Pre-Phase 3 original NVIDIA model selection was superseded after HTTP 410; see [model selection](docs/MODEL_SELECTION.md). Supervisor approval reported by user; actual results still require verification.
 
-Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](docs/PRE_PHASE3_VERIFICATION.md). Dataset metadata verified; original CSV and hardware tests pending.
+Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](docs/PRE_PHASE3_VERIFICATION.md). Original CSV integrity and advanced temporal audit passed in user Codespaces output; five-minute grid verified, no complete UTC calendar days. Replay window feasibility and hardware tests pending.
 
 **Current provider update:** original NVIDIA endpoints deprecated (HTTP 410); revised selection is Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B. Both independent smoke gates passed in user Codespaces transcripts on 2026-11-30; dataset and hardware gates remain pending. Follow current [model selection](docs/MODEL_SELECTION.md), not historical setup.

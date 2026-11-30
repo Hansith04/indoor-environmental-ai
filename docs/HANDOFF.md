@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Pre-Phase 3 — provider and preliminary dataset gates passed; temporal/quality audit and hardware pathway pending
+Current phase: Pre-Phase 3 — both providers and advanced dataset audit passed; replay window feasibility and hardware pending
 
 ## Verified progress
 
@@ -132,9 +132,21 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Remote main verified at 55e5fe278e257d572e0b569f2852d3b9b217b4ca; tree contains the quality script but no advanced audit output. Reattempted original Zenodo file access from assistant execution environment; curl error 6, could not resolve zenodo.org. No new CSV data or audit results accessed. Prior provider and preliminary audit results unchanged.
 - Exact next action remains user execution in existing Codespace. Optional local evidence capture: `python scripts/audit_urbino_quality.py > data/processed/urbino_quality_audit.json && cat data/processed/urbino_quality_audit.json`. This path is ignored by Git; user can share JSON or upload it to chat. Do not mark audit pass or freeze replay before reviewing output. No new implementation or scientific claims. Hardware/MLflow checks remain pending.
 
+## Urbino advanced quality audit checkpoint (2026-11-30)
+
+User Codespaces output of `python scripts/audit_urbino_quality.py` (2026-11-30 project session) matches prior SHA256 and MD5 for all files; 269115 unique observations, 316224 expected 5-minute slots, 47109 missing. All observed UTC instants in (2024-01-01,2025-01-01], on-grid, no invalid/naive timestamps, duplicates, conflicts or out-of-order flags. All rooms have modal delta 300s and zero complete UTC calendar days. No PM2.5>PM10, negative or above-cap flags reported (zero flags omitted by script). Local HEAD not included in transcript; no independent real CSV rerun. Audit execution PASS; suitability CONDITIONAL.
+
+| Room | Rows | Missing 5m slots | Coverage | 300s deltas | 600s deltas | Max gap (s) | PM equal | CO2 at cap | PM10 at cap | Noise zero |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Olivetti | 91178 | 14230 | 86.50% | 83903 | 7180 | 529800 | 70721 | 0 | 1 | 54572 |
+| Turing | 87826 | 17582 | 83.32% | 80121 | 7568 | 422100 | 70876 | 35 | 0 | 0 |
+| Von Neumann | 90111 | 15297 | 85.49% | 82241 | 7715 | 355200 | 73461 | 0 | 0 | 0 |
+
+Retain strict exact-grid completeness for numerical tools; 12/96/288 valid observations for 1h/8h/24h (one observation for a timestamp, not a proven 5-minute average). Calendar-day failure does not prove rolling-window failure. New window profiler counts overlapping and disjoint possible rolling windows, per metric and jointly across five channels, and longest runs. Conservative proposed quality screen: at/above publisher cap in affected metric is suspect; negative non-temperature, impossible RH or below absolute-zero temperature invalid; PM2.5>PM10 flags both PM channels; equality alone not invalid. No noise or illuminance in core replay. Do not resample/interpolate, lower completeness, or use an hourly mean to answer a 24h guideline. Shorter summaries are descriptive only; aggregation/measurement uncertainty and geographic transfer remain limitations. Profile examples are development candidates, not frozen held-out cases; overlapping counts not independent. If 24h windows absent, assess appropriate abstention, not fabricated mean; if present, still validate aggregation and applicability before guideline comparison. Separate full/reduced replay stores and held-out labels; avoid leakage and keep conditions matched. Hardware/MLflow/noise scope pending.
+
 ## Exact next step
 
-Pull main if clean, activate existing .venv, run `python scripts/audit_urbino_quality.py` from repository root and share JSON. New standard-library audit is authored but not runtime-tested; verifies publisher checksums, profiles timestamps/order/duplicates/cadence/5m grid gaps and complete UTC days, capped values, negative values and PM fraction ordering without modifying source files. Assess actual cadence, data quality and candidate replay windows before selecting snapshot; explicitly separate historical data from local live sensing. Confirm hardware inventory, noise scope and MLflow; no power to damaged PMS7003. Phase 3 remains on hold.
+In existing Codespace, pull main if clean, activate .venv, run `python scripts/profile_urbino_windows.py --self-test` then `python scripts/profile_urbino_windows.py > data/processed/urbino_window_profile.json && cat data/processed/urbino_window_profile.json`. Share outputs; script authored not executed by assistant. Inspect candidate counts and select/freeze matched replay windows, then implement SQLite ingestion and mask isolation. Confirm hardware pathway and MLflow before Phase 3; no power to damaged PMS7003. No new paid services.
 
 ## Previous next step (superseded)
 
