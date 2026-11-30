@@ -1,0 +1,7 @@
+# Phase 1 compatibility ranges; freeze resolved versions after Codespaces verification.
+langchain-core>=1,<2
+langgraph>=1,<2
+langchain-chroma>=1,<2
+langchain-openai>=1,<2
+python-dotenv>=1,<2
+pytest>=8,<10

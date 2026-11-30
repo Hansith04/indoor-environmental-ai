@@ -84,3 +84,13 @@ scope unless justified, validated and approved.
 2026-12-01 at 23:59 Asia/Colombo.
 
 Prioritize a scientifically evaluated AI prototype.
+
+## Phase 1 refinement — 2026-11-30
+
+Prior indoor Agentic RAG and IAQ GraphRAG are documented in LITERATURE_AND_PROTOCOL.md.
+The contribution hypothesis is a controlled evaluation of evidence sufficiency,
+appropriate abstention and supported assessment coverage when measurements are
+withheld, not the invention of environmental RAG. Local lecture hall framing and
+novelty remain provisional; no supervisor approval or experiment results recorded.
+Noise was in the original scope; current sensor availability and revised exclusion
+must be confirmed with the supervisor. Prior CO2 forecasting and MLflow status unresolved.

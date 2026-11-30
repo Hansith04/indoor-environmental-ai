@@ -82,3 +82,12 @@ Keep secrets server-side.
 
 LLM provider, model versions, sampling interval and
 hosting remain pending decisions.
+
+## Phase 1 initial implementation
+
+Guideline-only CLI -> LangGraph retrieval -> Chroma in-memory corpus of four curated
+source-labelled records -> conditional evidence-only output or optional structured LLM output.
+Citation membership check rejects unknown IDs; not a factual entailment check. No telemetry,
+agent tool planning, API, UI, alerting or persistent semantic index implemented in this step.
+Default hash embeddings are an offline test double. OpenAI chat and embedding adapter requires
+explicit model configuration and authorization; model selection is still pending.

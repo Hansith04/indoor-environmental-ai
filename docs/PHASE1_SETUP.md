@@ -1,0 +1,45 @@
+# Phase 1 environment and acceptance gate (2026-11-30)
+
+Python 3.11 or 3.12 recommended (Codespaces); no additional service purchase.
+From a clean repository root:
+
+```bash
+git pull --ff-only origin main
+python3 --version
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r backend/requirements.txt
+python -m pip check
+python -m pytest -q backend/tests
+python -m backend.app.ai.phase1 "What is the Sri Lankan office PM2.5 24-hour guideline?"
+python -m pip freeze > backend/requirements.lock.txt
+```
+
+Do not commit the lock until install and tests succeed; review it for local paths.
+Report exact versions, test output, evidence IDs and commit hash. No credentials required.
+The smoke embedding is deterministic token hashing; it is not a semantic embedding model
+and no answer is generated. A Chroma collection is rebuilt in memory each invocation.
+The four source-labelled snippets are curated paraphrases, not full document ingestion.
+
+Optional paid generation: only after user approves provider and budget, set Codespaces
+secrets or ignored root .env: LLM_PROVIDER=openai, LLM_MODEL, EMBEDDING_MODEL and
+OPENAI_API_KEY. Choose accessible model IDs explicitly; no default paid model.
+Run the same module with --generate only when authorized. This sends guideline snippets
+and question to the configured provider. Keep actual telemetry out of this path.
+Record exact provider/model IDs, resolved package versions, latency and usage in later
+evaluation. An API key is not included in a ChatGPT subscription. No API calls performed
+in this session. Local semantic embeddings or an accessible alternative provider can
+replace this adapter if budget/access prevents paid use; match models across A/B/C.
+
+Official implementation references:
+- https://docs.langchain.com/oss/python/langgraph/graph-api
+- https://docs.langchain.com/oss/python/integrations/vectorstores/chroma
+- https://docs.langchain.com/oss/python/integrations/chat/openai
+
+Acceptance gate: pip check succeeds; all infrastructure tests pass; expected source ID
+and page appear in smoke output; no fabricated room values; record resolved versions.
+Optional generation requires an actual successful provider request and human inspection.
+Citation allow-list checks existence, not entailment. Retrieval relevance, injection
+resistance and claims still need evaluation; no automatic safety or compliance verdict.
+This conditional graph is infrastructure, not yet a full tool-selecting agent. Next build
+read-only telemetry tools and bounded agent planning/checks, then matched baselines.

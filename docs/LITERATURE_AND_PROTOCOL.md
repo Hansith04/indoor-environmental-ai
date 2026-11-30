@@ -146,3 +146,42 @@ before retaining either model.
 
 Neither is required for the core RAG experiment.
 Confirm MLflow requirements with the supervisor.
+
+## Phase 1 targeted verification — 2026-11-30
+
+Not a systematic review; source-level verification is scoped to claims below.
+
+| Source and verification | Method and relevance | Limitation for our study |
+|---|---|---|
+| Lewis et al. (2020), NeurIPS 33, publisher abstract checked (link above) | Retrieval plus parametric generation motivates RAG | Not an indoor monitoring or missing-sensor evaluation |
+| Es et al. (2024), RAGAs, ACL abstract checked | Separates context relevance, faithfulness and generation quality | Automated metrics are supplementary, not ground truth |
+| Saad-Falcon et al. (2024), ARES, ACL abstract checked | Learned judges with human annotations for statistical correction | Do not transfer its reported accuracy to our pilot |
+| Peffers, Tuunanen, Rothenberger and Chatterjee (2007), JMIS 24(3), 45–77, publisher abstract checked: https://www.jmis-web.org/articles/765 | Design science artifact development and evaluation | Does not establish empirical performance of this artifact |
+| Arslan, Munawar, Mahdjoubi and Manu (2025), Energy & Buildings 347, 116276, DOI 10.1016/j.enbuild.2025.116276; abstract and Table 3 extracted from https://uwe-repository.worktribe.com/OutputFile/14817738 | ThermalComfortBot combines BIM, sensor and external data; authors report 94% vs 82% accuracy for agentic vs standard RAG with Llama 3.1 | Different thermal comfort context and evaluation; no transfer of metrics or claim of first indoor Agentic RAG. PDF screenshot access returned 403; text available |
+| Mountzouris, Protopsaltis and Gialelis (2026), Air 4(1), 6, DOI 10.3390/air4010006; publisher abstract checked | GraphRAG with IAQ knowledge graph, evaluates retrieval and generated answers | Different architecture and setting; no claim that missing-sensor handling is absent across all literature |
+| Sri Lanka Ministry of Environment (2022), Guidelines for Indoor Air Quality in Sri Lanka, p.9, Table 2; official PDF text and screenshot checked | Interim office/public-place PM2.5 50 µg/m³ (24 h); PM10 100 (24 h), 200 (8 h) | Not household Table 1; lecture hall applicability to confirm; no instantaneous comparisons |
+| WHO (2021), Global Air Quality Guidelines; publication page and WHO pollutant table checked: https://www.who.int/teams/environment-climate-change-and-health/air-quality-and-health/health-impacts/types-of-pollutants | PM2.5 5 annual/15 24h; PM10 15 annual/45 24h, µg/m³ | Health guidance, not a guarantee of safety; full percentile convention and table footnotes must be verified before compliance rules |
+
+Only the four source-labelled guideline paraphrases in knowledge_base/seed_guidelines.json
+are in the initial retrieval corpus. No paper full-text corpus is claimed.
+CO (carbon monoxide) must not be confused with CO2. Neither WHO PM guidance nor the
+Sri Lanka Table 2 provides a CO2 threshold. No temperature, humidity, noise or lux
+threshold has been approved yet. Verify appropriate standards and applicability first.
+Never substitute point readings for an averaging window.
+
+### Pilot operationalization (proposed, no results)
+
+Use matched question/data snapshots, identical model, corpus (B/C), deterministic tools,
+generation settings and question order across A/B/C; A receives no guideline corpus.
+C adds bounded tool selection and evidence-sufficiency gates. Record tool calls and evidence IDs.
+Use fixed evaluation time for replay and explicit provenance. Select an indoor public dataset
+with verified license, units, timestamp cadence and measured pollutants before masking;
+if no common dataset is secured, disclose reduced scope rather than manufacture completeness.
+Hold out complete-case labels and never expose masked values to evaluated systems.
+Score numerical answers against deterministic references with unit/window checks;
+citation correctness requires source content supporting the claim, not only valid ID.
+Report correct abstentions among unanswerable questions and supported answers among answerable
+questions separately. Review each case and report paired differences with denominators;
+30 questions are exploratory. If fewer completed, report actual count and missing cases.
+Any performance claims require supervisor review and documented outputs. MLflow requirement
+and pre-existing model evidence remain unresolved.

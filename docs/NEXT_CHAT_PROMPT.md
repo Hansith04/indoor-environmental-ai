@@ -1,7 +1,7 @@
 Continue my Agentic RAG indoor environmental monitoring
 research project.
 
-Repository: [INSERT GITHUB REPOSITORY URL]
+Repository: https://github.com/Hansith04/indoor-environmental-ai
 
 Before beginning, read:
 
@@ -15,6 +15,7 @@ Before beginning, read:
 - docs/HANDOFF.md
 - docs/CHANGELOG.md
 - docs/NEXT_CHAT_PROMPT.md
+- docs/PHASE1_SETUP.md
 
 Treat the repository as our canonical project record.
 
@@ -48,3 +49,5 @@ After EVERY project response:
 
 Do not drift from the research scope or purchase
 unnecessary services.
+
+Current next action: verify Phase 1 environment and guideline CLI in Codespaces using docs/PHASE1_SETUP.md. Do not mark tests or generation as passed without actual output.

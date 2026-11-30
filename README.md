@@ -35,6 +35,7 @@ missing pollutant measurements with invented values.
 
 ## Current status
 
-Documentation scaffold only. No application, hardware
-or model results verified. Revised research scope
-requires supervisor approval.
+Phase 1 initial guideline retrieval and LangGraph CLI scaffold authored.
+See [Phase 1 setup](docs/PHASE1_SETUP.md). Dependency installation,
+runtime tests, model generation, hardware and research results remain
+unverified. Revised scope requires supervisor approval.

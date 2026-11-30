@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Phase 1 — Scientific Foundation and AI Environment Setup (not started)
+Current phase: Phase 1 — Scientific Foundation and AI Environment Setup (initial code authored; runtime verification pending)
 
 ## Verified progress
 
@@ -25,7 +25,26 @@ Current phase: Phase 1 — Scientific Foundation and AI Environment Setup (not s
 
 Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, SQLite and dynamic ESP32 telemetry via a local bridge or authenticated HTTP. These are design choices, not implemented components. LLM and embedding provider selection pending.
 
-## Exact next step
+## Phase 1 session checkpoint (2026-11-30)
+
+- Remote main audited at 2e1e9dbb2a227c281de6ea51d9db9c6438feb313; README, AGENTS and all eight existing docs read. No previous implementation in remote tree.
+- Targeted literature and SL 2022 Table 2 / WHO 2021 values checked; related work rules out a first-ever Agentic RAG claim. Scope and novelty remain provisional.
+- Authored backend/requirements.txt, backend/app/retrieval/seed.py, backend/app/ai/phase1.py, backend/tests/test_phase1.py, knowledge_base/seed_guidelines.json and docs/PHASE1_SETUP.md.
+- Default smoke path uses token hashing, in-memory Chroma and conditional LangGraph routing, without LLM generation. Optional paid path requires explicit provider/model credentials and approval; no API usage incurred.
+- Runtime verification not performed: current execution environment lacks LangGraph, LangChain and Chroma; Codespaces installation/test output pending. Four tests authored, none executed. No measurements, experiments, model performance or full agent implementation verified.
+- Remaining blockers: supervisor approval; public dataset and license; real sensor checks and safe PMS connector; noise scope; model provider/budget; prior ML and MLflow audit. Deadline remains Dec 1 23:59.
+- Commit identifier: use git log -1 for this checkpoint's actual commit SHA (a commit cannot contain its own hash).
+
+## Exact next step (supersedes original Phase 1 sequence)
+
+Open Codespaces at the research repo, inspect git status, then follow docs/PHASE1_SETUP.md if clean.
+Run dependency install, pip check, all four tests, and guideline CLI smoke. Send exact output
+and resolved versions; commit the lock only after verified install. Fix failures before moving on.
+Then implement bounded read-only telemetry tools and agent evidence checks, choose an accessible
+model within approved budget, and evaluate matched baselines. No optional frontend/forecasting
+work ahead of this gate.
+
+## Original Phase 1 sequence (historical)
 
 1. Synchronize Codespaces with remote main (check git status, then git pull --ff-only origin main if clean).
 2. Read README.md, AGENTS.md and all reference documents in docs/.

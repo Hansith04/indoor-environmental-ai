@@ -1,0 +1,30 @@
+[
+  {
+    "id": "SL2022-T2-PM25",
+    "title": "Sri Lanka Ministry of Environment (2022), Guidelines for Indoor Air Quality in Sri Lanka",
+    "url": "https://eohfs.health.gov.lk/environmental/images/2022/IAQ_Guidelines_2022.pdf",
+    "locator": "p. 9, section 8.2, Table 2",
+    "text": "For offices and public places, the interim Sri Lankan PM2.5 guideline is 50 micrograms per cubic metre (µg/m³) as a 24-hour mean."
+  },
+  {
+    "id": "SL2022-T2-PM10",
+    "title": "Sri Lanka Ministry of Environment (2022), Guidelines for Indoor Air Quality in Sri Lanka",
+    "url": "https://eohfs.health.gov.lk/environmental/images/2022/IAQ_Guidelines_2022.pdf",
+    "locator": "p. 9, section 8.2, Table 2",
+    "text": "For offices and public places, Sri Lankan interim PM10 guidance is 100 µg/m³ for 24 hours and 200 µg/m³ for 8 hours."
+  },
+  {
+    "id": "WHO2021-PM25",
+    "title": "WHO (2021), Global Air Quality Guidelines",
+    "url": "https://www.who.int/publications/i/item/9789240034228",
+    "locator": "WHO pollutant summary table: https://www.who.int/teams/environment-climate-change-and-health/air-quality-and-health/health-impacts/types-of-pollutants",
+    "text": "WHO PM2.5 health-based guideline levels: annual mean 5 µg/m³; 24-hour mean 15 µg/m³."
+  },
+  {
+    "id": "WHO2021-PM10",
+    "title": "WHO (2021), Global Air Quality Guidelines",
+    "url": "https://www.who.int/publications/i/item/9789240034228",
+    "locator": "WHO pollutant summary table: https://www.who.int/teams/environment-climate-change-and-health/air-quality-and-health/health-impacts/types-of-pollutants",
+    "text": "WHO PM10 health-based guideline levels: annual mean 15 µg/m³; 24-hour mean 45 µg/m³."
+  }
+]
