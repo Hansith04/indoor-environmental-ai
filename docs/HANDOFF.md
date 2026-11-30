@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Pre-Phase 3 — development replay gate passed; hardware and academic requirements pending
+Current phase: Phase 3A software-only integration next — hardware verification deferred; academic clarification pending
 
 ## Verified progress
 
@@ -156,9 +156,15 @@ User Codespaces transcript confirms clean tree before fast-forward 4e003ea to a3
 
 Both provider gates and development replay passed. Separate DB files are not process isolation; agent must bind trusted condition/stream and not expose raw file paths, arbitrary SQL or other DB. Preserve snapshot; do not recreate to claim same hash. Held-out and natural gap cases pending. 
 
+## Hardware inventory and sequencing checkpoint (2026-11-30)
+
+User reports ESP32, DHT22, BH1750, USB data cable, breadboard and jumper wires available; PMS7003 and noise sensor unavailable or unconfirmed. CO2 sensor previously unavailable. User cannot send photos now. Inventory self-reported, exact model/pinout and functioning not verified. Do not wire or power the damaged PMS7003. Photos/labels and staged local USB/sensor verification deferred. No new live measurements. Hardware verification remains pending, not waived.
+
+Sequencing decision: allow Phase 3A software-only bounded LangGraph integration with the already verified development replay stores while hardware pathway is documented but physical checks deferred. This is not a scope change or hardware acceptance. Do not claim full system/live deployment or scientific accuracy. MLflow applicability and noise scope still need supervisor clarification in parallel; no extra predictive model solely for MLflow. No paid services or new model selections authorized.
+
 ## Exact next step
 
-User to confirm physical inventory with clear photos of both sides of ESP32 board (module/board labels), DHT22 and BH1750 modules and their pin labels, available USB data cable, breadboard/jumpers, and any noise module; show PMS7003 connector damage only while disconnected. No wiring or power to damaged PMS7003. Then identify exact board/modules and verify ESP32 locally via USB/serial, one sensor at a time with verified datasheets. Confirm MLflow course requirement and noise scope with supervisor. If hardware cannot be verified, document explicit limitation and agreed pathway before Phase 3; do not fabricate live readings. Development replay already passed; do not rerun importer against existing snapshot (refuses overwrite). Phase 3 bounded LangGraph integration follows the remaining prerequisite documentation; actual held-out data and gold labels still pending.
+Begin Phase 3A software-only: inspect phase1.py, provider_check.py, retrieval seed and telemetry store; design and implement bounded LangGraph workflow with trusted manifest/condition/stream binding, allow-listed latest/window tools, guideline retrieval, explicit evidence provenance and deterministic abstention. Use injected test doubles first, verify synthetic regression and actual development replay integration before hosted generation; no access to raw CSV/full DB from reduced context. Preserve existing replay snapshot. In parallel confirm hardware photos/labels when available and MLflow/noise requirements; formal held-out cases and actual live sensing still pending.
 
 ## Previous next step (superseded)
 
