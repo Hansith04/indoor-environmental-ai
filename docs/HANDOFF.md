@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Pre-Phase 3 — both provider gates passed; dataset and hardware gates pending
+Current phase: Pre-Phase 3 — provider and preliminary dataset gates passed; temporal/quality audit and hardware pathway pending
 
 ## Verified progress
 
@@ -115,9 +115,15 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - User Codespaces transcript (2026-11-30) confirms clean tree before fast-forward from 4d1c473 to 91e645b, active .venv, GROQ_API_KEY presence True. `python -m backend.app.ai.provider_check --stage llm`: PASS. Both requested and returned model openai/gpt-oss-120b. First request auto tool choice: finish_reason tool_calls, 0.495 s, 152 prompt + 28 completion = 180 tokens (8 reasoning tokens reported); expected get_test_marker with empty arguments passed. Second request tool_choice none: finish_reason stop, 0.235 s, 180 prompt + 21 completion = 201 tokens; marker roundtrip passed. Sum of two request latencies 0.730 s, 381 total tokens (332 prompt, 49 completion). Script supplies fixed harmless marker, not a real telemetry tool. Raw API smoke, not LangGraph integration, full application latency, held-out accuracy or scientific results. No independent rerun; account quota, billing and repeatability not verified.
 - Both provider smoke gates now PASS based on user transcripts. Retain selected models for integration; formal experimental settings and corpus freeze pending. No new measurements or paid services authorized.
 
+## Urbino preliminary dataset checkpoint (2026-11-30)
+
+- User Codespaces transcript (2026-11-30): all three original CSV downloads completed; raw directory ignored; preliminary audit passed all publisher MD5 checks, 269115 rows total (Olivetti 91178, Turing 87826, Von Neumann 90111), zero malformed rows and zero lexical missing tokens, six finite numeric channels per row. Columns timestamp, co2, humidity, noise, pm10, pm2.5, temperature. First/last records 2024-01-01T00:05:00Z and 2025-01-01T00:00:00Z in all files; full timestamp audit pending. SHA256: olivetti 7fa8aeb35e36da38b4591178510c856cdfacc05f913fb240c91d92903ff74e23; turing db703db04b098301ecd9455f2ebffcda1b79f4c9aff1bafe01d52d5bec5fe430; von_neumann 452dd54f190c61fceeb6e347314acdaac72ddf9df4fbce48dcd17cb977733a3c. No illuminance. Local HEAD not supplied; assistant did not access CSV bytes.
+- Publisher Zenodo https://zenodo.org/records/17487080 states ten-minute cadence, but linked author notebooks at https://github.com/IoTUniurb/classroom_dataset_scripts/tree/455d30bcf824c3c03cf813a35a59d4822c8b088a reference 5m InfluxDB exports, pivot by timestamp, clip CO2 5000, RH 90, both PM 1000 and temperature 50, and their saved outputs match row counts and extrema in user audit. process.ipynb labels CO2 ppm, temperature degC, RH %, PM ug/m3, noise RMS dBFS. Units documented; calibration and aggregation semantics unverified. Noise label is not dBA; recommend exclude from quantitative replay pending scope confirmation. No interpolation; authors interpolate hourly plots but do not use those as evidence. Turing CO2 reaches 5000, Olivetti PM10 reaches 1000; flag equality to documented caps, not proof all such values are clipped. 2024 leap year gives 105408 five-minute or 52704 ten-minute interval-ending slots; actual cadence/gaps/duplicates remain unknown.
+- New quality audit script authored, not executed. No dataset suitability or experimental results claimed.
+
 ## Exact next step
 
-Audit official Urbino dataset v1.0 (DOI 10.5281/zenodo.17487080) per PRE_PHASE3_VERIFICATION.md. In clean Codespaces repo pull main, activate existing .venv, verify raw directory is ignored, download the three original CSV files and run `python scripts/audit_urbino.py`; share audit JSON or exact error. Do not commit raw files. Review checksums/schema/units/timezone/cadence/missingness before selecting a replay snapshot. Then document safe hardware pathway, confirm noise scope and MLflow; Phase 3 on hold until remaining gates documented. Do not power damaged PMS7003.
+Pull main if clean, activate existing .venv, run `python scripts/audit_urbino_quality.py` from repository root and share JSON. New standard-library audit is authored but not runtime-tested; verifies publisher checksums, profiles timestamps/order/duplicates/cadence/5m grid gaps and complete UTC days, capped values, negative values and PM fraction ordering without modifying source files. Assess actual cadence, data quality and candidate replay windows before selecting snapshot; explicitly separate historical data from local live sensing. Confirm hardware inventory, noise scope and MLflow; no power to damaged PMS7003. Phase 3 remains on hold.
 
 ## Previous next step (superseded)
 
