@@ -37,3 +37,9 @@ has been verified.
 - Added dependency ranges, environment setup, acceptance gate and scientific review.
 - Updated architecture, plan, README, handoff and continuation prompt.
 - Runtime tests and provider/model selection pending; no experimental results.
+
+## 2026-11-30 — Phase 1 runtime verification
+
+- Recorded user-provided Codespaces transcript: pip check clean; 4 tests passed, 18 warnings in 1.32s; Python 3.14 inferred from paths.
+- Guideline CLI retrieved SL2022-T2-PM25 and WHO2021-PM25 in evidence-only mode; no LLM answer or room observations.
+- Runtime smoke gate passed; exact Python version and reviewed dependency freeze pending. No scientific performance claims.

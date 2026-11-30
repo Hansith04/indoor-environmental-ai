@@ -50,4 +50,4 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: verify Phase 1 environment and guideline CLI in Codespaces using docs/PHASE1_SETUP.md. Do not mark tests or generation as passed without actual output.
+Current next action: Phase 1 runtime smoke gate passed (four tests and expected guideline retrieval); record exact Python version and review/commit dependency lock, then begin Phase 2 provenance-aware telemetry and read-only analytical tools. LLM generation and scientific evaluation remain untested.

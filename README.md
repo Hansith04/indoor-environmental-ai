@@ -35,7 +35,7 @@ missing pollutant measurements with invented values.
 
 ## Current status
 
-Phase 1 initial guideline retrieval and LangGraph CLI scaffold authored.
-See [Phase 1 setup](docs/PHASE1_SETUP.md). Dependency installation,
-runtime tests, model generation, hardware and research results remain
-unverified. Revised scope requires supervisor approval.
+Phase 1 guideline retrieval and LangGraph CLI smoke-tested in Codespaces:
+4 infrastructure tests passed, dependency check clean, expected guideline IDs retrieved.
+See [Phase 1 setup](docs/PHASE1_SETUP.md). Dependency lock, model generation,
+hardware and research results remain pending. Revised scope requires supervisor approval.

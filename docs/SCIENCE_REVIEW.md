@@ -60,3 +60,15 @@ experimental performance.
 Observed results: repository audit and literature checks only. Code and tests authored;
 dependency installation, execution, provider access, telemetry and scientific evaluation not
 verified. No model metrics or sensor measurements generated.
+
+## 2026-11-30 — Phase 1 runtime verification
+
+| Decision/check | Evidence | Verdict |
+|---|---|---|
+| Dependency compatibility | User-provided pip check: no broken requirements | PASS in reported environment |
+| Smoke retrieval and conditional graph | Four tests passed; expected SL and WHO IDs returned | PASS for infrastructure only |
+| Python 3.14 compatibility | 18 deprecation warnings, no test failures | PASS for current smoke run; exact version and lock pending |
+| Semantic retrieval and LLM faithfulness | Token hashing only; answer and llm_model null | CONDITIONAL, untested |
+| Claiming four infrastructure tests demonstrate research accuracy | No held-out comparative evaluation | FAIL |
+
+Provenance: user-provided Codespaces transcript, 2026-11-30. No independent rerun by assistant. Runtime 1.32 s is pytest suite duration, not RAG inference latency. No sensor measurements or model evaluation results.

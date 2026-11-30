@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Phase 1 — Scientific Foundation and AI Environment Setup (initial code authored; runtime verification pending)
+Current phase: Phase 1 — runtime smoke gate passed; environment lock pending
 
 ## Verified progress
 
@@ -10,7 +10,7 @@ Current phase: Phase 1 — Scientific Foundation and AI Environment Setup (initi
 - Initial commit `c2a3547` pushed to main, confirmed by user-provided Codespaces output; 30 staged changes passed Git whitespace validation.
 - Repository: https://github.com/Hansith04/indoor-environmental-ai
 - Repository remains private. GitHub integration now returns repository metadata with read and push permission, and successfully retrieved HANDOFF.md, CHANGELOG.md and AGENTS.md.
-- No application implementation, hardware tests, sensor accuracy or AI experiments verified.
+- Guideline retrieval infrastructure now smoke-tested in Codespaces (see latest checkpoint); hardware and research experiments remain unverified.
 
 ## Research direction and constraints
 
@@ -23,7 +23,7 @@ Current phase: Phase 1 — Scientific Foundation and AI Environment Setup (initi
 
 ## Proposed architecture
 
-Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, SQLite and dynamic ESP32 telemetry via a local bridge or authenticated HTTP. These are design choices, not implemented components. LLM and embedding provider selection pending.
+Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, SQLite and dynamic ESP32 telemetry via a local bridge or authenticated HTTP. LangGraph and Chroma guideline-only CLI smoke-tested; remaining architecture planned. LLM and semantic embedding provider selection pending.
 
 ## Phase 1 session checkpoint (2026-11-30)
 
@@ -35,7 +35,23 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Remaining blockers: supervisor approval; public dataset and license; real sensor checks and safe PMS connector; noise scope; model provider/budget; prior ML and MLflow audit. Deadline remains Dec 1 23:59.
 - Commit identifier: use git log -1 for this checkpoint's actual commit SHA (a commit cannot contain its own hash).
 
-## Exact next step (supersedes original Phase 1 sequence)
+## Phase 1 runtime verification checkpoint (2026-11-30)
+
+- User supplied Codespaces terminal transcript for Phase 1 code commit 4e610decc033b5105673c112c0cdecefd8048d87; local commit SHA not separately shown in transcript.
+- Dependency install completed; `python -m pip check`: No broken requirements found.
+- `python -m pytest -q backend/tests`: 4 passed, 18 warnings in 1.32s.
+- Python 3.14 inferred from venv paths; exact patch version and resolved dependency versions still pending. Warnings: 17 LangSmith and 1 Chroma asyncio.iscoroutinefunction deprecations (removal slated for Python 3.16).
+- CLI retrieved SL2022-T2-PM25 (p.9, section 8.2, Table 2; 50 µg/m³ 24-hour interim guideline) and WHO2021-PM25 (15 µg/m³ 24-hour and 5 annual), in that order. These are retrieved guideline values, not sensor observations.
+- Output mode evidence_only, answer null, llm_model null, embedding_mode token_hash_smoke_only; no LLM generation or model performance assessed. Four smoke checks passed; no semantic retrieval benchmark, agentic evaluation or hardware results.
+- Runtime gate passed on reported Codespaces environment; complete reproducibility gate by saving and inspecting full dependency freeze and Python version. No need to downgrade Python based solely on these warnings.
+
+## Exact next step
+
+1. In active Codespaces venv, check `git status`, pull remote main if clean, run `python --version` and `python -m pip freeze > backend/requirements.lock.txt`.
+2. Inspect the lock for editable installs, local paths and direct URLs (including possible credentials) before staging; never commit credentials. Send exact Python version and key package versions. Commit the reviewed lock from Codespaces, since the connector cannot read local files, and report SHA.
+3. Begin Phase 2: implement provenance-preserving SQLite telemetry contract, bounded read-only analytical tools and missing/stale evidence checks; use explicitly labelled test fixtures only. Keep Agentic RAG central. Confirm model access/budget separately; no paid requests yet.
+
+## Earlier next step (historical)
 
 Open Codespaces at the research repo, inspect git status, then follow docs/PHASE1_SETUP.md if clean.
 Run dependency install, pip check, all four tests, and guideline CLI smoke. Send exact output
