@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Phase 2 — telemetry infrastructure implemented and locally unit-tested; Codespaces regression pending
+Current phase: Phase 2 completed — Phase 3 Agentic RAG orchestration next
 
 ## Verified progress
 
@@ -66,9 +66,17 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - User reports running git status, git pull --ff-only origin main, git log -1 --oneline, pip check and pytest. Outputs not supplied; do not mark Codespaces regression passed or Phase 2 complete until evidence arrives.
 - Revised milestone schedule in RESEARCH_PLAN.md. Prioritize supervisor approval, safe sensor verification, documented dataset and accessible LLM/embedding selection alongside the core Agentic RAG implementation and matched evaluation. No new measurements or results.
 
+## Phase 2 closure — Codespaces regression (2026-11-30)
+
+- User terminal transcript confirms fast-forward from b204845 to f03c69e (full code commit f03c69e7d9c789c32f2efb8d8714d416bf3c490c), clean tree before pull, HEAD on main at f03c69e.
+- `python -m pip check`: No broken requirements found.
+- `python -m pytest -q backend/tests`: 20 passed, 18 warnings in 2.25s (4 Phase 1 + 16 Phase 2 tests). Warnings match prior asyncio.iscoroutinefunction deprecations in LangSmith and Chroma; Python 3.14 venv path shown. No test failures.
+- Phase 2 acceptance gate passed in reported Codespaces environment. This closes the software infrastructure phase, not the full sensor pipeline or scientific evaluation. Tests use synthetic fixtures, not observed indoor measurements. No LLM calls or scientific model results verified.
+- Remote main had deadline documentation commit 5d7bcf6 after the tested code commit; no code changes in that update.
+
 ## Exact next step
 
-Obtain already-run pip check and pytest terminal output (and git log if needed); expected 20 cases, verify actual result before marking Phase 2 complete. Then wire bound telemetry evidence and RAG into controlled LangGraph workflow; distinguish unsupported room claims from guideline answers, preserve provenance and test abstention. Confirm model access/budget, and select verified public dataset for matched baseline evaluation. Revised deadline 2026-12-15; exact cutoff pending confirmation.
+Phase 3A: inspect current code and implement a bounded LangGraph workflow integrating guideline retrieval and trusted stream-bound latest/window telemetry tools, with explicit evidence IDs, provenance, timestamp/coverage guards, and deterministic abstention for unsupported room claims. Start with injected planner/generator test doubles and adversarial tests; do not label this as an evaluated LLM agent. Phase 3B: confirm provider access/budget, select semantic embeddings and LLM, test actual model tool selection and generation, expand verified corpus. In parallel confirm supervisor scope/MLflow and hardware/data access. No paid services without approval. Follow revised schedule and December 15 deadline (cutoff unconfirmed).
 
 ## Earlier exact next step (historical)
 

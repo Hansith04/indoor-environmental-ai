@@ -51,6 +51,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: Phase 1 closed, Phase 2 telemetry implementation locally passed 16 tests on Python 3.13.5. Pull main and run full Codespaces tests (expected 20); verify actual output before closing Phase 2. Then integrate bounded telemetry tools with LangGraph/RAG and evidence sufficiency checks. No live data, LLM results or research evaluation yet.
+Current next action: Phase 2 closed; 20 Codespaces tests passed at f03c69e and pip check clean. Begin Phase 3A bounded LangGraph integration of guideline retrieval and read-only telemetry tools with explicit evidence sufficiency and abstention tests; Phase 3B actual semantic embeddings and LLM provider selection/access.
 
-Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. User ran Phase 2 commands; obtain actual pip check and pytest output before closing Phase 2.
+Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.

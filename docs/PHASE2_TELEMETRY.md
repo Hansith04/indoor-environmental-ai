@@ -60,3 +60,7 @@ Expected: 20 tests total (4 prior + 16 new), not an observed Codespaces result.
 Report actual output. Next: controlled LangGraph orchestration connecting retrieved guideline
 evidence and bound telemetry tools, evidence sufficiency/abstention and real provider selection.
 No paid API calls, hardware wiring or UI work in this checkpoint.
+
+## Codespaces acceptance record — 2026-11-30
+
+User transcript at f03c69e7d9c789c32f2efb8d8714d416bf3c490c: `No broken requirements found.`; `20 passed, 18 warnings in 2.25s`. Warnings are the previously observed LangSmith/Chroma asyncio deprecations. Phase 2 acceptance gate passed; real sensor ingestion, model generation and scientific performance remain unverified.

@@ -97,3 +97,9 @@ Observed: 16 local synthetic-fixture tests passed in 0.10s on Python 3.13.5. Ful
 
 - User reports extension to 15 December. CONDITIONAL: revised milestones are planning targets; no new experimental evidence. Use extra time for verified sensor provenance, accessible model selection, held-out matched comparisons and supervisor review rather than adding unrelated scope.
 - Phase 2 Codespaces regression remains pending: commands reported executed, no output supplied. Do not infer pass from execution.
+
+## 2026-11-30 — Phase 2 regression verification
+
+- PASS (software gate): user-provided Codespaces transcript at f03c69e confirms pip check clean and 20 tests passed in 2.25s; 18 nonfatal dependency deprecation warnings.
+- CONDITIONAL: real sensor quality, cadence policy, immutable data snapshots, model selection, semantic retrieval, agent tool selection, and held-out scientific evaluation remain unverified.
+- FAIL: interpreting software test pass rate as scientific model accuracy or sensor accuracy. Test suite duration is not inference latency. No independent rerun claimed in this checkpoint.
