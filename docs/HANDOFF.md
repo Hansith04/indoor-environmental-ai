@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Pre-Phase 3 — window feasibility reviewed; development replay ingestion verification and hardware pending
+Current phase: Pre-Phase 3 — development replay gate passed; hardware and academic requirements pending
 
 ## Verified progress
 
@@ -150,9 +150,15 @@ User supplied partial profiler output: beginning (including self-test, local HEA
 
 Selected first reported complete one-hour candidate per classroom for development only: Olivetti (00:35,01:35], Turing (00:00,01:00], Von Neumann (00:15,01:15], all UTC 2024-01-01. No held-out cases selected. Separate full/reduced SQLite files, manifest and hashes; do not expose full store or raw CSV to reduced agent. See REPLAY_DEVELOPMENT.md. No hardware or scientific results.
 
+## Development replay acceptance checkpoint (2026-11-30)
+
+User Codespaces transcript confirms clean tree before fast-forward 4e003ea to a3ec75b, HEAD a3ec75b, active .venv; `python scripts/profile_urbino_windows.py --self-test` PASS; `python scripts/prepare_urbino_dev.py` PASS. Manifest run urbino-v1-development-01, snapshot_at 2026-11-30T09:38:48.650511+00:00, cadence 300s, three previously selected Jan 1 2024 UTC one-hour windows, source hashes match prior audit. 180 full rows, 72 reduced rows, 108 pollutant rows withheld; full_window_available, shared_metrics_equal, masked_pollutants_absent all true. Files listed full.sqlite 76K, reduced.sqlite 40K, manifest.json 2.3K. Full SHA256 7ab634775dd08fa64938ecb966f0e7536d0ac64e5f82cbbc2017bd10b2fb0985; reduced SHA256 9253d85e78c667ae7bc6c6263b8e9dee7866eff97c343c715c21026c1162bf8c. User transcript verification only, no independent database access. Development pipeline gate PASS; no formal evaluation, model generation or physical sensor results.
+
+Both provider gates and development replay passed. Separate DB files are not process isolation; agent must bind trusted condition/stream and not expose raw file paths, arbitrary SQL or other DB. Preserve snapshot; do not recreate to claim same hash. Held-out and natural gap cases pending. 
+
 ## Exact next step
 
-Pull main if clean, activate .venv, run `python scripts/profile_urbino_windows.py --self-test`, then `python scripts/prepare_urbino_dev.py`. Send both outputs. New importer authored but not executed; checks original MD5/SHA256, selected 12-slot windows, screening, matched evidence and no pollutant rows in reduced DB. Expected 180 full and 72 reduced observations, not observed yet. Development only; held-out selection and natural gap windows still pending. Confirm hardware inventory/pathway, noise scope, MLflow; no power to damaged PMS7003.
+User to confirm physical inventory with clear photos of both sides of ESP32 board (module/board labels), DHT22 and BH1750 modules and their pin labels, available USB data cable, breadboard/jumpers, and any noise module; show PMS7003 connector damage only while disconnected. No wiring or power to damaged PMS7003. Then identify exact board/modules and verify ESP32 locally via USB/serial, one sensor at a time with verified datasheets. Confirm MLflow course requirement and noise scope with supervisor. If hardware cannot be verified, document explicit limitation and agreed pathway before Phase 3; do not fabricate live readings. Development replay already passed; do not rerun importer against existing snapshot (refuses overwrite). Phase 3 bounded LangGraph integration follows the remaining prerequisite documentation; actual held-out data and gold labels still pending.
 
 ## Previous next step (superseded)
 

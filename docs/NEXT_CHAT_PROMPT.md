@@ -19,6 +19,7 @@ Before beginning, read:
 - docs/PHASE2_TELEMETRY.md
 - docs/MODEL_SELECTION.md
 - docs/PRE_PHASE3_VERIFICATION.md
+- docs/REPLAY_DEVELOPMENT.md
 
 Treat the repository as our canonical project record.
 
@@ -53,6 +54,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: window profile reviewed; no complete 8h/24h windows, 23798 rolling 1h candidates. Pull main if clean, activate .venv, run `python scripts/profile_urbino_windows.py --self-test`, then `python scripts/prepare_urbino_dev.py`. Send both outputs. New importer authored but not executed; checks original MD5/SHA256, selected 12-slot windows, screening, matched evidence and no pollutant rows in reduced DB. Expected 180 full and 72 reduced observations, not observed yet. Development only; held-out selection and natural gap windows still pending. Confirm hardware inventory/pathway, noise scope, MLflow; no power to damaged PMS7003.
+Current next action: both AI providers and development replay gates passed. User to confirm physical inventory with clear photos of both sides of ESP32 board (module/board labels), DHT22 and BH1750 modules and their pin labels, available USB data cable, breadboard/jumpers, and any noise module; show PMS7003 connector damage only while disconnected. No wiring or power to damaged PMS7003. Then identify exact board/modules and verify ESP32 locally via USB/serial, one sensor at a time with verified datasheets. Confirm MLflow course requirement and noise scope with supervisor. If hardware cannot be verified, document explicit limitation and agreed pathway before Phase 3; do not fabricate live readings. Development replay already passed; do not rerun importer against existing snapshot (refuses overwrite). Phase 3 bounded LangGraph integration follows the remaining prerequisite documentation; actual held-out data and gold labels still pending.
 
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.
