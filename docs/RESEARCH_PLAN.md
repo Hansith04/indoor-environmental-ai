@@ -12,7 +12,7 @@ Development of an IoT-Based Indoor Environmental
 Monitoring, Analysis and Alert System for a University
 Lecture Hall.
 
-The revised scope requires supervisor approval.
+User reports supervisor approval is available (2026-11-30); independent documentation and actual result verification not recorded.
 
 ## Research problem
 
@@ -105,6 +105,10 @@ Prior indoor Agentic RAG and IAQ GraphRAG are documented in LITERATURE_AND_PROTO
 The contribution hypothesis is a controlled evaluation of evidence sufficiency,
 appropriate abstention and supported assessment coverage when measurements are
 withheld, not the invention of environmental RAG. Local lecture hall framing and
-novelty remain provisional; no supervisor approval or experiment results recorded.
+novelty remain provisional; supervisor approval reported by user on 2026-11-30, no experiment results recorded.
 Noise was in the original scope; current sensor availability and revised exclusion
 must be confirmed with the supervisor. Prior CO2 forecasting and MLflow status unresolved.
+
+## Pre-Phase 3 selection
+
+Primary GPT-OSS-120B and NV-EmbedQA 1B v2 on NVIDIA hosted developer API selected pending access validation. Freeze same model/settings across A/B/C and same embedding/corpus across B/C. Candidate Urbino classroom dataset requires audit. See MODEL_SELECTION.md. No change to research questions or claim of local sensor measurements.

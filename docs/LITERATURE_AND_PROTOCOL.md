@@ -189,3 +189,7 @@ and pre-existing model evidence remain unresolved.
 ## Phase 2 data quality reference
 
 US EPA, Quality Assurance for Air Sensors (https://www.epa.gov/air-sensor-toolbox/quality-assurance-air-sensors) and Enhanced Air Sensor Guidebook (2022, https://nepis.epa.gov/Exe/ZyPURL.cgi?Dockey=P1017AWL.TXT): online descriptions checked for time conventions and completeness relative to expected data. These support documenting cadence, quality and completeness, not a universal indoor threshold. Initial exact-grid 100% coverage rule and 300-second freshness are conservative engineering policies requiring dataset-specific validation; no compliance rules implemented. Source metadata and freeze snapshot must accompany later evaluation.
+
+## Model selection and replay source
+
+See MODEL_SELECTION.md for OpenAI 2025 model card (arXiv:2508.10925), NVIDIA model/API documentation, conditional provider acceptance and candidate Urbino dataset DOI 10.5281/zenodo.17487080 (CC BY 4.0). Vendor benchmark evidence is not local evaluation. Freeze model/settings and corpus before held-out comparisons; do not switch models mid-run.

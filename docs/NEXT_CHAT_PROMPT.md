@@ -17,6 +17,7 @@ Before beginning, read:
 - docs/NEXT_CHAT_PROMPT.md
 - docs/PHASE1_SETUP.md
 - docs/PHASE2_TELEMETRY.md
+- docs/MODEL_SELECTION.md
 
 Treat the repository as our canonical project record.
 
@@ -51,6 +52,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: Phase 2 closed; 20 Codespaces tests passed at f03c69e and pip check clean. Begin Phase 3A bounded LangGraph integration of guideline retrieval and read-only telemetry tools with explicit evidence sufficiency and abstention tests; Phase 3B actual semantic embeddings and LLM provider selection/access.
+Current next action: Phase 2 complete. Pre-Phase 3 model selection documented; user must configure NVIDIA_API_KEY in Codespaces and run provider_check, verify actual tool/embedding outputs. Audit replay dataset and physical sensor inventory; then begin Phase 3A. User reports supervisor approval available; MLflow and result verification pending.
 
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.

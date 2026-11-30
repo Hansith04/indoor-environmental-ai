@@ -103,3 +103,17 @@ Observed: 16 local synthetic-fixture tests passed in 0.10s on Python 3.13.5. Ful
 - PASS (software gate): user-provided Codespaces transcript at f03c69e confirms pip check clean and 20 tests passed in 2.25s; 18 nonfatal dependency deprecation warnings.
 - CONDITIONAL: real sensor quality, cadence policy, immutable data snapshots, model selection, semantic retrieval, agent tool selection, and held-out scientific evaluation remain unverified.
 - FAIL: interpreting software test pass rate as scientific model accuracy or sensor accuracy. Test suite duration is not inference latency. No independent rerun claimed in this checkpoint.
+
+## 2026-11-30 — Pre-Phase 3 model selection
+
+| Decision | Verdict |
+|---|---|
+| GPT-OSS-120B on NVIDIA | CONDITIONAL: model card and native tool API documented; authenticated gate pending |
+| NV-EmbedQA 1B v2 | CONDITIONAL: dense technical QA retrieval rationale, distinct modes; domain relevance and access pending |
+| Fixed model/provider/settings across A/B/C | PASS as design; record actual revision limitations |
+| Free hosted access | CONDITIONAL: developer terms documented; account-specific limits and credentials unverified |
+| Claim vendor benchmarks establish local model accuracy | FAIL |
+| Urbino replay candidate | CONDITIONAL: DOI and CC BY 4.0 checked; CSV schema, units and timing audit required |
+| Supervisor scope approval | User-reported; final result verification and MLflow status pending |
+
+No model requests, no new experimental results. See MODEL_SELECTION.md for sources, alternatives, settings and acceptance criteria.

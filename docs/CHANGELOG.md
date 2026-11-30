@@ -66,3 +66,9 @@ has been verified.
 
 - User Codespaces transcript confirms code commit f03c69e7d9c789c32f2efb8d8714d416bf3c490c, clean dependency check and full regression: 20 passed, 18 warnings in 2.25s.
 - Phase 2 software acceptance gate passed. Phase 3 controlled Agentic RAG integration next. No new sensor or scientific model results.
+
+## 2026-11-30 — Pre-Phase 3 model selection
+
+- Selected NVIDIA hosted GPT-OSS-120B and NV-EmbedQA 1B v2, documented alternatives and conditional access gate.
+- Added provider smoke script (auth, semantic retrieval, native tool call and roundtrip); not executed. No paid requests or new dependencies.
+- Recorded user-reported supervisor approval, primary candidate dataset metadata and outstanding audits. No new research results.

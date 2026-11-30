@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Phase 2 completed — Phase 3 Agentic RAG orchestration next
+Current phase: Pre-Phase 3 — models selected; authenticated access gate pending
 
 ## Verified progress
 
@@ -14,7 +14,7 @@ Current phase: Phase 2 completed — Phase 3 Agentic RAG orchestration next
 
 ## Research direction and constraints
 
-- Agentic RAG for evidence-grounded indoor environmental decision support under limited sensor availability; research gap and revised scope require literature verification and supervisor approval.
+- Agentic RAG for evidence-grounded indoor environmental decision support under limited sensor availability; research gap requires literature verification; user reports supervisor approval available (2026-11-30); actual result verification remains required.
 - Temperature, humidity and illuminance sensing feasible in principle; actual hardware functionality unverified.
 - CO2, PM2.5 and PM10 unavailable. Never invent measurements or treat outdoor data, historical replay or estimates as live indoor observations.
 - PMS7003 connector damaged; wiring must be checked before powering.
@@ -23,7 +23,7 @@ Current phase: Phase 2 completed — Phase 3 Agentic RAG orchestration next
 
 ## Proposed architecture
 
-Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, SQLite and dynamic ESP32 telemetry via a local bridge or authenticated HTTP. LangGraph and Chroma guideline-only CLI smoke-tested; remaining architecture planned. LLM and semantic embedding provider selection pending.
+Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, SQLite and dynamic ESP32 telemetry via a local bridge or authenticated HTTP. LangGraph and Chroma guideline-only CLI smoke-tested; remaining architecture planned. Primary models selected conditionally: NVIDIA hosted GPT-OSS-120B and NV-EmbedQA 1B v2; access unverified.
 
 ## Phase 1 session checkpoint (2026-11-30)
 
@@ -74,7 +74,18 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Phase 2 acceptance gate passed in reported Codespaces environment. This closes the software infrastructure phase, not the full sensor pipeline or scientific evaluation. Tests use synthetic fixtures, not observed indoor measurements. No LLM calls or scientific model results verified.
 - Remote main had deadline documentation commit 5d7bcf6 after the tested code commit; no code changes in that update.
 
+## Pre-Phase 3 model-selection checkpoint (2026-11-30)
+
+- User requests blockers resolved before agent implementation; reports supervisor approval available. Treat scope approval as user-confirmed, no independent written approval or result verification; MLflow requirement still pending.
+- Selected NVIDIA NIM hosted openai/gpt-oss-120b and nvidia/llama-3.2-nv-embedqa-1b-v2 (2048d). GPT-OSS-20B fallback only after failed primary gate and revalidation. Vendor documentation verified, no empirical local model superiority claimed. Free prototyping terms subject to account access and limits.
+- Added docs/MODEL_SELECTION.md and backend/app/ai/provider_check.py. No new dependencies; smoke code authored, not run. No API requests made. Credential must be created by user in NVIDIA and stored as personal Codespaces secret NVIDIA_API_KEY. No paid services authorized.
+- Urbino dataset v1.0 DOI 10.5281/zenodo.17487080 metadata/license verified, CSV/schema/cadence audit pending. Alternative Cyprus DOI 10.5281/zenodo.18385830. Hardware inventory and function, dataset audit and MLflow remain pending; no live measurements or scientific evaluation.
+
 ## Exact next step
+
+Before Phase 3A, create NVIDIA API key and scope personal Codespaces secret to this repo, restart, pull main and activate existing venv. Run pip check, full tests and python -m backend.app.ai.provider_check; send safe output only. Check access/quota; stop if payment required. Audit replay CSV and confirm hardware inventory in parallel. Once access verified and data pathway documented, begin bounded LangGraph integration. See MODEL_SELECTION.md.
+
+## Previous next step (superseded)
 
 Phase 3A: inspect current code and implement a bounded LangGraph workflow integrating guideline retrieval and trusted stream-bound latest/window telemetry tools, with explicit evidence IDs, provenance, timestamp/coverage guards, and deterministic abstention for unsupported room claims. Start with injected planner/generator test doubles and adversarial tests; do not label this as an evaluated LLM agent. Phase 3B: confirm provider access/budget, select semantic embeddings and LLM, test actual model tool selection and generation, expand verified corpus. In parallel confirm supervisor scope/MLflow and hardware/data access. No paid services without approval. Follow revised schedule and December 15 deadline (cutoff unconfirmed).
 
