@@ -221,3 +221,7 @@ Prioritize a reproducible, evaluated AI prototype; avoid unnecessary cloud accou
 ## Continuation
 
 Follow docs/NEXT_CHAT_PROMPT.md and docs/PROJECT_RULES.md. Update this handoff after every project response, document decisions and verified results, and report actual commits. Repository access confirmed; direct write success must be verified from returned commit results.
+
+## Phase 3B.1 — Mock-first implementation (2026-11-30)
+
+Previous interrupted write did not reach main; user clean Codespaces transcript and remote ref confirmed 1213aee. Adapter and mock tests now committed separately at 8d2a8b6 and fac481e, protocol at 02e592c. Existing graph and replay untouched. NVIDIA semantic retrieval and Groq bounded plan plus canonical evidence response use deterministic gates. No new hosted requests or runtime tests. Expected 19 new cases and 53 total, not observed. Next: follow Gate 3B.1 in docs/PHASE3B_AGENT.md: pull clean main, active venv, pip check, targeted mocks, full regression and existing offline replay check; send actual output before any hosted calls. No importer rerun, paid services or held-out evaluation. Hardware, MLflow/noise and supervisor verification remain pending.
