@@ -19,7 +19,7 @@ Current phase: Phase 2 — telemetry infrastructure implemented and locally unit
 - CO2, PM2.5 and PM10 unavailable. Never invent measurements or treat outdoor data, historical replay or estimates as live indoor observations.
 - PMS7003 connector damaged; wiring must be checked before powering.
 - Prior predictive ML work is inconsistent in the thesis and must be audited before any claims; confirm MLflow requirements with supervisor.
-- Deadline: 2026-12-01 at 23:59 Sri Lankan time.
+- Revised thesis deadline: 2026-12-15, reported by user on 2026-11-30. Exact submission time not confirmed; prior cutoff was 23:59 Asia/Colombo.
 
 ## Proposed architecture
 
@@ -32,7 +32,7 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Authored backend/requirements.txt, backend/app/retrieval/seed.py, backend/app/ai/phase1.py, backend/tests/test_phase1.py, knowledge_base/seed_guidelines.json and docs/PHASE1_SETUP.md.
 - Default smoke path uses token hashing, in-memory Chroma and conditional LangGraph routing, without LLM generation. Optional paid path requires explicit provider/model credentials and approval; no API usage incurred.
 - Runtime verification not performed: current execution environment lacks LangGraph, LangChain and Chroma; Codespaces installation/test output pending. Four tests authored, none executed. No measurements, experiments, model performance or full agent implementation verified.
-- Remaining blockers: supervisor approval; public dataset and license; real sensor checks and safe PMS connector; noise scope; model provider/budget; prior ML and MLflow audit. Deadline remains Dec 1 23:59.
+- Remaining blockers: supervisor approval; public dataset and license; real sensor checks and safe PMS connector; noise scope; model provider/budget; prior ML and MLflow audit. Original deadline was Dec 1 23:59 (superseded by user-reported extension).
 - Commit identifier: use git log -1 for this checkpoint's actual commit SHA (a commit cannot contain its own hash).
 
 ## Phase 1 runtime verification checkpoint (2026-11-30)
@@ -60,9 +60,15 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Provenance and timestamp validation, SQLite batch ingestion, read-only latest and complete-window summaries implemented. Missing/invalid/stale values withheld. Strict window is a prototype policy, not a compliance test. LLM tools not wired yet.
 - Blockers remain: actual sensors, safe PM connector, documented public dataset/license, model/embedding provider approval, supervisor approval, prior ML/MLflow audit. No costs incurred by this step.
 
+## Deadline extension and regression checkpoint (2026-11-30)
+
+- User reports the thesis deadline postponed to 15 December 2026 (14 extra calendar days); exact submission time not supplied. Treat 14 December as internal completion target.
+- User reports running git status, git pull --ff-only origin main, git log -1 --oneline, pip check and pytest. Outputs not supplied; do not mark Codespaces regression passed or Phase 2 complete until evidence arrives.
+- Revised milestone schedule in RESEARCH_PLAN.md. Prioritize supervisor approval, safe sensor verification, documented dataset and accessible LLM/embedding selection alongside the core Agentic RAG implementation and matched evaluation. No new measurements or results.
+
 ## Exact next step
 
-Open Codespaces in active .venv, check git status, pull --ff-only if clean, run python -m pip check and python -m pytest -q backend/tests. Expected 20 cases, verify actual result before marking Phase 2 complete. Then wire bound telemetry evidence and RAG into controlled LangGraph workflow; distinguish unsupported room claims from guideline answers, preserve provenance and test abstention. Confirm model access/budget, and select verified public dataset for matched baseline evaluation. Deadline 2026-12-01 23:59 Asia/Colombo.
+Obtain already-run pip check and pytest terminal output (and git log if needed); expected 20 cases, verify actual result before marking Phase 2 complete. Then wire bound telemetry evidence and RAG into controlled LangGraph workflow; distinguish unsupported room claims from guideline answers, preserve provenance and test abstention. Confirm model access/budget, and select verified public dataset for matched baseline evaluation. Revised deadline 2026-12-15; exact cutoff pending confirmation.
 
 ## Earlier exact next step (historical)
 

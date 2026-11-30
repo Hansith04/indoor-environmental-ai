@@ -81,9 +81,23 @@ scope unless justified, validated and approved.
 
 ## Deadline
 
-2026-12-01 at 23:59 Asia/Colombo.
+2026-12-15 (user-reported postponement on 2026-11-30; exact cutoff pending confirmation). Original deadline: 2026-12-01 at 23:59 Asia/Colombo.
 
-Prioritize a scientifically evaluated AI prototype.
+Prioritize a scientifically evaluated AI prototype. Target internal completion on 14 December.
+
+### Revised working schedule (proposed targets, not completed work)
+
+| Dates (December 2026) | Milestone |
+|---|---|
+| 1–2 | Verify Phase 2, meet supervisor/confirm scope and MLflow, check sensors safely, shortlist licensed dataset and model providers |
+| 3–5 | Phase 3: bounded LangGraph tool selection, semantic retrieval, generation, evidence checks and abstention tests |
+| 6–8 | Collect feasible real observations with provenance, prepare documented replay and held-out pilot questions; freeze experimental protocol |
+| 9–10 | Run matched baseline comparisons, human-reviewed scoring and error analysis; record actual outputs |
+| 11–12 | Minimal dashboard/alerts, integration tests, supervisor verification of results |
+| 13–14 | Thesis revisions, figures, references, reproducibility evidence and final proofreading |
+| 15 | Submission buffer; confirm official cutoff |
+
+If sensor, dataset or provider access fails, narrow claims and document limitations; do not fabricate measurements or rush unsupported results. Dashboard remains secondary to the AI evaluation.
 
 ## Phase 1 refinement — 2026-11-30
 

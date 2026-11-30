@@ -92,3 +92,8 @@ Provenance: user-provided Codespaces transcript, 2026-11-30. No independent reru
 | Treat arithmetic sample mean as proof of safety or compliance | Requires validated sampling/averaging and applicable guidance | FAIL |
 
 Observed: 16 local synthetic-fixture tests passed in 0.10s on Python 3.13.5. Full Codespaces regression on locked environment pending. No actual sensor accuracy, measurements, LLM generation or scientific comparison. See PHASE2_TELEMETRY.md for implementation sources and limitations.
+
+## 2026-11-30 — Revised deadline review
+
+- User reports extension to 15 December. CONDITIONAL: revised milestones are planning targets; no new experimental evidence. Use extra time for verified sensor provenance, accessible model selection, held-out matched comparisons and supervisor review rather than adding unrelated scope.
+- Phase 2 Codespaces regression remains pending: commands reported executed, no output supplied. Do not infer pass from execution.
