@@ -60,3 +60,5 @@ Current next action: Phase 3A PASS at tested code commit 40fab2f (34 tests, 66 r
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.
 
 Current next action (supersedes earlier): read docs/PHASE3B_AGENT.md and run Gate 3B.1 in existing Codespaces. Phase 3B adapter and mocked tests committed, runtime pending. Report actual test/replay transcript before any hosted integration; preserve snapshots and no paid calls or held-out evaluation.
+
+Current next action (supersedes prior): Phase 3B.1 passed at tested commit f26eecb (19 mocked tests, 53 total, 66 offline replay invocations, zero hosted requests). User paused session. Sync clean main, activate existing .venv, confirm free account quotas/billing, then run single guideline-only Gate 3B.2 from PHASE3B_AGENT.md. Record actual provider response, model, usage, latency, evidence and failures. No payment, retries, held-out runs or replay recreation.
