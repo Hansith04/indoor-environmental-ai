@@ -135,3 +135,9 @@ Sequencing decision: allow Phase 3A software-only bounded LangGraph integration 
 ## 2026-11-30 — Phase 3A offline implementation
 
 Added trusted replay binding, bounded LangGraph routing, guideline/evidence checks, synthetic tests and real-development replay acceptance script. No new dependencies, hosted requests or runtime results in assistant environment. Codespaces acceptance pending; see PHASE3A_AGENT.md.
+
+## 2026-11-30 — Phase 3A software acceptance
+
+User Codespaces transcript (2026-11-30) confirms clean tree before fast-forward a3ec75b to 40fab2f, HEAD 40fab2f on main/origin/main, active .venv. `python -m pip check`: No broken requirements found. `python -m pytest -q backend/tests`: 34 passed, 18 warnings in 1.72s (4 Phase 1, 16 Phase 2, 14 Phase 3A). Warnings are 17 LangSmith and 1 Chroma asyncio.iscoroutinefunction deprecations, nonfatal. `python scripts/check_phase3a_replay.py`: PASS, 66 graph invocations, Olivetti/Turing/Von Neumann, full/reduced, scientific_evaluation false, hosted_requests 0. Existing pinned replay hashes verified by binding on each invocation. User transcript only; no independent Codespaces rerun. Software gate PASS, not scientific model accuracy, inference latency, process-level isolation, physical sensing or hosted semantic/LLM integration.
+
+Documentation only; no new implementation or provider requests.

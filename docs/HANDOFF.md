@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Phase 3A offline integration authored — Codespaces acceptance pending; hardware verification deferred
+Current phase: Phase 3A offline acceptance PASS — Phase 3B hosted integration next; hardware verification deferred
 
 ## Verified progress
 
@@ -168,6 +168,14 @@ Sequencing decision: allow Phase 3A software-only bounded LangGraph integration 
 - Trusted structured request, pinned frozen replay binding, allow-listed ordered LangGraph tools, exact corpus-record match, deterministic abstention, source/database hashes and evidence IDs. Offline token-hash retrieval and planner/test doubles only; no hosted generation, unrestricted natural-language interpretation or paid requests. Assessment deliberately abstains; long windows outside selected slice are not source-gap evidence.
 - Runtime blocked here: no Codespaces shell, private replay DBs, LangGraph or Chroma; git clone DNS fails. New tests and replay integration are authored, not yet executed here. Earlier user transcript gates remain valid for their respective versions. No scientific results, live sensing or model accuracy claimed.
 - Exact next action: clean Codespace, pull main, activate existing .venv, pip check, run all backend tests then python scripts/check_phase3a_replay.py; send actual output including HEAD. Preserve snapshot. Do not run hosted generation until offline gate passes. Hardware photos/function, MLflow/noise, held-out cases and supervisor result verification pending.
+
+## Phase 3A acceptance checkpoint (2026-11-30)
+
+User Codespaces transcript (2026-11-30) confirms clean tree before fast-forward a3ec75b to 40fab2f, HEAD 40fab2f on main/origin/main, active .venv. `python -m pip check`: No broken requirements found. `python -m pytest -q backend/tests`: 34 passed, 18 warnings in 1.72s (4 Phase 1, 16 Phase 2, 14 Phase 3A). Warnings are 17 LangSmith and 1 Chroma asyncio.iscoroutinefunction deprecations, nonfatal. `python scripts/check_phase3a_replay.py`: PASS, 66 graph invocations, Olivetti/Turing/Von Neumann, full/reduced, scientific_evaluation false, hosted_requests 0. Existing pinned replay hashes verified by binding on each invocation. User transcript only; no independent Codespaces rerun. Software gate PASS, not scientific model accuracy, inference latency, process-level isolation, physical sensing or hosted semantic/LLM integration.
+
+## Exact next step
+
+Phase 3B: implement and test the selected NVIDIA Nemotron 3.5 Embed 1B semantic retriever and Groq GPT-OSS-120B bounded tool-selection adapter inside the existing graph. Retain trusted request/condition/room/time and exact tool requirements; reject malformed or extra calls, prevent withheld-data leakage, and keep deterministic abstention authoritative. Start with offline mocked provider responses and adversarial tests, then explicit bounded free-tier development smoke calls in Codespaces; no paid services, no held-out evaluation until protocol freeze. Record actual returned model, usage, latency, evidence and failures. Preserve frozen replay, no private local telemetry sent. Hardware, MLflow/noise clarification and supervisor result verification remain pending.
 
 ## Previous exact next step (superseded)
 

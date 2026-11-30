@@ -46,3 +46,5 @@ Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](do
 **Current provider update:** original NVIDIA endpoints deprecated (HTTP 410); revised selection is Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B. Both independent smoke gates passed in user Codespaces transcripts on 2026-11-30; dataset and hardware gates remain pending. Follow current [model selection](docs/MODEL_SELECTION.md), not historical setup.
 
 **Development replay update:** verified user Codespaces transcript at a3ec75b: profiler self-test and historical ingestion/mask checks passed, 180 full and 72 reduced rows. See [replay development](docs/REPLAY_DEVELOPMENT.md). Hardware pathway, MLflow and noise scope remain pending before Phase 3; no held-out results.
+
+**Phase 3A closed (offline software gate):** Codespaces transcript at 40fab2f reports 34 tests passed, 18 nonfatal warnings, 66 development replay graph invocations PASS across three classrooms and both conditions, zero hosted requests. See [Phase 3A acceptance](docs/PHASE3A_AGENT.md). Phase 3B hosted integration next; scientific evaluation and physical verification pending.
