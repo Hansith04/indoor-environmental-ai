@@ -53,6 +53,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: user synced to 84e40cd; embedding check failed before request with missing langchain_core, likely inactive venv. Activate .venv, verify Python/pip check and retry --stage embeddings. Then verify Groq --stage llm and audit dataset/hardware. No successful authenticated results yet.
+Current next action: NVIDIA embedding smoke gate passed in user transcript. Configure Groq free-plan API key at https://console.groq.com/keys, add personal Codespaces secret GROQ_API_KEY scoped to this repository, stop and reopen Codespace, pull main if clean, activate .venv, check key presence without printing it, run `python -m backend.app.ai.provider_check --stage llm` and share safe output. Stop on payment or API failure; no blind retries. Then audit Urbino dataset and safe hardware pathway, clarify noise scope and MLflow. Phase 3 remains on hold.
 
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.

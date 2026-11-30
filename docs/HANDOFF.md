@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Pre-Phase 3 — original hosted endpoint failed; revised provider gates pending
+Current phase: Pre-Phase 3 — NVIDIA embedding gate passed; Groq and data/hardware gates pending
 
 ## Verified progress
 
@@ -105,9 +105,14 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - User instructed to reactivate existing .venv, confirm Python executable/version, pip check and langchain_core import, check NVIDIA key presence without revealing it, then retry `python -m backend.app.ai.provider_check --stage embeddings` only if checks pass. No reinstall or provider change without diagnostic evidence. Await actual terminal output; no API calls or new verification results by assistant.
 - After embedding gate passes, verify Groq independently, audit Urbino original CSVs and physical sensor pathway, clarify noise and MLflow. Phase 3 remains on hold. Documentation-only checkpoint; no implementation changes.
 
+## NVIDIA embedding verification checkpoint (2026-11-30)
+
+- User-provided Codespaces transcript (2026-11-30): active .venv, Python 3.14.2, executable /workspaces/indoor-environmental-ai/.venv/bin/python, pip check clean, langchain-core 1.8.5, NVIDIA key presence True. `python -m backend.app.ai.provider_check --stage embeddings` passed passage/query calls, 2048-dimensional semantic retrieval with nvidia/nemotron-3.5-embed-1b; ranked IDs SL2022-T2-PM25, SL2022-T2-PM10. Expected ID rank 1, top-two gate PASS. No independent rerun; local HEAD not supplied with this transcript. One development query, four-record corpus, not held-out accuracy or full agent validation. Account quota/cost not established.
+- No LLM, new sensor measurements or scientific experiment results. No paid services authorized.
+
 ## Exact next step
 
-In Codespaces repository root, run `source .venv/bin/activate`, `python --version`, `python -m pip check`, then `python -m backend.app.ai.provider_check --stage embeddings`. Send safe output. Once verified, configure Groq secret and run independent LLM check; then dataset/hardware audit per PRE_PHASE3_VERIFICATION.md. No secrets in chat or paid services. Phase 3 remains on hold.
+Configure Groq free-plan API key at https://console.groq.com/keys, add personal Codespaces secret GROQ_API_KEY scoped to this repository, stop and reopen Codespace, pull main if clean, activate .venv, check key presence without printing it, run `python -m backend.app.ai.provider_check --stage llm` and share safe output. Stop on payment or API failure; no blind retries. Then audit Urbino dataset and safe hardware pathway, clarify noise scope and MLflow. Phase 3 remains on hold.
 
 ## Previous next step (superseded)
 

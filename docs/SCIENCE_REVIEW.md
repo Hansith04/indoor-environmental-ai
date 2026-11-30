@@ -131,3 +131,9 @@ No model requests, no new experimental results. See MODEL_SELECTION.md for sourc
 - FAIL for original hosted access gate: HTTP 410 in user transcript; key presence only. LLM not reached. NVIDIA catalog deprecation verified.
 - CONDITIONAL: Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B documented hosted access; authenticated independent gates pending. Free plan entitlement and preview availability uncertain.
 - PASS as design: migrate before held-out evaluation, preserve same LLM/settings across A/B/C and embeddings/corpus across B/C; rebuild index. No comparative performance claim.
+
+## 2026-11-30 — Semantic embedding access verification
+
+- PASS for software/provider gate: User-provided Codespaces transcript (2026-11-30): active .venv, Python 3.14.2, executable /workspaces/indoor-environmental-ai/.venv/bin/python, pip check clean, langchain-core 1.8.5, NVIDIA key presence True. `python -m backend.app.ai.provider_check --stage embeddings` passed passage/query calls, 2048-dimensional semantic retrieval with nvidia/nemotron-3.5-embed-1b; ranked IDs SL2022-T2-PM25, SL2022-T2-PM10. Expected ID rank 1, top-two gate PASS. No independent rerun; local HEAD not supplied with this transcript. One development query, four-record corpus, not held-out accuracy or full agent validation. Account quota/cost not established.
+- CONDITIONAL: held-out retrieval performance, repeatability, quotas, Groq tool calling and scientific comparison remain pending.
+- FAIL: interpreting this smoke query as general retrieval accuracy or validated indoor measurement capability.

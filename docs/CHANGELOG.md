@@ -85,3 +85,8 @@ has been verified.
 ## 2026-11-30 — Environment troubleshooting
 
 - User verified sync to 84e40cd. Embedding check failed before API request at langchain_core import; virtual environment appears inactive. Reactivate existing environment and retry; no new model or scientific results.
+
+## 2026-11-30 — NVIDIA embedding gate passed
+
+- User-provided Codespaces transcript (2026-11-30): active .venv, Python 3.14.2, executable /workspaces/indoor-environmental-ai/.venv/bin/python, pip check clean, langchain-core 1.8.5, NVIDIA key presence True. `python -m backend.app.ai.provider_check --stage embeddings` passed passage/query calls, 2048-dimensional semantic retrieval with nvidia/nemotron-3.5-embed-1b; ranked IDs SL2022-T2-PM25, SL2022-T2-PM10. Expected ID rank 1, top-two gate PASS. No independent rerun; local HEAD not supplied with this transcript. One development query, four-record corpus, not held-out accuracy or full agent validation. Account quota/cost not established.
+- Next: independent Groq LLM gate. Documentation only; no code/dependency changes.

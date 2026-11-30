@@ -32,6 +32,12 @@ Revised conditional selections:
   Run python -m backend.app.ai.provider_check --stage llm. Share safe outputs. Stop for payment,
   HTTP 410 or other failure; no blind retries. Both gates required before agent implementation.
 
+## NVIDIA embedding acceptance record — 2026-11-30
+
+User-provided Codespaces transcript (2026-11-30): active .venv, Python 3.14.2, executable /workspaces/indoor-environmental-ai/.venv/bin/python, pip check clean, langchain-core 1.8.5, NVIDIA key presence True. `python -m backend.app.ai.provider_check --stage embeddings` passed passage/query calls, 2048-dimensional semantic retrieval with nvidia/nemotron-3.5-embed-1b; ranked IDs SL2022-T2-PM25, SL2022-T2-PM10. Expected ID rank 1, top-two gate PASS. No independent rerun; local HEAD not supplied with this transcript. One development query, four-record corpus, not held-out accuracy or full agent validation. Account quota/cost not established.
+
+Next: independent Groq LLM gate. No LLM result yet.
+
 ## Historical original design (superseded; do not execute old setup)
 
 - Primary LLM: openai/gpt-oss-120b, NVIDIA-hosted NIM chat completions.
