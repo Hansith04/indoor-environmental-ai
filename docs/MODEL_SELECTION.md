@@ -141,3 +141,5 @@ Noise scope, MLflow and supervisor verification of actual results remain explici
 ## Follow-up verification
 
 See PRE_PHASE3_VERIFICATION.md for verified publisher file checksums, local audit command and hardware gate. No authenticated provider results supplied yet. No CSV bytes accessed in assistant environment.
+
+Phase 3B.1 reuses the selected provider IDs, 2048 dimensions, low reasoning, temperature 0 and bounded native function proposals. Integrated runtime and actual cost/quota remain unverified. See PHASE3B_AGENT.md; mock gate first.
