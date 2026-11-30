@@ -37,10 +37,10 @@ missing pollutant measurements with invented values.
 
 Phase 1 closed: 4 infrastructure tests passed in Codespaces and 109 pinned dependency entries verified remotely. Python 3.14.2 recorded; clean reconstruction untested.
 Phase 2 closed: SQLite telemetry and deterministic evidence tools; 16 local synthetic tests and all 20 Codespaces regression tests passed at f03c69e. Phase 3 Agentic RAG integration next.
-See [Phase 1 setup](docs/PHASE1_SETUP.md) and [Phase 2 telemetry](docs/PHASE2_TELEMETRY.md). Agent integration, real hardware, model generation and research results remain pending. Revised scope requires supervisor approval.
+See [Phase 1 setup](docs/PHASE1_SETUP.md) and [Phase 2 telemetry](docs/PHASE2_TELEMETRY.md). Agent integration, real hardware and scientific research results remain pending. Raw hosted generation smoke passed (see below). Revised scope requires supervisor approval.
 
-Pre-Phase 3 primary model selection: NVIDIA hosted GPT-OSS-120B and NV-EmbedQA 1B v2. Authenticated provider smoke and dataset audit pending; see [model selection](docs/MODEL_SELECTION.md). Supervisor approval reported by user; actual results still require verification.
+Pre-Phase 3 original NVIDIA model selection was superseded after HTTP 410; see [model selection](docs/MODEL_SELECTION.md). Supervisor approval reported by user; actual results still require verification.
 
 Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](docs/PRE_PHASE3_VERIFICATION.md). Dataset metadata verified; original CSV and hardware tests pending.
 
-**Current provider update:** original NVIDIA endpoints deprecated (HTTP 410); revised selection is Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B. Independent smoke gates pending. Follow current [model selection](docs/MODEL_SELECTION.md), not historical setup.
+**Current provider update:** original NVIDIA endpoints deprecated (HTTP 410); revised selection is Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B. Both independent smoke gates passed in user Codespaces transcripts on 2026-11-30; dataset and hardware gates remain pending. Follow current [model selection](docs/MODEL_SELECTION.md), not historical setup.

@@ -53,6 +53,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: NVIDIA embedding smoke gate passed in user transcript. Configure Groq free-plan API key at https://console.groq.com/keys, add personal Codespaces secret GROQ_API_KEY scoped to this repository, stop and reopen Codespace, pull main if clean, activate .venv, check key presence without printing it, run `python -m backend.app.ai.provider_check --stage llm` and share safe output. Stop on payment or API failure; no blind retries. Then audit Urbino dataset and safe hardware pathway, clarify noise scope and MLflow. Phase 3 remains on hold.
+Current next action: both NVIDIA embedding and Groq LLM smoke gates passed in user Codespaces transcripts. Audit official Urbino dataset v1.0 (DOI 10.5281/zenodo.17487080) per PRE_PHASE3_VERIFICATION.md. In clean Codespaces repo pull main, activate existing .venv, verify raw directory is ignored, download the three original CSV files and run `python scripts/audit_urbino.py`; share audit JSON or exact error. Do not commit raw files. Review checksums/schema/units/timezone/cadence/missingness before selecting a replay snapshot. Then document safe hardware pathway, confirm noise scope and MLflow; Phase 3 on hold until remaining gates documented. Do not power damaged PMS7003.
 
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.

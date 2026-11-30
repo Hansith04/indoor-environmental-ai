@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Pre-Phase 3 — NVIDIA embedding gate passed; Groq and data/hardware gates pending
+Current phase: Pre-Phase 3 — both provider gates passed; dataset and hardware gates pending
 
 ## Verified progress
 
@@ -110,9 +110,14 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - User-provided Codespaces transcript (2026-11-30): active .venv, Python 3.14.2, executable /workspaces/indoor-environmental-ai/.venv/bin/python, pip check clean, langchain-core 1.8.5, NVIDIA key presence True. `python -m backend.app.ai.provider_check --stage embeddings` passed passage/query calls, 2048-dimensional semantic retrieval with nvidia/nemotron-3.5-embed-1b; ranked IDs SL2022-T2-PM25, SL2022-T2-PM10. Expected ID rank 1, top-two gate PASS. No independent rerun; local HEAD not supplied with this transcript. One development query, four-record corpus, not held-out accuracy or full agent validation. Account quota/cost not established.
 - No LLM, new sensor measurements or scientific experiment results. No paid services authorized.
 
+## Groq LLM verification checkpoint (2026-11-30)
+
+- User Codespaces transcript (2026-11-30) confirms clean tree before fast-forward from 4d1c473 to 91e645b, active .venv, GROQ_API_KEY presence True. `python -m backend.app.ai.provider_check --stage llm`: PASS. Both requested and returned model openai/gpt-oss-120b. First request auto tool choice: finish_reason tool_calls, 0.495 s, 152 prompt + 28 completion = 180 tokens (8 reasoning tokens reported); expected get_test_marker with empty arguments passed. Second request tool_choice none: finish_reason stop, 0.235 s, 180 prompt + 21 completion = 201 tokens; marker roundtrip passed. Sum of two request latencies 0.730 s, 381 total tokens (332 prompt, 49 completion). Script supplies fixed harmless marker, not a real telemetry tool. Raw API smoke, not LangGraph integration, full application latency, held-out accuracy or scientific results. No independent rerun; account quota, billing and repeatability not verified.
+- Both provider smoke gates now PASS based on user transcripts. Retain selected models for integration; formal experimental settings and corpus freeze pending. No new measurements or paid services authorized.
+
 ## Exact next step
 
-Configure Groq free-plan API key at https://console.groq.com/keys, add personal Codespaces secret GROQ_API_KEY scoped to this repository, stop and reopen Codespace, pull main if clean, activate .venv, check key presence without printing it, run `python -m backend.app.ai.provider_check --stage llm` and share safe output. Stop on payment or API failure; no blind retries. Then audit Urbino dataset and safe hardware pathway, clarify noise scope and MLflow. Phase 3 remains on hold.
+Audit official Urbino dataset v1.0 (DOI 10.5281/zenodo.17487080) per PRE_PHASE3_VERIFICATION.md. In clean Codespaces repo pull main, activate existing .venv, verify raw directory is ignored, download the three original CSV files and run `python scripts/audit_urbino.py`; share audit JSON or exact error. Do not commit raw files. Review checksums/schema/units/timezone/cadence/missingness before selecting a replay snapshot. Then document safe hardware pathway, confirm noise scope and MLflow; Phase 3 on hold until remaining gates documented. Do not power damaged PMS7003.
 
 ## Previous next step (superseded)
 

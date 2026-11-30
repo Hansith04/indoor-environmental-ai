@@ -11,7 +11,7 @@ Original free chat and embedding endpoints deprecated. Follow current migration 
 First run `python -m backend.app.ai.provider_check --stage embeddings` with existing NVIDIA key.
 Then create Groq free-plan key, configure GROQ_API_KEY in Codespaces and restart, run
 `python -m backend.app.ai.provider_check --stage llm`. Share safe outputs; no payment or keys shared.
-No authenticated success yet. One development query and tool roundtrip are not research accuracy.
+Both independent provider gates subsequently passed in user Codespaces transcripts (see MODEL_SELECTION.md and HANDOFF.md). One development query and tool roundtrip are not research accuracy. Next: original dataset audit.
 
 ## Dataset preliminary audit
 
