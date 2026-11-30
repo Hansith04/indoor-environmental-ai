@@ -81,7 +81,18 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Added docs/MODEL_SELECTION.md and backend/app/ai/provider_check.py. No new dependencies; smoke code authored, not run. No API requests made. Credential must be created by user in NVIDIA and stored as personal Codespaces secret NVIDIA_API_KEY. No paid services authorized.
 - Urbino dataset v1.0 DOI 10.5281/zenodo.17487080 metadata/license verified, CSV/schema/cadence audit pending. Alternative Cyprus DOI 10.5281/zenodo.18385830. Hardware inventory and function, dataset audit and MLflow remain pending; no live measurements or scientific evaluation.
 
+## Pre-Phase 3 verification checkpoint (2026-11-30)
+
+- Remote main 79bdd27 verified; no provider results or raw dataset/hardware evidence in repository. GitHub access cannot run Codespaces commands or retrieve its personal secrets. No NVIDIA requests made.
+- Zenodo official record rechecked; CC BY 4.0, v1.0 and three original filenames/MD5 verified. CSV preview/download unavailable via web; local curl failed DNS. Added scripts/audit_urbino.py (authored, not executed) and docs/PRE_PHASE3_VERIFICATION.md for original-file audit.
+- Earlier thesis chapter documents ESP32, DHT22, BH1750 and PMS7003; no current inspection/readings. 105-point development data explicitly not physical evidence. CO2 unavailable, damaged PMS connector must remain unpowered until checked; noise hardware unknown.
+- No new software or research results. Phase 3 remains on hold pending prerequisite verification; actual live hardware claims require evidence.
+
 ## Exact next step
+
+Follow PRE_PHASE3_VERIFICATION.md: configure NVIDIA_API_KEY if not already, pull current main, run safe key presence check and provider_check; send output. Download official three CSVs in Codespaces and execute audit script; send JSON. Confirm physical board and sensor labels/photos and safe USB access for staged tests. Audit schema/timestamp cadence/units and freeze replay only after outputs. Confirm MLflow separately. No paid services, no fabricated results.
+
+## Previous exact next step (historical)
 
 Before Phase 3A, create NVIDIA API key and scope personal Codespaces secret to this repo, restart, pull main and activate existing venv. Run pip check, full tests and python -m backend.app.ai.provider_check; send safe output only. Check access/quota; stop if payment required. Audit replay CSV and confirm hardware inventory in parallel. Once access verified and data pathway documented, begin bounded LangGraph integration. See MODEL_SELECTION.md.
 

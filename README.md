@@ -40,3 +40,5 @@ Phase 2 closed: SQLite telemetry and deterministic evidence tools; 16 local synt
 See [Phase 1 setup](docs/PHASE1_SETUP.md) and [Phase 2 telemetry](docs/PHASE2_TELEMETRY.md). Agent integration, real hardware, model generation and research results remain pending. Revised scope requires supervisor approval.
 
 Pre-Phase 3 primary model selection: NVIDIA hosted GPT-OSS-120B and NV-EmbedQA 1B v2. Authenticated provider smoke and dataset audit pending; see [model selection](docs/MODEL_SELECTION.md). Supervisor approval reported by user; actual results still require verification.
+
+Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](docs/PRE_PHASE3_VERIFICATION.md). Dataset metadata verified; original CSV and hardware tests pending.

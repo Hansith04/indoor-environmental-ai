@@ -117,3 +117,11 @@ Observed: 16 local synthetic-fixture tests passed in 0.10s on Python 3.13.5. Ful
 | Supervisor scope approval | User-reported; final result verification and MLflow status pending |
 
 No model requests, no new experimental results. See MODEL_SELECTION.md for sources, alternatives, settings and acceptance criteria.
+
+## 2026-11-30 — Pre-Phase 3 blocker audit
+
+- PASS: official version, attribution license and publisher file checksums verified at https://zenodo.org/records/17487080.
+- CONDITIONAL: actual CSV bytes unavailable to assistant; row counts, unit mapping, timezone, completeness and applicability unverified. Preliminary audit script authored, not run.
+- CONDITIONAL: NVIDIA authenticated access and tool roundtrip pending; no requests in this session.
+- CONDITIONAL: documented ESP32/DHT22/BH1750/PMS7003 inventory, no physical inspection or test results. Functional check does not establish calibrated accuracy.
+- FAIL: treating earlier development data or replay as physical local sensor evidence. No new results.

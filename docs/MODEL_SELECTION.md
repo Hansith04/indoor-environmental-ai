@@ -93,3 +93,7 @@ license confirmation, checksums, timestamp and unit mapping. Never describe as S
 Physical sensor inventory and functioning require user/local checks; no power on damaged PMS7003
 connector before wiring check. CO2 sensor unavailable; no purchase necessary for masked-data pilot.
 Noise scope, MLflow and supervisor verification of actual results remain explicit.
+
+## Follow-up verification
+
+See PRE_PHASE3_VERIFICATION.md for verified publisher file checksums, local audit command and hardware gate. No authenticated provider results supplied yet. No CSV bytes accessed in assistant environment.

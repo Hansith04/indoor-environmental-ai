@@ -72,3 +72,8 @@ has been verified.
 - Selected NVIDIA hosted GPT-OSS-120B and NV-EmbedQA 1B v2, documented alternatives and conditional access gate.
 - Added provider smoke script (auth, semantic retrieval, native tool call and roundtrip); not executed. No paid requests or new dependencies.
 - Recorded user-reported supervisor approval, primary candidate dataset metadata and outstanding audits. No new research results.
+
+## 2026-11-30 — Pre-Phase 3 verification preparation
+
+- Rechecked official Urbino dataset metadata and original MD5 values; CSV access failed in assistant environment. Added original-byte audit script and local verification guide; script unexecuted.
+- Recorded earlier documented hardware models, unresolved physical checks and provider credential boundary. No new experimental data or API calls.

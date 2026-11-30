@@ -18,6 +18,7 @@ Before beginning, read:
 - docs/PHASE1_SETUP.md
 - docs/PHASE2_TELEMETRY.md
 - docs/MODEL_SELECTION.md
+- docs/PRE_PHASE3_VERIFICATION.md
 
 Treat the repository as our canonical project record.
 
@@ -52,6 +53,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: Phase 2 complete. Pre-Phase 3 model selection documented; user must configure NVIDIA_API_KEY in Codespaces and run provider_check, verify actual tool/embedding outputs. Audit replay dataset and physical sensor inventory; then begin Phase 3A. User reports supervisor approval available; MLflow and result verification pending.
+Current next action: Phase 2 complete; Phase 3 held. Run provider_check in Codespaces with secret NVIDIA_API_KEY, download official Urbino CSVs and execute scripts/audit_urbino.py per PRE_PHASE3_VERIFICATION.md, confirm physical sensor inventory and verify safe functionality. No API or dataset-content results yet. Audit before implementation.
 
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.
