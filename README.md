@@ -50,3 +50,5 @@ Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](do
 **Phase 3A closed (offline software gate):** Codespaces transcript at 40fab2f reports 34 tests passed, 18 nonfatal warnings, 66 development replay graph invocations PASS across three classrooms and both conditions, zero hosted requests. See [Phase 3A acceptance](docs/PHASE3A_AGENT.md). Phase 3B hosted integration next; scientific evaluation and physical verification pending.
 
 **Phase 3B.1 authored:** [mock-first hosted integration](docs/PHASE3B_AGENT.md). Runtime acceptance pending. No new hosted calls or scientific performance results.
+
+**Phase 3B.1 offline gate PASS:** user Codespaces transcript at f26eecb reports 19 mocked tests, 53 total regression tests and 66 offline replay invocations passed, no hosted requests. Integrated hosted acceptance (Gate 3B.2) remains pending; see docs/PHASE3B_AGENT.md.
