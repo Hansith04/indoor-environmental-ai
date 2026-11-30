@@ -43,3 +43,9 @@ has been verified.
 - Recorded user-provided Codespaces transcript: pip check clean; 4 tests passed, 18 warnings in 1.32s; Python 3.14 inferred from paths.
 - Guideline CLI retrieved SL2022-T2-PM25 and WHO2021-PM25 in evidence-only mode; no LLM answer or room observations.
 - Runtime smoke gate passed; exact Python version and reviewed dependency freeze pending. No scientific performance claims.
+
+## 2026-11-30 — Phase 1 exact environment versions
+
+- User transcript confirms Python 3.14.2; langchain-core 1.8.5; langgraph 1.2.24; langchain-chroma 1.2.0; langchain-openai 1.8.5; chromadb 1.5.9.
+- Local pip freeze generated; grep screening returned no matches for direct URLs, editable or file references. Lock commit and remote verification pending.
+- Retain working Python environment; no new model or sensor results.

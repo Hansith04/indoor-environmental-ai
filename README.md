@@ -37,5 +37,6 @@ missing pollutant measurements with invented values.
 
 Phase 1 guideline retrieval and LangGraph CLI smoke-tested in Codespaces:
 4 infrastructure tests passed, dependency check clean, expected guideline IDs retrieved.
-See [Phase 1 setup](docs/PHASE1_SETUP.md). Dependency lock, model generation,
+Python 3.14.2 and key package versions recorded; local freeze generated.
+See [Phase 1 setup](docs/PHASE1_SETUP.md). Remote lock commit, model generation,
 hardware and research results remain pending. Revised scope requires supervisor approval.

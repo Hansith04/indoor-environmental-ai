@@ -72,3 +72,9 @@ verified. No model metrics or sensor measurements generated.
 | Claiming four infrastructure tests demonstrate research accuracy | No held-out comparative evaluation | FAIL |
 
 Provenance: user-provided Codespaces transcript, 2026-11-30. No independent rerun by assistant. Runtime 1.32 s is pytest suite duration, not RAG inference latency. No sensor measurements or model evaluation results.
+
+## 2026-11-30 — Environment reproducibility checkpoint
+
+- Observed (user Codespaces transcript): Python 3.14.2; langchain-core 1.8.5; langgraph 1.2.24; langchain-chroma 1.2.0; langchain-openai 1.8.5; chromadb 1.5.9.
+- PASS: exact core versions recorded; local freeze command completed and reference-pattern screen returned no matches.
+- CONDITIONAL: full dependency lock not yet inspected remotely or committed; clean-environment reconstruction untested. Retain verified Python 3.14.2 despite nonfatal deprecations; document platform limitations. No new scientific performance evidence.

@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Phase 1 — runtime smoke gate passed; environment lock pending
+Current phase: Phase 1 — runtime and version checks passed; local dependency lock awaiting commit
 
 ## Verified progress
 
@@ -45,11 +45,18 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Output mode evidence_only, answer null, llm_model null, embedding_mode token_hash_smoke_only; no LLM generation or model performance assessed. Four smoke checks passed; no semantic retrieval benchmark, agentic evaluation or hardware results.
 - Runtime gate passed on reported Codespaces environment; complete reproducibility gate by saving and inspecting full dependency freeze and Python version. No need to downgrade Python based solely on these warnings.
 
+## Phase 1 reproducibility checkpoint (2026-11-30)
+
+- User transcript confirms clean working tree before fast-forward from 4e610de to ebb1fbe and exact installed versions: Python 3.14.2; langchain-core 1.8.5; langgraph 1.2.24; langchain-chroma 1.2.0; langchain-openai 1.8.5; chromadb 1.5.9.
+- `python -m pip freeze > backend/requirements.lock.txt` completed locally; `grep -nE '(@|://|^-e|file:)' backend/requirements.lock.txt` printed no matches. This is a limited screening check, not an independent full file inspection or proof of portability.
+- Retain Python 3.14.2 for this verified environment; do not change working dependencies merely for the earlier deprecation warnings.
+- Lock file is not yet committed or available to GitHub connector; full environment reconstruction has not been tested.
+
 ## Exact next step
 
-1. In active Codespaces venv, check `git status`, pull remote main if clean, run `python --version` and `python -m pip freeze > backend/requirements.lock.txt`.
-2. Inspect the lock for editable installs, local paths and direct URLs (including possible credentials) before staging; never commit credentials. Send exact Python version and key package versions. Commit the reviewed lock from Codespaces, since the connector cannot read local files, and report SHA.
-3. Begin Phase 2: implement provenance-preserving SQLite telemetry contract, bounded read-only analytical tools and missing/stale evidence checks; use explicitly labelled test fixtures only. Keep Agentic RAG central. Confirm model access/budget separately; no paid requests yet.
+1. In Codespaces, review `backend/requirements.lock.txt` (ordinary name==version entries, no secrets), stage only that file, commit and push. Pull current remote main with `git pull --rebase origin main` after local commit if needed; report `git log -1 --oneline`, `git status` and successful push. Do not force push.
+2. Verify remote lock commit and close Phase 1 reproducibility checkpoint (clean reinstall still untested).
+3. Begin Phase 2: implement provenance-preserving SQLite telemetry contract, bounded read-only analytical tools and missing/stale evidence checks; explicitly labelled test fixtures only. Keep Agentic RAG central. Confirm model access/budget separately; no paid requests yet.
 
 ## Earlier next step (historical)
 

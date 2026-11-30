@@ -49,3 +49,8 @@ read-only telemetry tools and bounded agent planning/checks, then matched baseli
 User-provided Codespaces transcript: `No broken requirements found.`; `4 passed, 18 warnings in 1.32s`.
 Python 3.14 indicated by venv paths. CLI retrieved SL2022-T2-PM25 then WHO2021-PM25, with `answer: null`, `llm_model: null`, `mode: evidence_only`, `embedding_mode: token_hash_smoke_only`.
 Runtime smoke gate passed. Exact Python version, inspected dependency freeze and committed lock remain pending. Review freeze for credentials, direct URLs and nonportable local/editable references before committing. No semantic or research accuracy claims.
+
+## Exact environment record — 2026-11-30
+
+Python 3.14.2; langchain-core 1.8.5; langgraph 1.2.24; langchain-chroma 1.2.0; langchain-openai 1.8.5; chromadb 1.5.9.
+User-generated `backend/requirements.lock.txt` has no matches for the grep screening pattern `@|://|^-e|file:`. Review the file and commit from Codespaces; remote verification pending. Python 3.14.2 supersedes the initial version recommendation for this particular tested environment. Fresh installation from the lock has not been tested.
