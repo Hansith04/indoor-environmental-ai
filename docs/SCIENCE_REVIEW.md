@@ -188,3 +188,7 @@ No model requests, no new experimental results. See MODEL_SELECTION.md for sourc
 ## Phase 3B.1 review — 2026-11-30
 
 PASS as design: exact tool and evidence constraints retained, generation gated by deterministic abstention. CONDITIONAL: mocked tests and replay regression not yet executed; exact canonical reproduction is not free-form entailment or evidence of model accuracy. Match generation constraints across baselines or describe combined system intervention. No hosted calls or scientific results. See PHASE3B_AGENT.md.
+
+## Phase 3B.1 acceptance review — 2026-11-30
+
+PASS for offline software gate at f26eecb based on user Codespaces transcript: pip check clean; 19 targeted mock cases and 53 total tests passed (18 nonfatal warnings); 66 Phase 3A replay invocations passed, hosted_requests 0. CONDITIONAL: actual hosted integration, semantic quality, generation adherence, held-out scientific evaluation, hardware and supervisor verification remain untested. Mock responses are not actual inference; pytest timings are not model latency. See PHASE3B_AGENT.md.
