@@ -99,3 +99,7 @@ Trusted Python Observation -> validated batch ingest -> SQLite -> stream-bound r
 ## Pre-Phase 3 selected providers
 
 NVIDIA hosted NIM chat (openai/gpt-oss-120b) and semantic embeddings (nvidia/llama-3.2-nv-embedqa-1b-v2); conditional on authenticated smoke check. Provider check uses LangChain Embeddings with explicit passage/query modes and raw bounded chat tool calls. No full agent integration yet. Server-side NVIDIA_API_KEY only. See MODEL_SELECTION.md.
+
+## Provider migration (supersedes previous selection)
+
+Groq GPT-OSS-120B chat with GROQ_API_KEY; NVIDIA Nemotron 3.5 Embed 1B (2048d) with NVIDIA_API_KEY. Separate fixed hosts and credentials. Authenticated gate pending. Original NVIDIA endpoints deprecated; see MODEL_SELECTION.md.

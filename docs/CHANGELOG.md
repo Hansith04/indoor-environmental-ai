@@ -77,3 +77,7 @@ has been verified.
 
 - Rechecked official Urbino dataset metadata and original MD5 values; CSV access failed in assistant environment. Added original-byte audit script and local verification guide; script unexecuted.
 - Recorded earlier documented hardware models, unresolved physical checks and provider credential boundary. No new experimental data or API calls.
+
+## 2026-11-30 — Hosted endpoint migration
+
+- User reported HTTP 410 at original embedding-first provider check; catalog confirms deprecated free endpoints. Revised to Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B; added independent stage checks, distinct credentials and updated setup. No successful authenticated request or research result yet.

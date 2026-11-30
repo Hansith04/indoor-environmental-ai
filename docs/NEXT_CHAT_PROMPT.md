@@ -53,6 +53,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: Phase 2 complete; Phase 3 held. Run provider_check in Codespaces with secret NVIDIA_API_KEY, download official Urbino CSVs and execute scripts/audit_urbino.py per PRE_PHASE3_VERIFICATION.md, confirm physical sensor inventory and verify safe functionality. No API or dataset-content results yet. Audit before implementation.
+Current next action: original NVIDIA embedding check HTTP 410; migrate to Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B. Verify independent --stage embeddings and --stage llm checks; then audit dataset/hardware before Phase 3. See MODEL_SELECTION.md for current setup. No successful authenticated results yet.
 
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.

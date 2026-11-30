@@ -42,3 +42,5 @@ See [Phase 1 setup](docs/PHASE1_SETUP.md) and [Phase 2 telemetry](docs/PHASE2_TE
 Pre-Phase 3 primary model selection: NVIDIA hosted GPT-OSS-120B and NV-EmbedQA 1B v2. Authenticated provider smoke and dataset audit pending; see [model selection](docs/MODEL_SELECTION.md). Supervisor approval reported by user; actual results still require verification.
 
 Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](docs/PRE_PHASE3_VERIFICATION.md). Dataset metadata verified; original CSV and hardware tests pending.
+
+**Current provider update:** original NVIDIA endpoints deprecated (HTTP 410); revised selection is Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B. Independent smoke gates pending. Follow current [model selection](docs/MODEL_SELECTION.md), not historical setup.

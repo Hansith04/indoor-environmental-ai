@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Pre-Phase 3 — models selected; authenticated access gate pending
+Current phase: Pre-Phase 3 — original hosted endpoint failed; revised provider gates pending
 
 ## Verified progress
 
@@ -23,7 +23,7 @@ Current phase: Pre-Phase 3 — models selected; authenticated access gate pendin
 
 ## Proposed architecture
 
-Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, SQLite and dynamic ESP32 telemetry via a local bridge or authenticated HTTP. LangGraph and Chroma guideline-only CLI smoke-tested; remaining architecture planned. Primary models selected conditionally: NVIDIA hosted GPT-OSS-120B and NV-EmbedQA 1B v2; access unverified.
+Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, SQLite and dynamic ESP32 telemetry via a local bridge or authenticated HTTP. LangGraph and Chroma guideline-only CLI smoke-tested; remaining architecture planned. Revised primary models: Groq hosted GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B; access unverified.
 
 ## Phase 1 session checkpoint (2026-11-30)
 
@@ -88,7 +88,17 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - Earlier thesis chapter documents ESP32, DHT22, BH1750 and PMS7003; no current inspection/readings. 105-point development data explicitly not physical evidence. CO2 unavailable, damaged PMS connector must remain unpowered until checked; noise hardware unknown.
 - No new software or research results. Phase 3 remains on hold pending prerequisite verification; actual live hardware claims require evidence.
 
+## Provider failure and migration checkpoint (2026-11-30)
+
+- User reports NVIDIA_API_KEY configured True and original provider_check HTTP 410. Embedding call comes first; LLM not tested. Current NVIDIA catalog confirms original embedding and free GPT-OSS-120B endpoint deprecated. Credentials presence is not proof of authentication.
+- Retain GPT-OSS-120B via Groq free plan; select NVIDIA Nemotron 3.5 Embed 1B (2048d) using existing key. Official references and scientific rationale in MODEL_SELECTION.md; both replacements conditional on access. No paid usage authorized. New code authored, not executed.
+- Dataset audit, hardware verification and MLflow remain pending. Phase 3 on hold. No experimental results.
+
 ## Exact next step
+
+Pull current main, activate venv, run python -m backend.app.ai.provider_check --stage embeddings using existing NVIDIA key; then create free Groq key, scope GROQ_API_KEY Codespaces secret, restart and run python -m backend.app.ai.provider_check --stage llm. Share safe outputs, never keys. Verify both gates, then dataset/hardware audit per PRE_PHASE3_VERIFICATION.md. Do not retry deprecated models.
+
+## Previous next step (superseded)
 
 Follow PRE_PHASE3_VERIFICATION.md: configure NVIDIA_API_KEY if not already, pull current main, run safe key presence check and provider_check; send output. Download official three CSVs in Codespaces and execute audit script; send JSON. Confirm physical board and sensor labels/photos and safe USB access for staged tests. Audit schema/timestamp cadence/units and freeze replay only after outputs. Confirm MLflow separately. No paid services, no fabricated results.
 

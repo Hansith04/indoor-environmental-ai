@@ -112,3 +112,5 @@ must be confirmed with the supervisor. Prior CO2 forecasting and MLflow status u
 ## Pre-Phase 3 selection
 
 Primary GPT-OSS-120B and NV-EmbedQA 1B v2 on NVIDIA hosted developer API selected pending access validation. Freeze same model/settings across A/B/C and same embedding/corpus across B/C. Candidate Urbino classroom dataset requires audit. See MODEL_SELECTION.md. No change to research questions or claim of local sensor measurements.
+
+Provider migration before evaluation: retain GPT-OSS-120B via Groq, use NVIDIA Nemotron 3.5 Embed 1B pending verified access. Earlier selection superseded after HTTP 410. Freeze provider/models before held-out comparison.

@@ -1,6 +1,38 @@
 # Pre-Phase 3 — Model selection and access gate (2026-11-30)
 
-## Selected design (conditional on successful authenticated smoke check)
+## Provider migration — 2026-11-30 (supersedes original provider selection and setup)
+
+User terminal: NVIDIA_API_KEY presence True; original provider_check returned HTTP 410.
+Original check calls embeddings before chat. Likely retired embedding endpoint; HTTP 410 alone
+does not prove valid credentials. NVIDIA catalog marks NV-EmbedQA 1B v2 and GPT-OSS-120B free
+hosted endpoint deprecated. Do not retry retired endpoints.
+- https://build.nvidia.com/nvidia/llama-3_2-nv-embedqa-1b-v2
+- https://build.nvidia.com/openai/gpt-oss-120b
+Revised conditional selections:
+- LLM unchanged openai/gpt-oss-120b on Groq (https://api.groq.com/openai/v1),
+  GROQ_API_KEY. Official https://console.groq.com/docs/model/openai/gpt-oss-120b and
+  https://console.groq.com/docs/tool-use/overview document native local tools (not parallel).
+  https://console.groq.com/docs/rate-limits lists free plan 30 RPM, 1000 RPD, 8000 TPM,
+  200000 TPD; account entitlement unverified. Use free plan only; no paid upgrade.
+- Embedding nvidia/nemotron-3.5-embed-1b, existing NVIDIA_API_KEY and endpoint,
+  2048 dimensions, passage/query mode, truncate NONE, float encoding. Hosted preview API:
+  https://docs.api.nvidia.com/nim/reference/nvidia-nemotron-3_5-embed-1b and
+  https://build.nvidia.com/nvidia/nemotron-3_5-embed-1b/apireference.
+  Vendor reports distillation for multilingual text/image retrieval; use text only.
+  Retain conservative short chunks until limits confirmed. Rebuild index; no mixing vectors.
+- Same LLM across A/B/C, same new embedding and corpus across B/C; no experimental results yet,
+  so migration before evaluation avoids confounding. Record hosted provider/quantization/revision
+  limitations and latency/token budgets. No superiority claim.
+- Updated provider_check supports --stage embeddings, --stage llm, or default all. Fixed distinct
+  hosts/keys, stage-specific errors and no credential printing; no new dependencies. Code authored,
+  not execution-tested or authenticated here. Smoke only sends public guideline text/test marker.
+- First pull main and run python -m backend.app.ai.provider_check --stage embeddings with existing
+  NVIDIA key. Then create Groq free-plan key at https://console.groq.com/keys, save scoped secret
+  GROQ_API_KEY in https://github.com/settings/codespaces, stop/reopen Codespace and activate venv.
+  Run python -m backend.app.ai.provider_check --stage llm. Share safe outputs. Stop for payment,
+  HTTP 410 or other failure; no blind retries. Both gates required before agent implementation.
+
+## Historical original design (superseded; do not execute old setup)
 
 - Primary LLM: openai/gpt-oss-120b, NVIDIA-hosted NIM chat completions.
 - Fallback: openai/gpt-oss-20b, only if primary access/capability/latency fails; verify again and
@@ -60,7 +92,7 @@ not proof of LangChain chat binding or full agent orchestration. No network test
 If 401/403 check credential/access, 429 check rate limit, 402 or payment prompt stop.
 No paid upgrade or silent fallback. For longer requests/202, inspect official API before retry.
 
-## Setup (user action)
+## Historical setup (superseded by migration above)
 
 1. Sign into https://build.nvidia.com/openai/gpt-oss-120b and Get API Key.
 2. Add personal Codespaces secret at https://github.com/settings/codespaces named

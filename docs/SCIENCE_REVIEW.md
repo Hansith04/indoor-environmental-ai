@@ -125,3 +125,9 @@ No model requests, no new experimental results. See MODEL_SELECTION.md for sourc
 - CONDITIONAL: NVIDIA authenticated access and tool roundtrip pending; no requests in this session.
 - CONDITIONAL: documented ESP32/DHT22/BH1750/PMS7003 inventory, no physical inspection or test results. Functional check does not establish calibrated accuracy.
 - FAIL: treating earlier development data or replay as physical local sensor evidence. No new results.
+
+## 2026-11-30 — Hosted endpoint migration
+
+- FAIL for original hosted access gate: HTTP 410 in user transcript; key presence only. LLM not reached. NVIDIA catalog deprecation verified.
+- CONDITIONAL: Groq GPT-OSS-120B and NVIDIA Nemotron 3.5 Embed 1B documented hosted access; authenticated independent gates pending. Free plan entitlement and preview availability uncertain.
+- PASS as design: migrate before held-out evaluation, preserve same LLM/settings across A/B/C and embeddings/corpus across B/C; rebuild index. No comparative performance claim.

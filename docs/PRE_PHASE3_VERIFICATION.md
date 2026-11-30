@@ -4,17 +4,14 @@ Repository audited at 79bdd27b402e909b76adcfabc5696b9728a0c7bc. No provider outp
 dataset or hardware test evidence present. User approval of scope recorded previously.
 Do not begin Phase 3 until model access verified and dataset/hardware pathways documented.
 
-## Provider
+## Provider (updated after HTTP 410)
 
-No authenticated request performed this session: GitHub connection cannot access personal
-Codespaces secrets or execute commands in the user's Codespace. Follow MODEL_SELECTION.md.
-Use NVIDIA_API_KEY in personal Codespaces secret, never print it. Check presence with:
-```bash
-python -c "import os; print('API key configured:', bool(os.getenv('NVIDIA_API_KEY')))"
-python -m backend.app.ai.provider_check
-```
-Record actual safe output and any failure stage. Stop if payment required. One development
-query and tool roundtrip only establish connectivity/capability, not research accuracy.
+Original NVIDIA embedding call returned HTTP 410 in user Codespaces; NVIDIA_API_KEY present.
+Original free chat and embedding endpoints deprecated. Follow current migration in MODEL_SELECTION.md.
+First run `python -m backend.app.ai.provider_check --stage embeddings` with existing NVIDIA key.
+Then create Groq free-plan key, configure GROQ_API_KEY in Codespaces and restart, run
+`python -m backend.app.ai.provider_check --stage llm`. Share safe outputs; no payment or keys shared.
+No authenticated success yet. One development query and tool roundtrip are not research accuracy.
 
 ## Dataset preliminary audit
 
