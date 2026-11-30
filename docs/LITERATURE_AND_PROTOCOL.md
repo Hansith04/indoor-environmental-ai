@@ -193,3 +193,5 @@ US EPA, Quality Assurance for Air Sensors (https://www.epa.gov/air-sensor-toolbo
 ## Model selection and replay source
 
 See MODEL_SELECTION.md for OpenAI 2025 model card (arXiv:2508.10925), NVIDIA model/API documentation, conditional provider acceptance and candidate Urbino dataset DOI 10.5281/zenodo.17487080 (CC BY 4.0). Vendor benchmark evidence is not local evaluation. Freeze model/settings and corpus before held-out comparisons; do not switch models mid-run.
+
+Phase 3B.1 canonical response reproduction is a conservative output constraint, not general entailment verification. Freeze answer formats and match generation policies across A/B/C where possible; otherwise describe the combined workflow intervention. Mock cases and development replay are not held-out scoring cases.
