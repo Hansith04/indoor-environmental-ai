@@ -99,6 +99,12 @@ Next.js/React/TypeScript, FastAPI/Python, LangChain, LangGraph, RAG, ChromaDB, S
 - User terminal confirms clean tree and successful fast-forward from 23e14ce to 84e40cd. Embedding check failed at import with ModuleNotFoundError: langchain_core; prompt lacked (.venv), strongly indicating inactive virtual environment. No network request reached; replacement endpoint remains untested.
 - Reactivate existing .venv before retry; do not reinstall packages unless dependency diagnostics show a genuine issue. No model changes or research results.
 
+## Provider verification continuation (2026-11-30)
+
+- Remote main independently confirmed at f236fbbf4c83d2441a07790fc9d48d2d06418505; GitHub access confirmed. Reviewed repository instructions, provider check and current research gates. No Codespaces shell access or API secret access from GitHub integration.
+- User instructed to reactivate existing .venv, confirm Python executable/version, pip check and langchain_core import, check NVIDIA key presence without revealing it, then retry `python -m backend.app.ai.provider_check --stage embeddings` only if checks pass. No reinstall or provider change without diagnostic evidence. Await actual terminal output; no API calls or new verification results by assistant.
+- After embedding gate passes, verify Groq independently, audit Urbino original CSVs and physical sensor pathway, clarify noise and MLflow. Phase 3 remains on hold. Documentation-only checkpoint; no implementation changes.
+
 ## Exact next step
 
 In Codespaces repository root, run `source .venv/bin/activate`, `python --version`, `python -m pip check`, then `python -m backend.app.ai.provider_check --stage embeddings`. Send safe output. Once verified, configure Groq secret and run independent LLM check; then dataset/hardware audit per PRE_PHASE3_VERIFICATION.md. No secrets in chat or paid services. Phase 3 remains on hold.
