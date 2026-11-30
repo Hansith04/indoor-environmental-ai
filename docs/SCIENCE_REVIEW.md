@@ -172,3 +172,9 @@ No model requests, no new experimental results. See MODEL_SELECTION.md for sourc
 
 - CONDITIONAL: User reports ESP32, DHT22, BH1750, USB data cable, breadboard and jumper wires available; PMS7003 and noise sensor unavailable or unconfirmed. CO2 sensor previously unavailable. User cannot send photos now. Inventory self-reported, exact model/pinout and functioning not verified. Do not wire or power the damaged PMS7003. Photos/labels and staged local USB/sensor verification deferred. No new live measurements. Hardware verification remains pending, not waived.
 - PASS as development sequencing, not implementation: Sequencing decision: allow Phase 3A software-only bounded LangGraph integration with the already verified development replay stores while hardware pathway is documented but physical checks deferred. This is not a scope change or hardware acceptance. Do not claim full system/live deployment or scientific accuracy. MLflow applicability and noise scope still need supervisor clarification in parallel; no extra predictive model solely for MLflow. No paid services or new model selections authorized.
+
+## 2026-11-30 — Phase 3A offline design
+
+- PASS as design: bind trusted room/condition/time, pin snapshot hash, require allow-listed tools and trace evidence. Strict complete windows and withheld-data abstention preserve prior protocol.
+- CONDITIONAL: offline graph and synthetic/replay acceptance not run in assistant environment; token-hash smoke and deterministic planner are not semantic or LLM performance. Exact corpus matching is not entailment, binding is not process isolation. Assessment is withheld pending averaging and applicability verification. Structured request only; free-form interpretation and hosted generation pending.
+- FAIL: inferring safety from a one-hour mean, treating outside-slice absence as a source gap, reporting software pass as research accuracy, or relabeling replay as live.

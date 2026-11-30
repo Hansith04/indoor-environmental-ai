@@ -103,3 +103,7 @@ NVIDIA hosted NIM chat (openai/gpt-oss-120b) and semantic embeddings (nvidia/lla
 ## Provider migration (supersedes previous selection)
 
 Groq GPT-OSS-120B chat with GROQ_API_KEY; NVIDIA Nemotron 3.5 Embed 1B (2048d) with NVIDIA_API_KEY. Separate fixed hosts and credentials. Authenticated gate pending. Original NVIDIA endpoints deprecated; see MODEL_SELECTION.md.
+
+## Phase 3A offline integration
+
+Trusted structured request -> pinned development snapshot/stream -> bounded LangGraph plan -> latest/window and/or Chroma guideline retrieval -> deterministic evidence gate -> structured provenance and abstention. Offline token-hash smoke only; no hosted generation or free-form interpretation. See PHASE3A_AGENT.md; runtime acceptance pending.

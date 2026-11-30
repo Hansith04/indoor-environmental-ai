@@ -131,3 +131,7 @@ Next: hardware pathway and academic clarification; no code/dependency changes.
 User reports ESP32, DHT22, BH1750, USB data cable, breadboard and jumper wires available; PMS7003 and noise sensor unavailable or unconfirmed. CO2 sensor previously unavailable. User cannot send photos now. Inventory self-reported, exact model/pinout and functioning not verified. Do not wire or power the damaged PMS7003. Photos/labels and staged local USB/sensor verification deferred. No new live measurements. Hardware verification remains pending, not waived.
 
 Sequencing decision: allow Phase 3A software-only bounded LangGraph integration with the already verified development replay stores while hardware pathway is documented but physical checks deferred. This is not a scope change or hardware acceptance. Do not claim full system/live deployment or scientific accuracy. MLflow applicability and noise scope still need supervisor clarification in parallel; no extra predictive model solely for MLflow. No paid services or new model selections authorized.
+
+## 2026-11-30 — Phase 3A offline implementation
+
+Added trusted replay binding, bounded LangGraph routing, guideline/evidence checks, synthetic tests and real-development replay acceptance script. No new dependencies, hosted requests or runtime results in assistant environment. Codespaces acceptance pending; see PHASE3A_AGENT.md.

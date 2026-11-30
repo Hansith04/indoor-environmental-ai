@@ -2,7 +2,7 @@
 
 Date: 2026-11-30 (Asia/Colombo)
 
-Current phase: Phase 3A software-only integration next — hardware verification deferred; academic clarification pending
+Current phase: Phase 3A offline integration authored — Codespaces acceptance pending; hardware verification deferred
 
 ## Verified progress
 
@@ -162,7 +162,14 @@ User reports ESP32, DHT22, BH1750, USB data cable, breadboard and jumper wires a
 
 Sequencing decision: allow Phase 3A software-only bounded LangGraph integration with the already verified development replay stores while hardware pathway is documented but physical checks deferred. This is not a scope change or hardware acceptance. Do not claim full system/live deployment or scientific accuracy. MLflow applicability and noise scope still need supervisor clarification in parallel; no extra predictive model solely for MLflow. No paid services or new model selections authorized.
 
-## Exact next step
+## Phase 3A offline implementation checkpoint (2026-11-30)
+
+- Remote main independently verified at 3bc5fb8afe6e66a204a0de92a856edce160b8698; inspected project documents and existing Phase 1 retrieval/AI, provider, Phase 2 store and importer code. Added backend/app/ai/phase3a.py, backend/tests/test_phase3a.py, scripts/check_phase3a_replay.py and docs/PHASE3A_AGENT.md.
+- Trusted structured request, pinned frozen replay binding, allow-listed ordered LangGraph tools, exact corpus-record match, deterministic abstention, source/database hashes and evidence IDs. Offline token-hash retrieval and planner/test doubles only; no hosted generation, unrestricted natural-language interpretation or paid requests. Assessment deliberately abstains; long windows outside selected slice are not source-gap evidence.
+- Runtime blocked here: no Codespaces shell, private replay DBs, LangGraph or Chroma; git clone DNS fails. New tests and replay integration are authored, not yet executed here. Earlier user transcript gates remain valid for their respective versions. No scientific results, live sensing or model accuracy claimed.
+- Exact next action: clean Codespace, pull main, activate existing .venv, pip check, run all backend tests then python scripts/check_phase3a_replay.py; send actual output including HEAD. Preserve snapshot. Do not run hosted generation until offline gate passes. Hardware photos/function, MLflow/noise, held-out cases and supervisor result verification pending.
+
+## Previous exact next step (superseded)
 
 Begin Phase 3A software-only: inspect phase1.py, provider_check.py, retrieval seed and telemetry store; design and implement bounded LangGraph workflow with trusted manifest/condition/stream binding, allow-listed latest/window tools, guideline retrieval, explicit evidence provenance and deterministic abstention. Use injected test doubles first, verify synthetic regression and actual development replay integration before hosted generation; no access to raw CSV/full DB from reduced context. Preserve existing replay snapshot. In parallel confirm hardware photos/labels when available and MLflow/noise requirements; formal held-out cases and actual live sensing still pending.
 

@@ -20,6 +20,7 @@ Before beginning, read:
 - docs/MODEL_SELECTION.md
 - docs/PRE_PHASE3_VERIFICATION.md
 - docs/REPLAY_DEVELOPMENT.md
+- docs/PHASE3A_AGENT.md
 
 Treat the repository as our canonical project record.
 
@@ -54,6 +55,6 @@ After EVERY project response:
 Do not drift from the research scope or purchase
 unnecessary services.
 
-Current next action: User reports ESP32, DHT22, BH1750, USB data cable, breadboard and jumper wires available; PMS7003 and noise sensor unavailable or unconfirmed. CO2 sensor previously unavailable. User cannot send photos now. Inventory self-reported, exact model/pinout and functioning not verified. Do not wire or power the damaged PMS7003. Photos/labels and staged local USB/sensor verification deferred. No new live measurements. Hardware verification remains pending, not waived. Begin Phase 3A software-only: inspect phase1.py, provider_check.py, retrieval seed and telemetry store; design and implement bounded LangGraph workflow with trusted manifest/condition/stream binding, allow-listed latest/window tools, guideline retrieval, explicit evidence provenance and deterministic abstention. Use injected test doubles first, verify synthetic regression and actual development replay integration before hosted generation; no access to raw CSV/full DB from reduced context. Preserve existing replay snapshot. In parallel confirm hardware photos/labels when available and MLflow/noise requirements; formal held-out cases and actual live sensing still pending.
+Current next action: Phase 3A offline implementation authored; see docs/PHASE3A_AGENT.md. From clean existing Codespace pull main, activate .venv, pip check, run all backend tests and python scripts/check_phase3a_replay.py. Send actual outputs and HEAD. Preserve verified replay snapshot. No hosted requests until offline acceptance; hardware verification, MLflow/noise scope, held-out cases and supervisor verification remain pending.
 
 Deadline update: user reports postponement to 15 December 2026 (exact cutoff unconfirmed). Follow revised schedule in RESEARCH_PLAN.md. Phase 2 regression output received and verified.
