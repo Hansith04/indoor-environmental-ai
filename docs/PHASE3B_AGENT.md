@@ -42,3 +42,35 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 ## Phase 3B.2 preflight — 2026-12-01
 
 Remote main confirmed at 4e37214499e4500f5085e38333e691d81353c57f on resumption; comparison against tested f26eecb confirms six documentation-only commits, no code/dependency changes. Prior offline gate remains PASS based on user transcript (19 mocks, 53 total tests, 66 replay graph invocations, zero hosted requests). Rechecked official provider public documentation: https://console.groq.com/docs/rate-limits lists GPT-OSS-120B free-plan 30 RPM, 1000 RPD, 8000 TPM, 200000 TPD, organization-specific limits may differ; https://console.groq.com/docs/billing-faqs distinguishes free and paid Developer tier. https://build.nvidia.com/nvidia/nemotron-3_5-embed-1b lists Free Endpoint; https://docs.api.nvidia.com/nim/docs/run-anywhere documents free developer prototyping access. Actual account entitlement, remaining quotas and billing not accessible to assistant; do not infer them from successful prior smoke or public limits. User must verify both free accounts and sufficient remaining allowance before using --confirm-free-tier. No hosted requests or new experiments performed this session. No code/model/dependency changes. Exact next action: reopen existing Codespace, inspect clean git status, fast-forward main, activate .venv, pip check, confirm scoped keys present using booleans only. After user confirms free eligibility/quota for both providers, execute exactly one guideline-only Gate 3B.2 invocation: python -m backend.app.ai.phase3b --confirm-free-tier --condition reduced --room turing --intent guideline --metric pm25 --hours 24 --authority sl. Record output and exit code; no automatic retry, no payment or quota workaround. Acceptance: non-abstained, guideline-only trace, SL2022-T2-PM25 exact text and citation, no telemetry evidence, 2 Groq plus 2 NVIDIA attempts at most, returned models/usage/latency where supplied, no scientific evaluation. Exit 0 alone is insufficient. Do not run subsequent numeric/missing/assessment cases until this output reviewed. Preserve snapshot; no held-out evaluation or private data transmission. Hardware, MLflow/noise and supervisor verification remain pending.
+
+## Phase 3B.2 — First hosted guideline integration PASS (2026-12-01)
+
+User Codespaces transcript: clean working tree before fast-forward f26eecb to 88745d0, HEAD 88745d0 on main/origin/main, Python 3.14.2, pip check clean, both scoped key-presence booleans true. User ran explicit --confirm-free-tier; actual account billing/remaining allowances not independently verified. Command: python -m backend.app.ai.phase3b --confirm-free-tier --condition reduced --room turing --intent guideline --metric pm25 --hours 24 --authority sl. Exit 0; mode bounded_hosted_development; tool_trace ["guidelines"]; available and cited IDs ["SL2022-T2-PM25"]; abstained false, reasons empty, evidence contains only matching guideline. Exact answer: For offices and public places, the interim Sri Lankan PM2.5 guideline is 50 micrograms per cubic metre (µg/m³) as a 24-hour mean. [SL2022-T2-PM25]. Applicability is not established. Reduced snapshot SHA256 9253d85e78c667ae7bc6c6263b8e9dee7866eff97c343c715c21026c1162bf8c matches pinned binding. No telemetry evidence returned; guideline-only test does not establish masked-measurement handling.
+
+| Provider / stage | HTTP | Request latency (s) | Prompt tokens | Completion tokens | Total tokens |
+|---|---:|---:|---:|---:|---:|
+| Groq select_tools | 200 | 0.479251 | 263 | 59 | 322 |
+| NVIDIA passage | 200 | 0.630914 | 151 | n/a | 151 |
+| NVIDIA query | 200 | 0.489637 | 18 | n/a | 18 |
+| Groq submit_answer | 200 | 0.411668 | 259 | 100 | 359 |
+
+All four audits http_response_received, requested/returned IDs matched openai/gpt-oss-120b and nvidia/nemotron-3.5-embed-1b. Groq 681 total tokens (522 prompt, 159 completion, including 38 reported reasoning tokens); NVIDIA 169 total; sum of separately tokenized counts 850, not a common-tokenizer measure. Sum of request latencies 2.011470 s, not end-to-end application latency or averaged benchmark. scientific_evaluation false; no held-out data or local live telemetry. User transcript only; no independent provider call, actual cost, ranking within top two or general factual entailment verified. First hosted guideline case PASS; full Phase 3B.2 remains open.
+
+### Next bounded development gate
+
+Sync clean main, activate existing .venv, confirm both providers still free with sufficient quota. Compare offline and hosted window temperature for the same reduced Turing bound one-hour development slice, then test reduced latest PM2.5 only if the first result meets acceptance. Commands:
+
+~~~bash
+python -m backend.app.ai.phase3a --condition reduced --room turing --intent window --metric temperature --hours 1
+python -m backend.app.ai.phase3b --confirm-free-tier --condition reduced --room turing --intent window --metric temperature --hours 1
+echo "Exit code: $?"
+~~~
+
+Expected: window-only trace, same actual mean/min/max, unit, times, 12 valid of 12 expected samples and exact evidence IDs as offline result, non-abstained, two Groq attempts, no NVIDIA attempts, exit 0. No expected numeric values fabricated. After checking those conditions, run:
+
+~~~bash
+python -m backend.app.ai.phase3b --confirm-free-tier --condition reduced --room turing --intent latest --metric pm25
+echo "Exit code: $?"
+~~~
+
+Expected: latest-only trace, missing status, value null, no available/cited IDs, answer null, abstained true, reason missing, one Groq planning attempt, no generation or NVIDIA, exit 0. Exit 0 alone does not establish acceptance. Maximum three new hosted requests across these two cases; stop on failures/unexpected results/payment/quota uncertainty, no retries. Send complete outputs for review. Combined assessment and matched full/reduced pollutant checks follow separately. No held-out evaluation until protocol freeze, no replay recreation. Hardware, MLflow/noise, supervisor result verification still pending.
