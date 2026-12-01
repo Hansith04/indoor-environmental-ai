@@ -60,3 +60,5 @@ Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](do
 **Phase 3B.2 missing-evidence development case PASS:** user transcript at aae6129 confirms reduced PM2.5 latest request abstains with null value and no generated answer, one planning call. Matched full-condition and combined assessment checks pending; no scientific evaluation.
 
 **Phase 3B.2 matched full/reduced development check PASS:** full latest PM2.5 case at ee2e0b5 returned validated 2.19 ug/m3 historical evidence; reduced case correctly abstained. Combined 24h assessment gate pending. No scientific evaluation.
+
+**Phase 3B.2 scoped hosted development gate PASS:** five planned cases, final tested commit 786e74b; 12 successful API responses, including combined assessment with appropriate abstention. Formal scientific evaluation not started. Next [Phase 4A evaluation preparation](docs/PHASE4_EVALUATION.md).
