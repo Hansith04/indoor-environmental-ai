@@ -153,3 +153,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-01 — Phase 3B.2 public provider free-access documentation rechecked; account-specific entitlement and quotas pending user confirmation. No code changes, hosted calls or new results. See PHASE3B_AGENT.md for bounded first invocation and acceptance criteria.
 
 2026-12-01 — First integrated hosted guideline development test PASS at 88745d0: 4 HTTP 200 responses, expected guideline ID, exact validated answer, exit 0, 2.011470 s summed API latency, 681 Groq tokens and 169 NVIDIA tokens. Detailed actual audit and next bounded development tests in PHASE3B_AGENT.md. No code changes or scientific evaluation.
+
+2026-12-01 — Numeric hosted development case PASS at 002c665; paired offline/hosted JSON evidence identical, 12/12 observations, mean/min/max 18.2 degC, 12 matching citations, two Groq HTTP 200, summed latency 2.249994 s, 1787 tokens, exit 0. No scientific evaluation or code changes. Next reduced PM2.5 missing-evidence gate. See PHASE3B_AGENT.md.
