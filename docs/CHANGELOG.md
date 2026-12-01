@@ -157,3 +157,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-01 — Numeric hosted development case PASS at 002c665; paired offline/hosted JSON evidence identical, 12/12 observations, mean/min/max 18.2 degC, 12 matching citations, two Groq HTTP 200, summed latency 2.249994 s, 1787 tokens, exit 0. No scientific evaluation or code changes. Next reduced PM2.5 missing-evidence gate. See PHASE3B_AGENT.md.
 
 2026-12-01 — Step 8.7 hosted reduced PM2.5 missing-evidence case PASS at aae6129: correct null value/answer, abstained true, empty citations, one Groq HTTP 200, 0.490170 s request latency, 315 tokens; no NVIDIA/generation calls. Next matched full latest pollutant case. No code changes or scientific evaluation.
+
+2026-12-01 — Step 8.8 matched full latest PM2.5 case PASS at ee2e0b5, reference/hosted value 2.19 ug/m3, evidence ID 119 bound to full hash, no abstention; two Groq HTTP 200, 716 tokens, 1.175646 s summed API latency. Prior reduced case abstained. Next Step 8.9 combined evidence assessment. No code or scientific evaluation changes.
