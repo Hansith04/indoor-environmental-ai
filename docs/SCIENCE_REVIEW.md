@@ -204,3 +204,7 @@ PASS for one guideline-only hosted development case at 88745d0 based on user tra
 ## 2026-12-01 — Hosted numeric development acceptance
 
 PASS for a single paired Turing temperature window at 002c665: parsed user outputs match exactly in evidence, provenance, tool trace and IDs; correct canonical response, two successful Groq calls and no NVIDIA calls. CONDITIONAL: constant-valued one-hour window does not demonstrate general numerical accuracy, calibration, missing pollutant abstention or scientific model performance. Summed request latency is not complete response time; account billing unverified. Step 8.7 remains pending.
+
+## 2026-12-01 — Missing-evidence hosted acceptance
+
+PASS for one deliberately masked PM2.5 latest case at aae6129: user transcript shows correct missing status, null value/answer, no evidence IDs, deterministic abstention and no generation request. CONDITIONAL: matched full-condition answer, combined assessment, general abstention reliability, scientific evaluation and actual billing remain unverified. Single development case is not an accuracy metric. See PHASE3B_AGENT.md.
