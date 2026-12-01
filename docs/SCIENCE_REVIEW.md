@@ -208,3 +208,7 @@ PASS for a single paired Turing temperature window at 002c665: parsed user outpu
 ## 2026-12-01 — Missing-evidence hosted acceptance
 
 PASS for one deliberately masked PM2.5 latest case at aae6129: user transcript shows correct missing status, null value/answer, no evidence IDs, deterministic abstention and no generation request. CONDITIONAL: matched full-condition answer, combined assessment, general abstention reliability, scientific evaluation and actual billing remain unverified. Single development case is not an accuracy metric. See PHASE3B_AGENT.md.
+
+## 2026-12-01 — Matched full/reduced development review
+
+PASS for one matched PM2.5 latest request: full case at ee2e0b5 preserves 2.19 ug/m3 and evidence ID, reduced at aae6129 abstains without generation. CONDITIONAL: one matched pair is not general performance; actual billing, combined 24-hour assessment, broader evaluation, physical sensing and supervisor validation pending. Instantaneous measurement must not be compared to 24h threshold; replay age is relative to historical reference. No live or compliance claims.
