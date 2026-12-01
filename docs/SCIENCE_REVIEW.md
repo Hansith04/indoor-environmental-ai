@@ -196,3 +196,7 @@ PASS for offline software gate at f26eecb based on user Codespaces transcript: p
 ## 2026-12-01 — Phase 3B.2 preflight
 
 PASS: public provider documentation supports continued candidate availability; tested implementation unchanged at resumption. CONDITIONAL: private account quotas/billing and actual integrated runtime unverified. First guideline-only development call isolates retrieval/planning/generation from telemetry; it cannot establish reduced-sensor behavior or scientific accuracy. Subsequent separate numeric and abstention cases required. Do not count expected output or published rate limits as measured results. No hosted calls made this session.
+
+## 2026-12-01 — First hosted integration review
+
+PASS for one guideline-only hosted development case at 88745d0 based on user transcript: matching models and source ID, exact canonical answer and citations, four HTTP 200 responses, no abstention appropriate for guideline request, exit 0. CONDITIONAL: numeric tool generation, missing-measurement abstention, combined assessment, retrieval quality across cases, reproducibility, account billing and held-out scientific evaluation remain unverified. Summed API latency 2.011470 s is not end-to-end latency; token totals span separate tokenizers. No new scientific accuracy, safety or live sensing claims. See PHASE3B_AGENT.md.
