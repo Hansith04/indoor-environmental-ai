@@ -216,3 +216,7 @@ PASS for one matched PM2.5 latest request: full case at ee2e0b5 preserves 2.19 u
 ## 2026-12-01 — Phase 3B.2 closure review
 
 PASS for five scoped hosted development cases based on user transcripts; combined assessment at 786e74b preserves 12/288 coverage, matching guideline and appropriate deterministic abstention, no generation. CONDITIONAL: scientific performance, general generation, natural gap handling, actual billing, held-out binding, A/B baselines, rubric and protocol freeze, hardware and supervisor validation. All assessment requests currently abstain by design, so no claim of model reasoning improvement from that behavior alone. Sum of request latencies is not end-to-end. See PHASE4_EVALUATION.md for proposed next gate.
+
+## 2026-12-02 — Phase 4A resumption review
+
+PASS as design: verify existing environment and artifacts read-only before modifying evaluation code; separate software acceptance from held-out performance. Remote comparison 786e74b..93a4f99 shows documentation-only changes. CONDITIONAL: local readiness, per-metric feasibility, independently reviewed labels, paired sample counts, comparability of A/B/C generation constraints, rubric, frozen protocol and quota budget. The current C assessment gate always abstains; report answerable coverage and appropriate abstention separately. No new experiments, local checks, measurements, or provider calls performed. No new methodological selection or literature claim made at this readiness gate.

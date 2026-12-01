@@ -1,8 +1,8 @@
 # Living Project Handoff
 
-Date: 2026-11-30 (Asia/Colombo)
+Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 3A offline acceptance PASS — Phase 3B hosted integration next; hardware verification deferred
+Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness pending; hardware verification deferred
 
 ## Verified progress
 
@@ -313,3 +313,9 @@ Next: Phase 4A evaluation design and prerequisites in docs/PHASE4_EVALUATION.md 
 ## Session pause — 2026-12-01
 
 User explicitly confirms last completed local task is Step 8.9.1–8.9.3 (combined assessment PASS at tested 786e74b). User is shutting down laptop now. Step 9.1.1–9.1.2 has NOT been executed; Phase 4A readiness check remains exact next task. Previous documentation checkpoint 1b1c856. Reopen existing Codespace, check clean status, fast-forward main, activate existing .venv and follow read-only readiness commands in PHASE4_EVALUATION.md. Do not recreate replay, run hosted calls, or claim any held-out evaluation. No new code, test or provider results in this pause. Stop rather than delete Codespace.
+
+## 2026-12-02 — Phase 4A resumption (Step 9.1 pending)
+
+GitHub main independently verified at 93a4f991c228cb4653f9ab292696ae0cc10da6a9. Compare against final hosted tested checkpoint 786e74b: ten commits ahead, nine changed paths, documentation only (README and docs); no backend, dependency, corpus or replay code changes. Prior acceptance remains scoped to the user transcripts: 53 regression tests including 19 mocked provider tests, 66 offline replay invocations and five hosted development cases / 12 HTTP 200 responses. No new local or hosted runs in this session. User confirms Step 8.9.1–8.9.3 completed, Step 9.1 not executed. 
+
+Exact next task: Step 9.1.1 reopen the existing Codespace (do not create/delete/rebuild it), check clean Git status and main branch, fast-forward origin/main and inspect HEAD; activate existing .venv. Step 9.1.2 run the read-only readiness commands in PHASE4_EVALUATION.md and send terminal output only. No raw observations, gold answers, credentials or candidate values. Stop on dirty/diverged branch, missing files or dependency errors. No reinstall, importer, hosted requests, held-out execution or protocol freeze in this step. Next review aggregate per-metric window feasibility and define deterministic selection before any held-out cases or outputs. Existing assessment always abstains; score answerable coverage and justified abstention separately and compare matched A/B/C, not isolated retrieval/orchestration effects if constraints differ. Hardware, MLflow/noise, supervisor verification, private free quotas and exact deadline cutoff remain unresolved. Deadline 2026-12-15 user-reported.

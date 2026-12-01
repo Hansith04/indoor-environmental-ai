@@ -61,3 +61,9 @@ Physical ESP32/DHT22/BH1750 model/pin verification and staged local sensing stil
 pending. Do not power damaged PMS7003; unavailable pollutant and noise sensors remain
 unavailable/unconfirmed. Deadline reported as 15 December 2026; supervisor and exact
 cutoff confirmation pending. Dashboard/alerts and thesis evidence remain required.
+
+## 2026-12-02 — Step 9.1 resumption (pending, not a result)
+
+Step 9.1.1: reopen existing Codespace, check branch and clean working tree with `git status`; if clean on main, run `git pull --ff-only origin main` and `git log -1 --oneline`. Activate `source .venv/bin/activate`. Stop if the branch is dirty/diverged or the existing environment is missing.
+
+Step 9.1.2: run the immediate read-only local readiness check above. Accept only after actual transcript review: pip check clean, three source CSVs, existing processed audit/profile artifacts and original full.sqlite, reduced.sqlite and manifest.json present, and clean tracked status. File presence is not a checksum or runtime acceptance; a later read-only hash check can confirm original snapshots. Do not output raw observations, candidate timestamps/values or held-out labels. No importer, dependency installation, hosted calls, or held-out tests. Next design step is aggregate-only per-metric feasibility review. Protocol and sample design remain unfrozen.

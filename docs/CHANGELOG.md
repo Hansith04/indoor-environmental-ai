@@ -161,3 +161,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-01 — Step 8.8 matched full latest PM2.5 case PASS at ee2e0b5, reference/hosted value 2.19 ug/m3, evidence ID 119 bound to full hash, no abstention; two Groq HTTP 200, 716 tokens, 1.175646 s summed API latency. Prior reduced case abstained. Next Step 8.9 combined evidence assessment. No code or scientific evaluation changes.
 
 2026-12-01 — Step 8.9 combined assessment PASS at 786e74b; both tools, correct guideline, 12/288 valid, null aggregate and answer, mandatory abstention, 3 HTTP 200, 1.517105 s summed latency. Phase 3B.2 scoped development closure: five cases, 12 HTTP 200, 3813 Groq and 338 NVIDIA tokens. Added PHASE4_EVALUATION.md proposed preparation protocol. No implementation changes or scientific results.
+
+2026-12-02 — Phase 4A resumed from 93a4f99; remote comparison to hosted-tested 786e74b confirmed documentation-only changes. Recorded Step 9.1.1–9.1.2 read-only readiness instructions and pending status. No code, model, data or experimental result changes.
