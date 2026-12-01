@@ -143,3 +143,5 @@ Noise scope, MLflow and supervisor verification of actual results remain explici
 See PRE_PHASE3_VERIFICATION.md for verified publisher file checksums, local audit command and hardware gate. No authenticated provider results supplied yet. No CSV bytes accessed in assistant environment.
 
 Phase 3B.1 reuses the selected provider IDs, 2048 dimensions, low reasoning, temperature 0 and bounded native function proposals. Integrated runtime and actual cost/quota remain unverified. See PHASE3B_AGENT.md; mock gate first.
+
+2026-12-01 public access recheck: Groq https://console.groq.com/docs/rate-limits lists 30 RPM, 1000 RPD, 8000 TPM, 200000 TPD for GPT-OSS-120B free plan; organization-specific limits may differ. https://console.groq.com/docs/billing-faqs distinguishes Free and pay-as-you-go Developer tiers. NVIDIA https://build.nvidia.com/nvidia/nemotron-3_5-embed-1b lists Free Endpoint; https://docs.api.nvidia.com/nim/docs/run-anywhere documents free developer prototype access. Account quotas and billing remain unverified. No hosted call made. No provider change.
