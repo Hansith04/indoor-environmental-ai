@@ -54,3 +54,5 @@ Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](do
 **Phase 3B.1 offline gate PASS:** user Codespaces transcript at f26eecb reports 19 mocked tests, 53 total regression tests and 66 offline replay invocations passed, no hosted requests. Integrated hosted acceptance (Gate 3B.2) remains pending; see docs/PHASE3B_AGENT.md.
 
 **Phase 3B.2 first hosted guideline case PASS:** user transcript at 88745d0 confirms four successful provider responses and exact validated source-grounded answer. Numeric and missing-evidence hosted gates remain pending; no scientific evaluation. See docs/PHASE3B_AGENT.md.
+
+**Phase 3B.2 numeric development case PASS:** paired offline/hosted temperature window at 002c665 matches all evidence and citations. Missing-evidence and combined hosted checks pending; no scientific evaluation.
