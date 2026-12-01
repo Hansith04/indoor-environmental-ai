@@ -200,3 +200,7 @@ PASS: public provider documentation supports continued candidate availability; t
 ## 2026-12-01 — First hosted integration review
 
 PASS for one guideline-only hosted development case at 88745d0 based on user transcript: matching models and source ID, exact canonical answer and citations, four HTTP 200 responses, no abstention appropriate for guideline request, exit 0. CONDITIONAL: numeric tool generation, missing-measurement abstention, combined assessment, retrieval quality across cases, reproducibility, account billing and held-out scientific evaluation remain unverified. Summed API latency 2.011470 s is not end-to-end latency; token totals span separate tokenizers. No new scientific accuracy, safety or live sensing claims. See PHASE3B_AGENT.md.
+
+## 2026-12-01 — Hosted numeric development acceptance
+
+PASS for a single paired Turing temperature window at 002c665: parsed user outputs match exactly in evidence, provenance, tool trace and IDs; correct canonical response, two successful Groq calls and no NVIDIA calls. CONDITIONAL: constant-valued one-hour window does not demonstrate general numerical accuracy, calibration, missing pollutant abstention or scientific model performance. Summed request latency is not complete response time; account billing unverified. Step 8.7 remains pending.
