@@ -192,3 +192,7 @@ PASS as design: exact tool and evidence constraints retained, generation gated b
 ## Phase 3B.1 acceptance review — 2026-11-30
 
 PASS for offline software gate at f26eecb based on user Codespaces transcript: pip check clean; 19 targeted mock cases and 53 total tests passed (18 nonfatal warnings); 66 Phase 3A replay invocations passed, hosted_requests 0. CONDITIONAL: actual hosted integration, semantic quality, generation adherence, held-out scientific evaluation, hardware and supervisor verification remain untested. Mock responses are not actual inference; pytest timings are not model latency. See PHASE3B_AGENT.md.
+
+## 2026-12-01 — Phase 3B.2 preflight
+
+PASS: public provider documentation supports continued candidate availability; tested implementation unchanged at resumption. CONDITIONAL: private account quotas/billing and actual integrated runtime unverified. First guideline-only development call isolates retrieval/planning/generation from telemetry; it cannot establish reduced-sensor behavior or scientific accuracy. Subsequent separate numeric and abstention cases required. Do not count expected output or published rate limits as measured results. No hosted calls made this session.
