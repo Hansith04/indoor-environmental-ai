@@ -56,3 +56,5 @@ Pre-Phase 3 verification instructions: [provider, dataset and hardware gates](do
 **Phase 3B.2 first hosted guideline case PASS:** user transcript at 88745d0 confirms four successful provider responses and exact validated source-grounded answer. Numeric and missing-evidence hosted gates remain pending; no scientific evaluation. See docs/PHASE3B_AGENT.md.
 
 **Phase 3B.2 numeric development case PASS:** paired offline/hosted temperature window at 002c665 matches all evidence and citations. Missing-evidence and combined hosted checks pending; no scientific evaluation.
+
+**Phase 3B.2 missing-evidence development case PASS:** user transcript at aae6129 confirms reduced PM2.5 latest request abstains with null value and no generated answer, one planning call. Matched full-condition and combined assessment checks pending; no scientific evaluation.
