@@ -212,3 +212,7 @@ PASS for one deliberately masked PM2.5 latest case at aae6129: user transcript s
 ## 2026-12-01 — Matched full/reduced development review
 
 PASS for one matched PM2.5 latest request: full case at ee2e0b5 preserves 2.19 ug/m3 and evidence ID, reduced at aae6129 abstains without generation. CONDITIONAL: one matched pair is not general performance; actual billing, combined 24-hour assessment, broader evaluation, physical sensing and supervisor validation pending. Instantaneous measurement must not be compared to 24h threshold; replay age is relative to historical reference. No live or compliance claims.
+
+## 2026-12-01 — Phase 3B.2 closure review
+
+PASS for five scoped hosted development cases based on user transcripts; combined assessment at 786e74b preserves 12/288 coverage, matching guideline and appropriate deterministic abstention, no generation. CONDITIONAL: scientific performance, general generation, natural gap handling, actual billing, held-out binding, A/B baselines, rubric and protocol freeze, hardware and supervisor validation. All assessment requests currently abstain by design, so no claim of model reasoning improvement from that behavior alone. Sum of request latencies is not end-to-end. See PHASE4_EVALUATION.md for proposed next gate.
