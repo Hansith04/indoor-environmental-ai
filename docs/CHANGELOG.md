@@ -181,3 +181,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-02 — Step 9.8 PASS at d959faa (12 targeted, 119 regression, 60 draft labels, reference hash recorded). Added local reference consistency audit and human-review worksheet script/tests; scoring rubric clarified. Runtime and human review pending; no replay changes or held-out inference.
 
 2026-12-02 — Reconciled interrupted documentation update at db6e975: recorded reported Step 9.9.1 PASS, latest review integrity check PASS with all 60 decisions pending; human review continuation and reference isolation reminder. Documentation only; no code, data, provider or protocol freeze changes.
+
+2026-12-02 — Two recorded worksheet decisions verified structurally; added local interactive review helper (runtime pending). No scientific or replay changes.

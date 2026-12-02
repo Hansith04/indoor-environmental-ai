@@ -256,3 +256,7 @@ PASS for reported draft preparation at d959faa, 12 new/119 total tests, 60 label
 ## 2026-12-02 — Step 9.9.1 acceptance review
 
 PASS for user-reported 128-test regression and automated reference consistency audit (60 labels, 36 bindings, 36 measurement and 36 guideline-scope checks). CONDITIONAL for actual human review (0/60 approved), independence and supervisor verification, official source scope, rubric/runner freeze and free quota. Numerical pair inspected but not signed off. One reference excerpt appeared in project chat; keep all such material isolated from evaluated systems and development tuning; disclose this limitation in methodology. No scientific performance results or independent execution.
+
+## Step 9.9.2 — First recorded review decisions
+
+PASS for worksheet integrity, CONDITIONAL for completeness of actual human evidence checks. Two recorded approvals are not supervisor verification. No scientific evaluation. Local helper is an editing aid, not a reviewer; runtime pending.
