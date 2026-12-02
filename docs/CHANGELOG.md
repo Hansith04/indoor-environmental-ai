@@ -195,3 +195,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 - Added synthetic tests in backend/tests/test_phase4_paired_review.py; runtime pending. No reference, replay, inference or scoring changes.
 
 2026-12-02 — Added read-only batch reference audit and 12 synthetic test cases; runtime pending. Refactored source reconciliation into callable summary. Human decisions and reference artifacts unchanged.
+
+2026-12-02 — Automated reference audit runtime PASS at 6cd39ed (156 regression tests, 60 machine-checked labels, worksheet unchanged). Added operator-only scoring/aggregation core and 16 synthetic tests; runtime pending. No new approvals or experimental results.
