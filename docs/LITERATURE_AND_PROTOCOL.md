@@ -203,3 +203,7 @@ A/B share generation prompt/model/settings, deterministic evidence and output st
 ## Phase 4A reference and scoring proposal (2026-12-02)
 
 Independent decimal arithmetic from pinned raw source and previously verified guideline scope; draft reference labels require human review before freeze. Separate answerability, factual correctness, evidence grounding, supported coverage, justified abstention and execution failures. See PHASE4_EVALUATION.md Step 9.8 for proposed tolerance, denominators and retrieval/citation rules. No new source or performance claim.
+
+## Phase 4A human review and rubric clarification (2026-12-02)
+
+Draft labels generated at d959faa, human review pending. Step 9.9 specifies consistency audit, per-label review and exact citation coverage criteria as distinct from numerical factual correctness. Review scope remains original source and four-record guideline corpus, no new literature claims. Final rubric and protocol not frozen.

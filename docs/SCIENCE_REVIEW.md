@@ -248,3 +248,7 @@ PASS for reported baseline software gate at 2c7a99d (18 targeted, 88 total, 66 o
 ## 2026-12-02 — Step 9.7 and reference design review
 
 PASS for reported common mock gate at cb776ec, 19 targeted/107 total/66 offline invocations. PASS as design: independent raw decimal arithmetic, externally pinned snapshots, explicit answerability/grounding distinction and failures not credited as abstention. CONDITIONAL: new script tests, actual draft generation, human review, exact rubric freeze, quotas and real runner. No model outputs, independent reviewer approval or scientific accuracy claims.
+
+## 2026-12-02 — Step 9.8 acceptance and review gate
+
+PASS for reported draft preparation at d959faa, 12 new/119 total tests, 60 labels and expected answerability counts. PASS as design: reference/replay consistency audit, separate human review worksheet with preserved label hashes, explicit scoring rules and denominators. CONDITIONAL: review script runtime, actual human review and approval, official source applicability, final rubric and quota-controlled runner, protocol freeze, supervisor verification. Automated agreement is not independent human verification. No scientific model results.

@@ -177,3 +177,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-02 — Step 9.6 PASS at 2c7a99d (18 new, 88 regression, 66 offline development graph invocations). Added fixed 30-question registry and common mock-only A/B/C comparison adapter/tests, runtime pending. No hosted calls, data changes or held-out results.
 
 2026-12-02 — Step 9.7 PASS at cb776ec (19 targeted, 107 regression, 66 offline). Added independent reference draft generator and synthetic tests plus proposed scoring rubric. Runtime and human review pending; no inference or replay changes.
+
+2026-12-02 — Step 9.8 PASS at d959faa (12 targeted, 119 regression, 60 draft labels, reference hash recorded). Added local reference consistency audit and human-review worksheet script/tests; scoring rubric clarified. Runtime and human review pending; no replay changes or held-out inference.
