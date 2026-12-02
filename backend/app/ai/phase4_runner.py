@@ -73,6 +73,9 @@ class Guard:
         recent.append(now)
         try:
             response = handler(req)
+        except BudgetStop as exc:
+            self.stop_reason = str(exc)
+            raise
         except Exception:
             self.stop_reason = "transport_failure"
             raise
@@ -92,7 +95,7 @@ def upper_bounds():
     return dict(counts)
 
 
-def run_mock_experiment(limits, binding_for, handler_for, *, max_runs=180, clock=time.monotonic):
+def run_mock_experiment(limits, binding_for, handler_for, *, max_runs=180, clock=time.monotonic, ledger=None):
     """Run the fixed schedule prefix only, using caller-supplied synthetic bindings
     and MockTransport handlers. Never read reference labels or provider credentials.
     Return partial output on quota/provider stop; no resume or real dispatch.
@@ -100,6 +103,25 @@ def run_mock_experiment(limits, binding_for, handler_for, *, max_runs=180, clock
     if type(max_runs) is not int or not 1 <= max_runs <= len(schedule()):
         raise ValueError("Invalid run limit")
     guard = Guard(limits, clock)
+    if ledger is not None:
+        from backend.app.ai.phase4_ledger import MockLedger
+        if not isinstance(ledger, MockLedger):
+            raise ValueError("Mock ledger required")
+
+    def dispatch(handler, req):
+        if ledger is None:
+            return handler(req)
+        provider = "groq" if str(req.url) == CHAT_BASE + "/chat/completions" else "nvidia"
+        reserve = len(req.content) + json.loads(req.content)["max_completion_tokens"] if provider=="groq" else 0
+        i = ledger.reserve(provider, reserve)
+        try:
+            response = handler(req)
+        except BaseException:
+            ledger.finish(i, success=False)
+            raise
+        ledger.finish(i, success=200 <= response.status_code < 300)
+        return response
+
     rows = []
     questions = {q.id: q for q in registry()}
     for identity in schedule()[:max_runs]:
@@ -107,7 +129,7 @@ def run_mock_experiment(limits, binding_for, handler_for, *, max_runs=180, clock
         binding = binding_for(questions[qid], condition)
         handler = handler_for(identity)
         row = run_mock_case(qid, condition, system, binding,
-                            lambda req: guard.request(handler, req))
+                            lambda req: guard.request(lambda r: dispatch(handler, r), req))
         rows.append(row)
         if guard.stop_reason:
             break

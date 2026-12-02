@@ -281,3 +281,8 @@ CONDITIONAL: automated batch audit checks pinned source mapping, raw/replay cons
 ## 2026-12-02 — Step 9.10
 
 PASS for reported scoring-core runtime only. CONDITIONAL for offline workflow and mock budget runner; synthetic tests pending. Structured checks are not independent human validation; A/B prose requires judgment, C canonical checks are narrow, proposed rubric requires review before freeze. Request ceilings are planned not actual usage; byte reservation not verified token count. No paid or hosted calls, no new scientific results or approvals.
+
+
+## Step 9.11A
+
+PASS for reported Step 9.10 software runtime. CONDITIONAL for persistent mock ledger pending tests; local rolling quota reservations do not certify free account access, actual tokens or billing. Proposed academic review amendment not approved; preserve human decisions. No model performance results.

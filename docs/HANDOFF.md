@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 4A Step 9.10 scoring core runtime PASS; Step 9.10.2–3 mock workflow and runner runtime pending; reference review/freeze and held-out authorization pending
+Current phase: Phase 4A Step 9.10 runtime PASS; Step 9.11A persistent mock quota ledger runtime pending; protocol and held-out authorization pending
 
 ## Verified progress
 
@@ -492,3 +492,14 @@ User transcript at 0a0e08d: clean tree before pull, 16 scoring tests passed twic
 Step 9.10.2–3: added phase4_workflow.py and phase4_runner.py and 15 synthetic tests. Offline queue requires explicit judgments for ambiguous/free prose; narrow C structured canonical numeric/abstention checks require actual output and independent draft-reference fields, not evidence alone. No partial report with unjudged completed records. Mock runner fixed schedule prefix, shared provider request/RPM caps, conservative Groq payload-byte/completion reservation and stop on HTTP failure, no retries or real transport. Bounds 240 Groq, 144 NVIDIA requests, not actual usage. No persistent daily ledger, actual tokenizer or live authorization yet. Runtime pending. Next clean fast-forward and active venv, python -m pytest -q backend/tests/test_phase4_workflow.py backend/tests/test_phase4_runner.py then python -m pytest -q backend/tests; expected 15/187, not observed. No reference/replay changes; no hosted inference. Pending final frozen execution contract, quota/account verification and reference-review amendment or completion; no forecasting required.
 
 Next chat: Continue https://github.com/Hansith04/indoor-environmental-ai; read AGENTS.md, README.md and all docs, especially HANDOFF.md, PHASE4_EVALUATION.md, RESEARCH_PLAN.md, PROJECT_RULES.md, LITERATURE_AND_PROTOCOL.md, ARCHITECTURE.md and SCIENCE_REVIEW.md. Step 9.10 core PASS at 0a0e08d, 16 targeted/172 regression tests twice. Step 9.10.2–3 mock scoring workflow and quota runner authored; verify 15 targeted/187 total tests in Codespaces. No real held-out inference until protocol amendment/review, rubric freeze and verified free-tier quotas; no paid services, fabricated results, replay regeneration or mandatory forecasting.
+
+
+## 2026-12-02 — Step 9.10 runtime PASS; Step 9.11A persistent accounting
+
+User Codespaces transcript: clean fast-forward 0a0e08d to 6d0aa51; 15 targeted tests PASS in 1.08s, 187 full tests PASS in 2.68s, 18 known nonfatal warnings each. Read-only schedule calculation 180 planned, 240 Groq/144 NVIDIA upper bounds; zero hosted requests in this mock-only path, no scientific evaluation. Final status clean. No independent rerun.
+
+Step 9.11A adds SQLite durable mock request ledger with immutable local budget, transactionally reserved before mock handler dispatch, rolling 60s/24h request and Groq byte-reservation caps, lifetime caps, clock rollback rejection, pending/failed request halt across reopen. Optional integration with mock runner; session counts include denied ledger attempts, ledger counts only reserved dispatches. No retry, no real HTTP, no run-resume journal or account-level quota assurance. Local ledger deletion/replacement or unrelated account traffic is outside guard; byte reservation is not verified model tokens. 14 synthetic tests authored, not executed. Next run targeted test_phase4_ledger.py and full suite (expected 14/201).
+
+Protocol review gate remains: 60 machine checked, 12 student approvals/48 pending, no corrections; no independent review. Seek actual supervisor acceptance of automated audit plus proportionate independent spot checks in place of repetitive 60-row manual review; this is a proposal, not approved amendment. Freeze rubric and pins before hosted outputs, confirm free quotas/account, implement durable run journal and hosted preflight. Do not acquire missing pollutants or add forecasting for core research.
+
+Next chat: Continue repository https://github.com/Hansith04/indoor-environmental-ai, read AGENTS.md, README.md and all docs, especially HANDOFF.md, PHASE4_EVALUATION.md, RESEARCH_PLAN.md, PROJECT_RULES.md, LITERATURE_AND_PROTOCOL.md, ARCHITECTURE.md and SCIENCE_REVIEW.md. Step 9.10 runtime PASS at 6d0aa51: 15 targeted, 187 regression tests, 180 scheduled, upper bounds 240 Groq/144 NVIDIA, clean tree. Step 9.11A persistent mock ledger authored; verify 14 targeted/201 full tests. Continue protocol freeze/preflight and resumable execution journal before any authorized hosted run. No paid services, fabricated approvals, unnecessary review repetition, forecasting or replay regeneration.

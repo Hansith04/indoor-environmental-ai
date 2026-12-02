@@ -200,3 +200,6 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 
 
 2026-12-02 — Recorded scoring core runtime PASS (16 targeted, 172 regression, twice at 0a0e08d); authored offline scoring workflow and mock quota runner with 15 tests, runtime pending. No data, inference, approval or scientific result changes.
+
+
+2026-12-02 — Step 9.10 runtime PASS at 6d0aa51 (15 targeted/187 regression, schedule 180, clean tree); added persistent mock quota ledger and integration, 14 synthetic tests pending. No held-out runs or data changes.
