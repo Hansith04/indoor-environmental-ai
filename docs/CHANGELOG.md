@@ -165,3 +165,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-02 — Phase 4A resumed from 93a4f99; remote comparison to hosted-tested 786e74b confirmed documentation-only changes. Recorded Step 9.1.1–9.1.2 read-only readiness instructions and pending status. No code, model, data or experimental result changes.
 
 2026-12-02 — Step 9.1 readiness PASS at 467bc9b from user transcript; existing Python environment and data artifacts present, clean Git status. Documented Step 9.2 pinned hash checks and aggregate-only profile extraction. No code, data, provider or scientific result changes.
+
+2026-12-02 — Step 9.2 PASS at 9a20fa8, five SHA256 matches, 21 aggregate profiles, no complete long windows. Added read-only scripts/check_phase4_sampling.py and proposed stratified pilot feasibility gate. Script runtime pending; no source/replay edits, selected cases or hosted experiments.

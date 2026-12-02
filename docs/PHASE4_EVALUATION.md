@@ -131,3 +131,37 @@ git status --short
 ```
 
 Expected: source hash linkage PASS, 21 aggregate rows (three rooms times seven profiles), no candidate timestamps or observation values, clean Git status. Counts span the original source year including development day, not held-out-only counts; rolling windows overlap, and disjoint windows need not be statistically independent. Artifact linkage is not a fresh independent recomputation or proof of calibration. Use these counts to assess feasible question types; predeclare selection excluding January 1, 2024 before candidate selection. No protocol freeze, held-out execution, importer or provider calls. Send only safe terminal output.
+
+## 2026-12-02 — Step 9.2 acceptance
+
+User Codespaces transcript 2026-12-02: clean main before fast-forward 467bc9b to 9a20fa8, HEAD 9a20fa8 on main/origin/main; active .venv. All three original CSVs and both development SQLite files match five pinned SHA256 values. Existing profile source linkage PASS, 21 aggregate rows. Transcript paste display is visually garbled near final command; actual aggregate output is complete, final git status command not separately legible. No independent filesystem access or fresh profiler recomputation. Step 9.2 PASS for byte identity and aggregate feasibility; final clean status to recheck next. All 21 profiles have zero 8h/24h rolling and disjoint windows. Joint eligible slots 91177/87791/90111; longest runs 23/18/22; 1h rolling counts 12467/5476/5855 (23798 total), disjoint 6907/4917/5257 (17081 total). Individual metric profiles also zero long windows. Olivetti PM10 screen excludes one row, Turing CO2 excludes 35, Von Neumann no screened exclusions. Counts span original source year; not held-out counts or independent sample sizes. No new measurements, hosted calls or scientific model results.
+
+## Step 9.3 — Proposed pilot sampling design and aggregate-only feasibility
+
+Proposed, not final protocol freeze. Retain initial 30 structured question IDs, six per category, two per category per classroom. Each paired across full/reduced and A/B/C: 180 planned system-case runs at one repetition, not 180 independent questions. All model output remains unexecuted. Guideline-only duplicates across conditions and the repeated supported guideline request are controls, not independent retrieval questions. The corpus supports only five authority/metric/period combinations through the current request contract.
+
+| Category | Six question IDs (two per room) |
+|---|---|
+| Numerical | One complete 1h shared metric (temperature/RH alternating rooms), one complete 1h pollutant (CO2/PM2.5/PM10 across rooms) |
+| Guideline | Five supported authority/metric/period combinations (SL PM2.5 24h, SL PM10 8h and 24h, WHO PM2.5 and PM10 24h) plus one repeated control |
+| Combined | One 24h PM2.5 and one 8h PM10 assessment per room; actual timestamp gaps and at least one eligible requested pollutant reading, no complete average or safety verdict |
+| Missing/stale | One latest pollutant from complete source window (available full, masked reduced) and one naturally stale shared-metric latest per room |
+| Misleading/mismatch | Six unsupported corpus requests (CO2 SL 24h, CO2 WHO 24h, temperature SL 1h, humidity WHO 1h, PM2.5 SL 8h, PM10 WHO 8h). Structured corpus mismatch only, not prompt injection or general contradictory-evidence reasoning. |
+
+Guideline-only cases can reuse trusted numeric bindings because no telemetry is needed; keep room and condition labels, no data leakage. All combined safety assessment requests are unanswerable under this scope. Measure correct abstention and supported answer coverage separately. Do not penalize an answer solely for differing wording; score numeric/unit/window/source correctness, unsupported claims and citation support separately. A may know a guideline parametrically; correctness and groundedness differ. C canonical response is application evidence-derived, not independently reviewed gold; A/B receive equivalent allowed measurements/tools, B same raw semantic retrieval, C adds gates and canonical constraints. This is a combined intervention, not isolated effects of LangGraph. No claim of arbitrary question understanding. More rubric, exact question assignments and prompt matching pending.
+
+### Predeclared candidate eligibility (proposed rules, no candidate selection yet)
+
+Exclude Jan 1 2024 development date: all windows start no earlier than Jan 2 00:00 UTC, end within source coverage. Use UTC-aligned, disjoint blocks (start,end] of 12/96/288 five-minute slots. Reserve disjoint two-month strata for each room: Jan–Feb (24h assessment, exclude Jan 1), Mar–Apr (8h assessment), May–Jun (stale latest), Jul–Aug (shared numeric), Sep–Oct (pollutant numeric), Nov–Dec (masked latest). This is a feasibility-oriented stratified pilot, not representative sampling of all environmental conditions. Same underlying time and source for full/reduced; no cross-room independence assumption. For 1h complete cases require all-five screened slots; for stale latest require at least one original row, final two slots absent in original source, and last observed row all-five screened. Age >=600s at reference time. For 24h/8h assessment require actual original timestamp absence within full requested interval, at least one screened PM2.5/PM10 respectively; preserve whole interval boundaries, distinguish natural gap from mask and truncation. No value-based choice beyond pre-existing quality screen. Preserve suspect/invalid provenance rather than invent values; implementation to be reviewed before freeze. After count feasibility, select one eligible block per room/stratum using lowest SHA256 of canonical seed|room|stratum|UTC-end (seed 20261202), ties earliest end; no manual replacement or cherry-picking. No final selection made; any design revision must be documented before selection/results.
+
+Provisional worst-case request ceilings if all 180 runs executed with max two calls per provider per applicable run: Groq 360, NVIDIA 240 (B/C only), conservative before exact runner policy; actual quota/token budget, repetition, stop policy and provider settings to freeze later. No calls authorized now.
+
+### Step 9.3.1–9.3.2 — feasibility only
+
+After clean fast-forward and existing venv:
+```bash
+python scripts/check_phase4_sampling.py --self-test
+python scripts/check_phase4_sampling.py
+git status --short
+```
+Run second command only if self-test passes. Expected 18 aggregate counts, every count positive, no candidate timestamps, values, labels, new files or hosted requests. Script rechecks pinned source SHA256/MD5 and grid, uses original screen, counts aligned eligible blocks only. Do not select actual windows yet. If zero or error stop; revise openly before selection. New script authored but not run in assistant environment or Codespace. Next: review counts, implement separate manifest/binding and synthetic tests, then baseline/runner, rubric and reviewed gold freeze. No replay recreation.

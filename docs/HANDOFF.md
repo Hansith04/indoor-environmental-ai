@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 pending; hardware verification deferred
+Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 pending; hardware verification deferred
 
 ## Verified progress
 
@@ -325,3 +325,9 @@ Exact next task: Step 9.1.1 reopen the existing Codespace (do not create/delete/
 User Codespaces transcript on 2026-12-02: clean main before fast-forward 786e74b to 467bc9b, HEAD 467bc9b on main/origin/main/origin/HEAD. Active existing .venv; Python 3.14.2; pip check no broken requirements. Raw CSVs present (Olivetti 4.6M, Turing 4.4M, Von Neumann 4.5M); quality audit 4.8K and window profile 35K; full.sqlite 76K, reduced.sqlite 40K, manifest.json 2.3K. Final git status --short empty. Step 9.1.1–9.1.2 PASS for readiness/file presence only, not fresh hash, regression, calibration or experimental acceptance. No hosted calls or replay regeneration reported. No independent Codespaces shell access.
 
 Next: Step 9.2.1 verify all five pinned SHA256 digests and Step 9.2.2 extract aggregate-only per-metric window counts from existing JSON, following PHASE4_EVALUATION.md. Stop on discrepancy. No new held-out selection, runs, provider calls or importer. Protocol remains unfrozen; hardware, MLflow/noise, quota and supervisor verification pending.
+
+## 2026-12-02 — Step 9.2 acceptance and Step 9.3 preparation
+
+User Codespaces transcript 2026-12-02: clean main before fast-forward 467bc9b to 9a20fa8, HEAD 9a20fa8 on main/origin/main; active .venv. All three original CSVs and both development SQLite files match five pinned SHA256 values. Existing profile source linkage PASS, 21 aggregate rows. Transcript paste display is visually garbled near final command; actual aggregate output is complete, final git status command not separately legible. No independent filesystem access or fresh profiler recomputation. Step 9.2 PASS for byte identity and aggregate feasibility; final clean status to recheck next. All 21 profiles have zero 8h/24h rolling and disjoint windows. Joint eligible slots 91177/87791/90111; longest runs 23/18/22; 1h rolling counts 12467/5476/5855 (23798 total), disjoint 6907/4917/5257 (17081 total). Individual metric profiles also zero long windows. Olivetti PM10 screen excludes one row, Turing CO2 excludes 35, Von Neumann no screened exclusions. Counts span original source year; not held-out counts or independent sample sizes. No new measurements, hosted calls or scientific model results.
+
+Next: Step 9.3.1–9.3.2 per PHASE4_EVALUATION.md; sync clean main and run new aggregate-only sampling feasibility script self-test and real source counts. Draft 30 paired question IDs, six disjoint strata per room, no candidate selection or protocol freeze. New script untested. Stop on error/zero counts; no hosted requests or importer. Final hosted tested checkpoint 786e74b. Hardware, MLflow/noise, reviewed gold, quota and supervisor verification pending.
