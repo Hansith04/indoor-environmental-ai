@@ -211,3 +211,7 @@ Draft labels generated at d959faa, human review pending. Step 9.9 specifies cons
 ## 2026-12-02 — Reference audit acceptance (not protocol freeze)
 
 Reported consistency checks passed; no actual human approvals recorded. Human review remains required. A reference excerpt was disclosed in project chat during manual review; exclude chat/reference material from evaluated system inputs and development tuning; no evidence of evaluated-agent exposure. Preserve the prespecified design and report the limitation. No new scientific claims, sources, or held-out inference.
+
+## 2026-12-02 — Guideline source scope recheck
+
+SL official PDF p.9 Table 2 rechecked visually; WHO 2021 pollutant summary and executive summary Table 0.1 (https://www.ncbi.nlm.nih.gov/books/NBK574582/table/fm-ch1.tab1/) rechecked. Existing four curated records agree on PM levels; WHO daily values follow 99th-percentile convention (3–4 exceedance days/year). No single-window compliance conclusion; SL lecture-hall applicability remains unverified. Corpus unchanged; no protocol freeze or human approval inferred.
