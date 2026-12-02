@@ -197,3 +197,6 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-02 — Added read-only batch reference audit and 12 synthetic test cases; runtime pending. Refactored source reconciliation into callable summary. Human decisions and reference artifacts unchanged.
 
 2026-12-02 — Automated reference audit runtime PASS at 6cd39ed (156 regression tests, 60 machine-checked labels, worksheet unchanged). Added operator-only scoring/aggregation core and 16 synthetic tests; runtime pending. No new approvals or experimental results.
+
+
+2026-12-02 — Recorded scoring core runtime PASS (16 targeted, 172 regression, twice at 0a0e08d); authored offline scoring workflow and mock quota runner with 15 tests, runtime pending. No data, inference, approval or scientific result changes.

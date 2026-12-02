@@ -276,3 +276,8 @@ PASS for reported worksheet integrity (12 student approvals, unchanged digest). 
 ## 2026-12-02 — Step 9.9.8
 
 CONDITIONAL: automated batch audit checks pinned source mapping, raw/replay consistency, masks, status and worksheet integrity; no independent human review or performance claim. Tests and actual audit pending. Existing per-label human-review requirement remains until supervisor-approved protocol amendment; no automatic approvals. Prior recorded public source checks support five mapping combinations, not local applicability or safety.
+
+
+## 2026-12-02 — Step 9.10
+
+PASS for reported scoring-core runtime only. CONDITIONAL for offline workflow and mock budget runner; synthetic tests pending. Structured checks are not independent human validation; A/B prose requires judgment, C canonical checks are narrow, proposed rubric requires review before freeze. Request ceilings are planned not actual usage; byte reservation not verified token count. No paid or hosted calls, no new scientific results or approvals.
