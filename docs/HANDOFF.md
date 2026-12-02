@@ -377,3 +377,7 @@ Next: Step 9.9.2 actual local human review, starting with OL-N1 full/reduced if 
 ## Step 9.9.2 — Local worksheet editing assistance
 
 User reports difficulty identifying editable CSV columns in VS Code. Provide a local interactive terminal helper for OL-N1 full/reduced rows only: prevalidate existing worksheet, display reference details locally, prompt separately for actual human decisions and specific review notes, preserve immutable fields and existing decisions, back up before atomic save, then run --check-review. No automatic approval, no shared label contents, no hosted calls or replay changes. Helper supplied as terminal code, not added to repository or executed by assistant. Last confirmed review counts remain 60 pending, zero approved until new transcript arrives. Continue Step 9.9.2; mock-only runner may proceed independently, no held-out inference until freeze.
+
+## Step 9.9.2 — Interactive review stdin correction
+
+User screenshot shows prevalidation PASS with 60 pending, followed by EOFError at reviewer name: Python heredoc consumed stdin. No worksheet save reached. Use a temporary Python script outside the repository and launch it separately with terminal stdin. Review decisions remain human-only, preserve fixed fields, validate before and after saving, share counts/hash only. No runner or protocol change, no hosted requests. Corrected helper not executed by assistant; actual review remains pending.
