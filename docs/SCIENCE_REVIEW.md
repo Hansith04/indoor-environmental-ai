@@ -252,3 +252,7 @@ PASS for reported common mock gate at cb776ec, 19 targeted/107 total/66 offline 
 ## 2026-12-02 — Step 9.8 acceptance and review gate
 
 PASS for reported draft preparation at d959faa, 12 new/119 total tests, 60 labels and expected answerability counts. PASS as design: reference/replay consistency audit, separate human review worksheet with preserved label hashes, explicit scoring rules and denominators. CONDITIONAL: review script runtime, actual human review and approval, official source applicability, final rubric and quota-controlled runner, protocol freeze, supervisor verification. Automated agreement is not independent human verification. No scientific model results.
+
+## 2026-12-02 — Step 9.9.1 acceptance review
+
+PASS for user-reported 128-test regression and automated reference consistency audit (60 labels, 36 bindings, 36 measurement and 36 guideline-scope checks). CONDITIONAL for actual human review (0/60 approved), independence and supervisor verification, official source scope, rubric/runner freeze and free quota. Numerical pair inspected but not signed off. One reference excerpt appeared in project chat; keep all such material isolated from evaluated systems and development tuning; disclose this limitation in methodology. No scientific performance results or independent execution.

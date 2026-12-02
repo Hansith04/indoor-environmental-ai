@@ -207,3 +207,7 @@ Independent decimal arithmetic from pinned raw source and previously verified gu
 ## Phase 4A human review and rubric clarification (2026-12-02)
 
 Draft labels generated at d959faa, human review pending. Step 9.9 specifies consistency audit, per-label review and exact citation coverage criteria as distinct from numerical factual correctness. Review scope remains original source and four-record guideline corpus, no new literature claims. Final rubric and protocol not frozen.
+
+## 2026-12-02 — Reference audit acceptance (not protocol freeze)
+
+Reported consistency checks passed; no actual human approvals recorded. Human review remains required. A reference excerpt was disclosed in project chat during manual review; exclude chat/reference material from evaluated system inputs and development tuning; no evidence of evaluated-agent exposure. Preserve the prespecified design and report the limitation. No new scientific claims, sources, or held-out inference.

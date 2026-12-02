@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 PASS; Step 9.5 PASS; Step 9.6 PASS; Step 9.7 PASS; Step 9.8 PASS; Step 9.9 pending; hardware verification deferred
+Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 PASS; Step 9.5 PASS; Step 9.6 PASS; Step 9.7 PASS; Step 9.8 PASS; Step 9.9.1 PASS (reported); Step 9.9.2 human review pending; hardware verification deferred
 
 ## Verified progress
 
@@ -367,3 +367,9 @@ Next: Step 9.8.1–9.8.2 in PHASE4_EVALUATION.md, new synthetic reference tests,
 User Codespaces transcript 2026-12-02: clean main fast-forward cb776ec to d959faa, active .venv. 12 targeted reference tests passed (1.03s), 119 full regression tests passed (2.96s), 18 nonfatal dependency deprecation warnings each. Draft reference generation PASS: 60 labels; full 15 answerable/15 unanswerable, reduced 9/21; reference SHA256 d0481c654aff810a247a7d188a6d1c2802b9e1b352977870e4bed79d4be667b0. review_status pending, hosted_requests 0, scientific_evaluation false, final git status --short empty. Step 9.8 PASS for draft generation only; no human approval, no independent Codespace execution, no held-out AI performance. Preserve existing draft and both replay snapshots.
 
 Next: Step 9.9.1 reference audit/worksheet synthetic tests, full regression, one-time local worksheet creation per PHASE4_EVALUATION.md. Expected 9 new/128 total, 60 pending rows; share counts/hash only. Step 9.9.2 actual human review, never auto-approve. Real runner development may proceed with mocks while review pending; no held-out inference before review and freeze. Hardware, MLflow/noise, quota and supervisor verification pending.
+
+## 2026-12-02 — Step 9.9.1 acceptance and 9.9.2 continuation
+
+User-reported Step 9.9.1 PASS at db6e975 (128 regression tests; not independently executed). Latest local --check-review transcript PASS: 60 labels, 36 bindings, 36 measurement checks, 36 guideline-scope checks; 60 pending, 0 approved, 0 needs_correction, review_complete false, review SHA256 41bf7319add0554d421b5eb57c1e8f1785d67071794eccee820e9901bc85690d; hosted_requests 0, scientific_evaluation false. One numerical pair (OL-N1) was manually inspected, with matching full/reduced arithmetic in user transcript, but no human worksheet decision recorded. A held-out reference excerpt was shared in project chat during review; not evidence of exposure to evaluated agents, but exclude this chat/reference material from model inputs, further development tuning and runner contexts. Do not share more held-out values or timestamps. Preserve existing local draft, worksheet and replay snapshots.
+
+Next: Step 9.9.2 actual local human review, starting with OL-N1 full/reduced if the reviewer independently confirms interval, original source, units and masking. Edit only decision, reviewer, review_date and review_notes; record actual identity/date and specific checks, or needs_correction for discrepancies. Do not infer independent or supervisor approval. Share only --check-review counts/hash. Mock-only runner development with synthetic fixtures may proceed separately; no held-out inference before reviewed references, scoring rubric/runner and protocol freeze, verified free quota and authorization. No paid services or replay regeneration. Deadline 2026-12-15.
