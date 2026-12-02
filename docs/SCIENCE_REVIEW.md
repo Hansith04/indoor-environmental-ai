@@ -271,3 +271,8 @@ PASS for reported source consistency runtime and assistant verification of four 
 ## Step 9.9.7 paired review
 
 PASS for reported worksheet integrity (12 student approvals, unchanged digest). PASS as design: shared evidence inspection with separate condition-specific decisions, no automated approval. CONDITIONAL for paired editor synthetic/runtime acceptance, actual remaining human review, reviewer independence, supervisor verification and final protocol freeze. No scientific performance results.
+
+
+## 2026-12-02 — Step 9.9.8
+
+CONDITIONAL: automated batch audit checks pinned source mapping, raw/replay consistency, masks, status and worksheet integrity; no independent human review or performance claim. Tests and actual audit pending. Existing per-label human-review requirement remains until supervisor-approved protocol amendment; no automatic approvals. Prior recorded public source checks support five mapping combinations, not local applicability or safety.
