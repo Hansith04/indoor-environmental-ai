@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 pending; hardware verification deferred
+Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 PASS; Step 9.5 pending; hardware verification deferred
 
 ## Verified progress
 
@@ -337,3 +337,5 @@ Next: Step 9.3.1–9.3.2 per PHASE4_EVALUATION.md; sync clean main and run new a
 User Codespaces transcript 2026-12-02: clean main before fast-forward 9a20fa8 to f256be3, HEAD f256be3, active .venv. Synthetic sampling feasibility self-test PASS; real count script PASS, final git status --short empty. All 18 room/stratum counts positive. In order assessment24, assessment8, stale_latest, numeric_shared, numeric_pollutant, masked_latest: Olivetti 59/183/27/142/147/157 (715); Turing 59/172/37/54/50/52 (424); Von Neumann 57/183/26/58/58/53 (435). Column totals 175/538/90/254/255/262, grand total 1574, smallest stratum 26. Original checksums checked by script. No actual held-out selection, values, output labels, importer or hosted calls. Feasibility gate PASS, not scientific model performance. Prior Step 9.2 status ambiguity resolved by clean status in this transcript.
 
 Next: Step 9.4 synthetic evaluation binding tests, full regression and unchanged development replay regression per PHASE4_EVALUATION.md. New phase4_binding.py and test_phase4_binding.py authored, not executed. No existing source/replay or Phase 3 code changes. Expected 17 new/70 total tests and 66 offline graph invocations, not actual results. No selection, snapshot generation, hosted calls or held-out runs. Protocol unfrozen. Hardware, MLflow/noise, gold review, quota and supervisor verification pending.
+
+## 2026-12-02 — Step 9.4 acceptance and Step 9.5 preparation\n\nUser Codespaces transcript 2026-12-02: clean main before fast-forward f256be3 to 55ca568; HEAD 55ca568, active .venv. Targeted binding tests 17 passed, 17 LangSmith deprecation warnings, 0.29s. Full regression 70 passed, 18 warnings (17 LangSmith + 1 Chroma), 5.79s. Existing offline development replay 66 graph invocations PASS, three classrooms and both conditions, scientific_evaluation false, hosted_requests 0. Final git status --short empty. Step 9.4 software gate PASS. No actual held-out snapshot or model performance; no new hosted requests. Transcript only; no independent Codespaces execution.\n\nNext: Step 9.5.1–9.5.2 per PHASE4_EVALUATION.md, clean sync, synthetic snapshot self-test then one local actual snapshot preparation if pass. New script authored, not run. Selection serialization fixed before execution. No held-out inference, gold/model outputs, paid services, existing replay recreation or protocol freeze. Share counts/digest only. Hardware, MLflow/noise, quota, reviewed labels and supervisor verification pending.

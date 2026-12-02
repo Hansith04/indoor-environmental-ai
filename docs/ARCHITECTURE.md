@@ -119,3 +119,5 @@ Phase 3B.2 scoped hosted development acceptance passed at final tested commit 78
 ## Phase 4A trusted evaluation binding (authored, runtime pending)
 
 Separate condition/case-scoped SQLite and strict manifest, externally pinned manifest digest, source and selected database hash, validated UTC interval and bounded read-only CaseTools. No paired full DB or raw CSV read by reduced binding. No actual evaluation snapshot or baseline implemented yet. Reuses Phase 2 tools and structured Phase 3 request contract; Phase 3 source unchanged. See PHASE4_EVALUATION.md for limitations and test gate.
+
+## Phase 4A snapshot preparation (authored, runtime pending)\n\nSynthetic binding acceptance PASS at 55ca568 (17 new tests, 70 regression, 66 development graph invocations). New trusted preparation script selects one block per room/stratum, writes separate full/reduced per-case snapshots, validates exact source-derived rows and matched shared rows, and emits operator-only manifest pins. No inference, gold answers, actual prepared snapshots or final protocol freeze yet. See PHASE4_EVALUATION.md.
