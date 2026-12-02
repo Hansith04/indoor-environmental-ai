@@ -187,3 +187,9 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-02 — Recorded two student reference approvals; added read-only batch raw/replay reconciliation helper (runtime pending). No scientific results or data changes.
 
 2026-12-02 — Batch raw/replay reconciliation runtime PASS at 58b2dfc; official guideline sources rechecked. Documentation only; no changes to corpus, references or replay.
+
+
+## 2026-12-02 — Paired reference review editor
+
+- Added --paired mode to scripts/edit_phase4_review.py; limit counts pairs, existing nonpending decisions preserved, each pending condition requires explicit human decision and notes, existing validated save retained.
+- Added synthetic tests in backend/tests/test_phase4_paired_review.py; runtime pending. No reference, replay, inference or scoring changes.
