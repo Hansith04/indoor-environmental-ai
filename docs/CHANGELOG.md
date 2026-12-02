@@ -163,3 +163,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-01 — Step 8.9 combined assessment PASS at 786e74b; both tools, correct guideline, 12/288 valid, null aggregate and answer, mandatory abstention, 3 HTTP 200, 1.517105 s summed latency. Phase 3B.2 scoped development closure: five cases, 12 HTTP 200, 3813 Groq and 338 NVIDIA tokens. Added PHASE4_EVALUATION.md proposed preparation protocol. No implementation changes or scientific results.
 
 2026-12-02 — Phase 4A resumed from 93a4f99; remote comparison to hosted-tested 786e74b confirmed documentation-only changes. Recorded Step 9.1.1–9.1.2 read-only readiness instructions and pending status. No code, model, data or experimental result changes.
+
+2026-12-02 — Step 9.1 readiness PASS at 467bc9b from user transcript; existing Python environment and data artifacts present, clean Git status. Documented Step 9.2 pinned hash checks and aggregate-only profile extraction. No code, data, provider or scientific result changes.

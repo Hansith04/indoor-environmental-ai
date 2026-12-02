@@ -67,3 +67,67 @@ cutoff confirmation pending. Dashboard/alerts and thesis evidence remain require
 Step 9.1.1: reopen existing Codespace, check branch and clean working tree with `git status`; if clean on main, run `git pull --ff-only origin main` and `git log -1 --oneline`. Activate `source .venv/bin/activate`. Stop if the branch is dirty/diverged or the existing environment is missing.
 
 Step 9.1.2: run the immediate read-only local readiness check above. Accept only after actual transcript review: pip check clean, three source CSVs, existing processed audit/profile artifacts and original full.sqlite, reduced.sqlite and manifest.json present, and clean tracked status. File presence is not a checksum or runtime acceptance; a later read-only hash check can confirm original snapshots. Do not output raw observations, candidate timestamps/values or held-out labels. No importer, dependency installation, hosted calls, or held-out tests. Next design step is aggregate-only per-metric feasibility review. Protocol and sample design remain unfrozen.
+
+## 2026-12-02 — Step 9.1 readiness acceptance
+
+User Codespaces transcript on 2026-12-02: clean main before fast-forward 786e74b to 467bc9b, HEAD 467bc9b on main/origin/main/origin/HEAD. Active existing .venv; Python 3.14.2; pip check no broken requirements. Raw CSVs present (Olivetti 4.6M, Turing 4.4M, Von Neumann 4.5M); quality audit 4.8K and window profile 35K; full.sqlite 76K, reduced.sqlite 40K, manifest.json 2.3K. Final git status --short empty. Step 9.1.1–9.1.2 PASS for readiness/file presence only, not fresh hash, regression, calibration or experimental acceptance. No hosted calls or replay regeneration reported. No independent Codespaces shell access.
+
+## Step 9.2 — Integrity and aggregate feasibility (pending)
+
+### Step 9.2.1 — Verify original bytes (read-only)
+
+```bash
+sha256sum -c <<'EOF'
+7fa8aeb35e36da38b4591178510c856cdfacc05f913fb240c91d92903ff74e23  data/raw/urbino/olivetti.csv
+db703db04b098301ecd9455f2ebffcda1b79f4c9aff1bafe01d52d5bec5fe430  data/raw/urbino/turing.csv
+452dd54f190c61fceeb6e347314acdaac72ddf9df4fbce48dcd17cb977733a3c  data/raw/urbino/von_neumann.csv
+7ab634775dd08fa64938ecb966f0e7536d0ac64e5f82cbbc2017bd10b2fb0985  data/replay/urbino-v1-development-01/full.sqlite
+9253d85e78c667ae7bc6c6263b8e9dee7866eff97c343c715c21026c1162bf8c  data/replay/urbino-v1-development-01/reduced.sqlite
+EOF
+```
+
+All five must report OK. Stop on any mismatch; do not regenerate files.
+
+### Step 9.2.2 — Aggregate-only feasibility
+
+Only after all hashes pass, read the existing profiler artifact, not raw candidate records:
+
+```bash
+python - <<'PY'
+import hashlib
+import json
+from pathlib import Path
+
+p = json.loads(Path("data/processed/urbino_window_profile.json").read_text())
+assert p["doi"] == "10.5281/zenodo.17487080"
+assert p["cadence_seconds"] == 300
+assert p["window_keys_are_minutes"] is True
+assert sorted(f["file"] for f in p["files"]) == [
+    "olivetti.csv", "turing.csv", "von_neumann.csv"
+]
+rows = []
+for f in p["files"]:
+    raw = Path("data/raw/urbino") / f["file"]
+    assert hashlib.sha256(raw.read_bytes()).hexdigest() == f["sha256"]
+    profiles = {
+        "timestamp_only": f["timestamp_only"],
+        "all_five": f["all_five_screened"],
+        **f["per_metric_screened"],
+    }
+    for metric, s in profiles.items():
+        w = s["windows"]
+        rows.append((
+            raw.stem, metric, s["eligible_slots"],
+            s["longest_consecutive_slots"],
+            *(w[k]["nonoverlapping_count"] for k in ("60", "480", "1440")),
+            *(w[k]["rolling_count"] for k in ("60", "480", "1440")),
+        ))
+print("Profiler source hashes match: PASS")
+print("room metric eligible longest_slots 1h_disjoint 8h_disjoint 24h_disjoint 1h_rolling 8h_rolling 24h_rolling")
+for row in rows:
+    print(*row)
+PY
+git status --short
+```
+
+Expected: source hash linkage PASS, 21 aggregate rows (three rooms times seven profiles), no candidate timestamps or observation values, clean Git status. Counts span the original source year including development day, not held-out-only counts; rolling windows overlap, and disjoint windows need not be statistically independent. Artifact linkage is not a fresh independent recomputation or proof of calibration. Use these counts to assess feasible question types; predeclare selection excluding January 1, 2024 before candidate selection. No protocol freeze, held-out execution, importer or provider calls. Send only safe terminal output.

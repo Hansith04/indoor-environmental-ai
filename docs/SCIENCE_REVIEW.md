@@ -220,3 +220,7 @@ PASS for five scoped hosted development cases based on user transcripts; combine
 ## 2026-12-02 — Phase 4A resumption review
 
 PASS as design: verify existing environment and artifacts read-only before modifying evaluation code; separate software acceptance from held-out performance. Remote comparison 786e74b..93a4f99 shows documentation-only changes. CONDITIONAL: local readiness, per-metric feasibility, independently reviewed labels, paired sample counts, comparability of A/B/C generation constraints, rubric, frozen protocol and quota budget. The current C assessment gate always abstains; report answerable coverage and appropriate abstention separately. No new experiments, local checks, measurements, or provider calls performed. No new methodological selection or literature claim made at this readiness gate.
+
+## 2026-12-02 — Step 9.1 readiness review
+
+PASS for reported readiness/file-presence gate at 467bc9b; Python 3.14.2, pip check clean, expected artifacts present and clean Git status. CONDITIONAL for byte identity and aggregate per-metric feasibility until Step 9.2. Aggregate-only review before selection prevents candidate-value cherry-picking; existing profile spans development and future eligible dates, not a held-out sample. Disjoint windows are not necessarily independent. No scientific performance results or new literature claims. Protocol freeze, A/B baselines, reviewed labels, actual quotas, physical sensing and supervisor verification pending.

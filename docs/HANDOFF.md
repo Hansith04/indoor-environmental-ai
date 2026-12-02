@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness pending; hardware verification deferred
+Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 pending; hardware verification deferred
 
 ## Verified progress
 
@@ -319,3 +319,9 @@ User explicitly confirms last completed local task is Step 8.9.1–8.9.3 (combin
 GitHub main independently verified at 93a4f991c228cb4653f9ab292696ae0cc10da6a9. Compare against final hosted tested checkpoint 786e74b: ten commits ahead, nine changed paths, documentation only (README and docs); no backend, dependency, corpus or replay code changes. Prior acceptance remains scoped to the user transcripts: 53 regression tests including 19 mocked provider tests, 66 offline replay invocations and five hosted development cases / 12 HTTP 200 responses. No new local or hosted runs in this session. User confirms Step 8.9.1–8.9.3 completed, Step 9.1 not executed. 
 
 Exact next task: Step 9.1.1 reopen the existing Codespace (do not create/delete/rebuild it), check clean Git status and main branch, fast-forward origin/main and inspect HEAD; activate existing .venv. Step 9.1.2 run the read-only readiness commands in PHASE4_EVALUATION.md and send terminal output only. No raw observations, gold answers, credentials or candidate values. Stop on dirty/diverged branch, missing files or dependency errors. No reinstall, importer, hosted requests, held-out execution or protocol freeze in this step. Next review aggregate per-metric window feasibility and define deterministic selection before any held-out cases or outputs. Existing assessment always abstains; score answerable coverage and justified abstention separately and compare matched A/B/C, not isolated retrieval/orchestration effects if constraints differ. Hardware, MLflow/noise, supervisor verification, private free quotas and exact deadline cutoff remain unresolved. Deadline 2026-12-15 user-reported.
+
+## 2026-12-02 — Step 9.1 readiness acceptance
+
+User Codespaces transcript on 2026-12-02: clean main before fast-forward 786e74b to 467bc9b, HEAD 467bc9b on main/origin/main/origin/HEAD. Active existing .venv; Python 3.14.2; pip check no broken requirements. Raw CSVs present (Olivetti 4.6M, Turing 4.4M, Von Neumann 4.5M); quality audit 4.8K and window profile 35K; full.sqlite 76K, reduced.sqlite 40K, manifest.json 2.3K. Final git status --short empty. Step 9.1.1–9.1.2 PASS for readiness/file presence only, not fresh hash, regression, calibration or experimental acceptance. No hosted calls or replay regeneration reported. No independent Codespaces shell access.
+
+Next: Step 9.2.1 verify all five pinned SHA256 digests and Step 9.2.2 extract aggregate-only per-metric window counts from existing JSON, following PHASE4_EVALUATION.md. Stop on discrepancy. No new held-out selection, runs, provider calls or importer. Protocol remains unfrozen; hardware, MLflow/noise, quota and supervisor verification pending.
