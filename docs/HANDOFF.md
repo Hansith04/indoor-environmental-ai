@@ -381,3 +381,5 @@ User reports difficulty identifying editable CSV columns in VS Code. Provide a l
 ## Step 9.9.2 — Interactive review stdin correction
 
 User screenshot shows prevalidation PASS with 60 pending, followed by EOFError at reviewer name: Python heredoc consumed stdin. No worksheet save reached. Use a temporary Python script outside the repository and launch it separately with terminal stdin. Review decisions remain human-only, preserve fixed fields, validate before and after saving, share counts/hash only. No runner or protocol change, no hosted requests. Corrected helper not executed by assistant; actual review remains pending.
+
+Step 9.9.2: user reports interactive worksheet saved successfully after OL-N1 prompts. Two approvals expected but not yet validated; last confirmed counts remain 60 pending. Actual review notes described numerical agreement only; original source, interval, unit and mask verification remain to be confirmed before treating approvals as complete human reference review. Next run --check-review and share summary only. No held-out inference or protocol freeze.
