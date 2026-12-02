@@ -62,7 +62,7 @@ def test_unrun_denominator():
 def test_unknown_id():
     r=score_run(("SYN-1","full","A"),label(),output(cited_evidence_ids=["unknown"]),
                 judgment(grounded=False,supported_citation_ids=[]))
-    assert r["unsupported_claim"] and not r["supported"]
+    assert r["unknown_citation"] and not r["unsupported_claim"] and not r["supported"]
 
 
 def test_missing_telemetry_citation():
