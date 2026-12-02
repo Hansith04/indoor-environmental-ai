@@ -240,3 +240,7 @@ PASS for reported synthetic binding and regression gate at 55ca568: 17 targeted,
 ## 2026-12-02 — Step 9.5 and baseline implementation review
 
 PASS for reported deterministic preparation at 058212c, 18 paired cases/36 stores, 5460/2184 rows and recorded external pin digest; no AI output. PASS as design: A/B match generation prompt/settings and tools, B adds semantic retrieval; do not treat all abstentions as correct or silently repair outputs. CONDITIONAL: baseline mock/runtime gates, C integration/raw rankings, full runner, independent gold/rubric, quota, protocol freeze and supervisor verification. C's canonical constraint and mandatory assessment abstention are confounders for isolated mechanism claims. No cost or general performance inference. No new literature claim. See PHASE4_EVALUATION.md.
+
+## 2026-12-02 — Step 9.6 and common comparison review
+
+PASS for reported baseline software gate at 2c7a99d (18 targeted, 88 total, 66 offline invocations). PASS as design: fix structured IDs/order before inference, compare identical conditions, retain raw retrieval rankings separate from accepted evidence, distinguish technical failures from abstentions. CONDITIONAL: new mock runner tests, external pin and corpus verification, gold review/scoring, real quota-controlled runner, final protocol freeze, hardware and supervisor verification. C rejected generation raw text unavailable; failures must be reported, not scored as correct abstention. 180 paired runs are not independent questions. No new scientific results or literature claims.

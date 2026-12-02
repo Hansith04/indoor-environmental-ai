@@ -127,3 +127,7 @@ Synthetic binding acceptance PASS at 55ca568 (17 new tests, 70 regression, 66 de
 ## Phase 4A baseline adapters (authored, runtime pending)
 
 Actual snapshot preparation PASS at 058212c, 18 case pairs, 36 databases/36 manifests, pin digest recorded in PHASE4_EVALUATION.md. System A fixed measurement tools/no corpus, System B same tools and generation prompt plus raw semantic top-2; C unchanged bounded LangGraph and deterministic gates. A/B preserve output for scoring and separate failures from abstention. No live runner, protocol freeze or scientific output yet.
+
+## Phase 4A common mock comparison (authored, runtime pending)
+
+A/B software acceptance PASS at 2c7a99d (18 new tests, 88 total, 66 development replay invocations). New phase4_comparison.py fixed registry, balanced system order and mock-only dispatch; C reuses existing graph/planner/generator with raw retrieval logging, failure vs abstention normalized. No live execution runner or final freeze yet. See PHASE4_EVALUATION.md.

@@ -173,3 +173,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-02 — Step 9.4 PASS at 55ca568, 17 targeted and 70 full tests, 66 offline graph invocations, zero hosted. Added deterministic local evaluation snapshot preparation script and synthetic self-test; runtime pending. No source or development replay changes, no held-out AI runs.
 
 2026-12-02 — Step 9.5 PASS at 058212c: 18 pairs, 36 DBs/manifests, 5460 full and 2184 reduced rows, external pin digest recorded. Added baseline A/B adapters and synthetic mocked tests; runtime pending. No source/development replay changes or held-out AI runs.
+
+2026-12-02 — Step 9.6 PASS at 2c7a99d (18 new, 88 regression, 66 offline development graph invocations). Added fixed 30-question registry and common mock-only A/B/C comparison adapter/tests, runtime pending. No hosted calls, data changes or held-out results.

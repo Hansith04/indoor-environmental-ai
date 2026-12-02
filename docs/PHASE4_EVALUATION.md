@@ -219,3 +219,22 @@ python scripts/check_phase3a_replay.py
 git status --short
 ~~~
 Run sequentially, stop at first failure. Expected 18 new synthetic/mock cases, 88 total regressions, 66 offline development graph invocations, zero hosted requests. Counts are expected, not observed. New code not independently executed. Send full transcript. No actual evaluation data regeneration, hosted requests or held-out runs. Next: fixed 30-question registry, common A/B/C runner (synthetic/mocked), separate gold/rubric and protocol freeze before inference.
+
+## 2026-12-02 — Step 9.6 acceptance
+
+User Codespaces transcript 2026-12-02: clean main before fast-forward 058212c to 2c7a99d, HEAD 2c7a99d, active .venv. Targeted baseline tests 18 passed, 18 warnings, 1.70s; full regression 88 passed, 18 warnings, 2.45s (17 LangSmith and one Chroma asyncio deprecation, nonfatal). Existing Phase 3A offline development replay 66 graph invocations PASS, three classrooms and full/reduced, scientific_evaluation false, hosted_requests 0. Final git status --short empty. Step 9.6 PASS for software gate only, user transcript not independent execution. No actual comparative performance, hosted calls or replay changes.
+
+## Step 9.7 — Fixed question registry and common mock comparison runner
+
+Added backend/app/ai/phase4_comparison.py and backend/tests/test_phase4_comparison.py. Registry fixes 30 structured IDs (OL/TU/VN, N1/N2 numerical, C1/C2 combined, M1/M2 missing/stale, G1/G2 supported guideline, X1/X2 unsupported corpus); one shared and one pollutant question each room, exact assignments consistent with Step 9.3/9.4. Guideline assignments OL SL PM2.5 24h and SL PM10 8h; TU SL PM10 24h and WHO PM2.5 24h; VN WHO PM10 24h and repeated SL PM2.5 24h control. Mismatch assignments OL CO2 SL/WHO 24h, TU temperature SL 1h/humidity WHO 1h, VN PM2.5 SL 8h/PM10 WHO 8h. Registry includes no labels, values or candidate timestamps. One planned repetition gives 180 unique question/condition/system combinations; rotate A/B/C starting system over adjacent pairs for 20 first positions each, same question order, full before reduced. This order is proposed before inference; remaining time/condition order effects disclosed. No independent sample count of 180.
+
+Common mock runner verifies exact question ID, system, condition and case binding; uses only httpx.MockTransport and no CLI. Reuses A/B adapters and C graph/planner/canonical generator, instruments C raw retrieval ranking and accepted guideline IDs before/after gate. Retains execution status separately from abstention; C invalid tool plan, tool execution or rejected/failed generation counts as failed, never credited as correct abstention. C raw rejected generation text not retained by existing validator; document as failure, not claim-level text audit. C skips retrieval on unsupported corpus requests, so skipped queries distinguished from retrieval miss; recall@2 later only on supported relevant-source queries with retrieval attempted, report coverage/failures separately. Both A/B and C preserve supplied evidence, model text when available, provider attempts, latency, and timing measured around dispatch excluding binding/manifest verification and client construction. C deterministic abstention reasons distinct from model-generated explanation. No actual prepared snapshots accessed by new tests. Existing Phase 3 modules and snapshots unchanged. No real execution runner yet, pin constant recorded for future operator verification; final protocol, external manifest/corpus/code pins, free quota/rate budgets, independent gold review and rubric required before real execution. No process-level isolation claimed.
+
+Step 9.7.1–9.7.2 after clean fast-forward and active .venv:
+~~~bash
+python -m pytest -q backend/tests/test_phase4_comparison.py
+python -m pytest -q backend/tests
+python scripts/check_phase3a_replay.py
+git status --short
+~~~
+Expected 19 new synthetic/mock tests, 107 total regressions, 66 offline development invocations, zero hosted requests. Test schedule verifies 180 planned runs, not 180 actual runs. Stop at first failure and share output. New code authored, not independently executed. Next: gold/reference-label preparation and scoring rubric, read-only pin checks, then frozen execution runner and protocol acceptance before held-out calls. No replay regeneration.
