@@ -65,10 +65,90 @@ def show(row):
     print("For combined assessments also check averaging sufficiency and abstention reason.")
 
 
+def pending_pairs(rows, question=None):
+    """Group by question, retain both conditions, never select completed pairs."""
+    groups = {}
+    for row in rows:
+        groups.setdefault(row["question_id"], []).append(row)
+    pairs = []
+    for qid, group in groups.items():
+        require(len(group) == 2 and {r["condition"] for r in group} == {"full", "reduced"},
+                "Expected exactly one full and one reduced row per question")
+        if (question is None or qid == question) and any(r["decision"] == "pending" for r in group):
+            pairs.append(sorted(group, key=lambda r: r["condition"] != "full"))
+    return pairs
+
+
+def ask_decision(row, reviewer, *, allow_reset=False):
+    """Return an explicit change, None for skip, or 'quit'; never infer approval."""
+    print("1 Approve after actual checks | 2 Needs correction | 3 Skip | "
+          + ("4 Return to pending | " if allow_reset else "") + "q Quit")
+    choice = input(f"{row['condition']} decision: ").strip().lower()
+    if choice == "q":
+        return "quit"
+    if choice == "1":
+        answer = input("Have you personally completed all applicable checks for THIS condition? (yes/no/q): ").strip().lower()
+        if answer == "q":
+            return "quit"
+        if answer != "yes":
+            print("Unchanged; no approval recorded.")
+            return None
+    elif choice == "4" and allow_reset:
+        answer = input("Clear current review decision and notes? (yes/no/q): ").strip().lower()
+        if answer == "q":
+            return "quit"
+        if answer == "yes":
+            return dict(decision="pending", reviewer="", review_date="", review_notes="")
+        return None
+    elif choice != "2":
+        return None
+    notes = input("Describe actual evidence checks or discrepancy (q to quit): ").strip()
+    if notes.lower() == "q":
+        return "quit"
+    if not notes:
+        print("Notes required; unchanged.")
+        return None
+    return dict(decision="approved" if choice == "1" else "needs_correction",
+                reviewer=reviewer, review_date=date.today().isoformat(), review_notes=notes)
+
+
+def review_session(rows, expected, previous, groups, reviewer, paired=False):
+    """Display paired evidence locally, save each explicit decision separately."""
+    for i, group in enumerate(groups, 1):
+        counts = review_status(expected, rows)
+        print(f"\nSession {'pair' if paired else 'row'} {i}/{len(groups)} | "
+              f"Recorded approvals {counts['approved']}/{len(rows)}")
+        if paired:
+            print("Inspect shared original source/guideline once; compare BOTH conditions.")
+            print("Check availability, mask, freshness, window and reason separately as applicable.")
+            for row in group:
+                show(row)
+            print("Existing non-pending decisions are read-only in paired mode.")
+        for row in group:
+            if paired and row["decision"] != "pending":
+                continue
+            if not paired:
+                show(row)
+            try:
+                change = ask_decision(row, reviewer, allow_reset=not paired)
+            except (EOFError, KeyboardInterrupt):
+                print("\nReview ended; previously saved decisions retained.")
+                return
+            if change == "quit":
+                return
+            if change is None:
+                continue
+            row.update(change)
+            save_review(PATH, expected, rows, previous)
+            previous = PATH.read_bytes()
+            print("Saved one decision. You may quit at any time.")
+
+
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("--question", help="Review a specified question, including prior decisions")
-    p.add_argument("--limit", type=int, default=10, help="Maximum rows shown per session")
+    p.add_argument("--question", help="Review a specified question; paired mode selects only pending rows")
+    p.add_argument("--paired", action="store_true", help="Show full/reduced together; preserve non-pending decisions")
+    p.add_argument("--limit", type=int, default=10, help="Maximum pairs in paired mode, otherwise rows")
     args = p.parse_args()
     require(args.limit > 0, "Limit must be positive")
     expected, _ = audit()
@@ -76,41 +156,17 @@ def main():
     rows = read_rows(PATH)
     require(PATH.read_bytes() == previous, "Worksheet changed; restart review")
     review_status(expected, rows)
-    selected = [r for r in rows if
-                (r["question_id"] == args.question if args.question else r["decision"] == "pending")]
-    if not selected:
+    if args.paired:
+        groups = pending_pairs(rows, args.question)[:args.limit]
+    else:
+        groups = [[r] for r in rows if
+                  (r["question_id"] == args.question if args.question else r["decision"] == "pending")][:args.limit]
+    if not groups:
         print("No matching rows.")
         return
     reviewer = input("Actual reviewer name: ").strip()
     require(bool(reviewer), "Reviewer name required")
-    for i, row in enumerate(selected[:args.limit], 1):
-        counts = review_status(expected, rows)
-        print(f"\nSession row {i}/{min(len(selected), args.limit)} | "
-              f"Recorded approvals {counts['approved']}/{len(rows)}")
-        show(row)
-        print("1 Approve after actual checks | 2 Needs correction | 3 Skip | 4 Return to pending | q Quit")
-        choice = input("Decision: ").strip().lower()
-        if choice == "q":
-            break
-        if choice not in ("1", "2", "4"):
-            continue
-        if choice == "1" and input("Have you personally completed all applicable checks? (yes/no): ").strip().lower() != "yes":
-            print("Unchanged; no approval recorded.")
-            continue
-        if choice == "4":
-            if input("Clear current review decision and notes? (yes/no): ").strip().lower() != "yes":
-                continue
-            row.update(decision="pending", reviewer="", review_date="", review_notes="")
-        else:
-            notes = input("Describe actual evidence checks or discrepancy: ").strip()
-            if not notes:
-                print("Notes required; unchanged.")
-                continue
-            row.update(decision="approved" if choice == "1" else "needs_correction",
-                       reviewer=reviewer, review_date=date.today().isoformat(), review_notes=notes)
-        save_review(PATH, expected, rows, previous)
-        previous = PATH.read_bytes()
-        print("Saved one decision. You may quit at any time.")
+    review_session(rows, expected, previous, groups, reviewer, paired=args.paired)
     counts = review_status(expected, rows)
     print(json.dumps({k: counts[k] for k in ("pending", "approved", "needs_correction")}, indent=2))
     print("Run scripts/review_phase4_references.py --check-review for the audit summary.")
