@@ -26,7 +26,7 @@ def verify_rows(records, source, metrics):
     require(seen == expected, "Raw/replay coverage or mask mismatch")
 
 
-def main():
+def verify_source_evidence(*, verbose=False):
     audit()
     draft = pinned_json(ROOT / "data/processed/phase4_reference_draft.json", REFERENCE_PIN)
     questions = {q.id: q for q in registry()}
@@ -57,14 +57,19 @@ def main():
                     "Reference recomputation mismatch")
             counts[condition] += 1
             counts["combined" if label["intent"] == "assessment" else "other_measurement"] += 1
-            print(label["question_id"], condition, "PASS (local consistency)")
+            if verbose:
+                print(label["question_id"], condition, "PASS (local consistency)")
     require(counts["full"] == counts["reduced"] == 18, "Condition coverage mismatch")
-    print(json.dumps(dict(result="PASS", raw_sources=3, measurement_labels=36,
+    return dict(result="PASS", raw_sources=3, measurement_labels=36,
                           full=counts["full"], reduced=counts["reduced"],
                           combined=counts["combined"], other_measurement=counts["other_measurement"],
                           guideline_only_labels_not_reviewed=24, worksheet_modified=False,
                           hosted_requests=0, scientific_evaluation=False,
-                          human_approval=False), indent=2))
+                          human_approval=False)
+
+
+def main():
+    print(json.dumps(verify_source_evidence(verbose=True), indent=2))
 
 
 if __name__ == "__main__":
