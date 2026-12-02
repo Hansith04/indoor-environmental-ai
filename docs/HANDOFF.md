@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 PASS; Step 9.5 PASS; Step 9.6 PASS; Step 9.7 pending; hardware verification deferred
+Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 PASS; Step 9.5 PASS; Step 9.6 PASS; Step 9.7 PASS; Step 9.8 pending; hardware verification deferred
 
 ## Verified progress
 
@@ -355,3 +355,9 @@ Next: Step 9.6.1–9.6.2 per PHASE4_EVALUATION.md, clean sync and test new basel
 User Codespaces transcript 2026-12-02: clean main before fast-forward 058212c to 2c7a99d, HEAD 2c7a99d, active .venv. Targeted baseline tests 18 passed, 18 warnings, 1.70s; full regression 88 passed, 18 warnings, 2.45s (17 LangSmith and one Chroma asyncio deprecation, nonfatal). Existing Phase 3A offline development replay 66 graph invocations PASS, three classrooms and full/reduced, scientific_evaluation false, hosted_requests 0. Final git status --short empty. Step 9.6 PASS for software gate only, user transcript not independent execution. No actual comparative performance, hosted calls or replay changes.
 
 Next: Step 9.7.1–9.7.2 per PHASE4_EVALUATION.md, sync clean main, targeted common comparison mocks, full regression, original offline replay. Expected 19 new/107 total/66 replay; runtime pending. Fixed 30 question IDs and proposed 180-run schedule, not actual runs. No real hosted or held-out execution, no replay recreation. Gold/rubric, freeze, quota, hardware, MLflow/noise and supervisor verification pending.
+
+## 2026-12-02 — Step 9.7 acceptance and Step 9.8 preparation
+
+User Codespaces transcript 2026-12-02: clean main fast-forward 2c7a99d to cb776ec, active .venv; 19 targeted comparison tests passed (1.77s), 107 full regression tests passed (2.92s), 18 nonfatal dependency deprecation warnings each. Existing Phase 3A offline development replay 66 invocations PASS; both conditions, three rooms, scientific_evaluation false, hosted_requests 0. Final git status --short empty. Step 9.7 software acceptance PASS; no independent execution or actual comparative results.
+
+Next: Step 9.8.1–9.8.2 in PHASE4_EVALUATION.md, new synthetic reference tests, full regression, generate draft references once locally if pass. Expected 12 new/119 total and 60 draft labels, not verified. Share counts/digest only. Human review, scoring sheet, real runner, quota and freeze pending. No held-out inference, paid services, replay recreation or label leakage. Hardware, MLflow/noise and supervisor verification pending.

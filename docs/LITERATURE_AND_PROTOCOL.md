@@ -199,3 +199,7 @@ Phase 3B.1 canonical response reproduction is a conservative output constraint, 
 ## Phase 4A operational baseline clarification (proposed, 2026-12-02)
 
 A/B share generation prompt/model/settings, deterministic evidence and output structure. B adds raw top-two semantic retrieval, without C relevance/answer gate. A/B may report clearly unverified recalled guideline facts; factual correctness and supplied-evidence grounding must be scored separately. C canonical generation and abstention constraints differ; evaluate combined intervention, not isolated orchestration. Retain malformed/failed executions separately from valid abstentions and score all model text including abstention explanations. No actual held-out inference or final rubric freeze. See PHASE4_EVALUATION.md.
+
+## Phase 4A reference and scoring proposal (2026-12-02)
+
+Independent decimal arithmetic from pinned raw source and previously verified guideline scope; draft reference labels require human review before freeze. Separate answerability, factual correctness, evidence grounding, supported coverage, justified abstention and execution failures. See PHASE4_EVALUATION.md Step 9.8 for proposed tolerance, denominators and retrieval/citation rules. No new source or performance claim.

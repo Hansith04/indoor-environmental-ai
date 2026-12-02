@@ -244,3 +244,7 @@ PASS for reported deterministic preparation at 058212c, 18 paired cases/36 store
 ## 2026-12-02 — Step 9.6 and common comparison review
 
 PASS for reported baseline software gate at 2c7a99d (18 targeted, 88 total, 66 offline invocations). PASS as design: fix structured IDs/order before inference, compare identical conditions, retain raw retrieval rankings separate from accepted evidence, distinguish technical failures from abstentions. CONDITIONAL: new mock runner tests, external pin and corpus verification, gold review/scoring, real quota-controlled runner, final protocol freeze, hardware and supervisor verification. C rejected generation raw text unavailable; failures must be reported, not scored as correct abstention. 180 paired runs are not independent questions. No new scientific results or literature claims.
+
+## 2026-12-02 — Step 9.7 and reference design review
+
+PASS for reported common mock gate at cb776ec, 19 targeted/107 total/66 offline invocations. PASS as design: independent raw decimal arithmetic, externally pinned snapshots, explicit answerability/grounding distinction and failures not credited as abstention. CONDITIONAL: new script tests, actual draft generation, human review, exact rubric freeze, quotas and real runner. No model outputs, independent reviewer approval or scientific accuracy claims.
