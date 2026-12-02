@@ -115,3 +115,7 @@ Phase 3A offline acceptance passed in user Codespaces transcript at 40fab2f: 34 
 Groq bounded plan proposal -> unchanged Phase 3A LangGraph -> bound telemetry or lazy NVIDIA/Chroma semantic retrieval -> deterministic evidence gate -> constrained Groq canonical answer submission and exact citation validation. Generation runs after graph, never on abstention. Max two attempted requests per provider; no retries. See PHASE3B_AGENT.md.
 
 Phase 3B.2 scoped hosted development acceptance passed at final tested commit 786e74b. Current binding remains hardcoded to development snapshots; separate trusted evaluation binding and A/B/C runners are pending (PHASE4_EVALUATION.md). No production deployment or unrestricted generation established.
+
+## Phase 4A trusted evaluation binding (authored, runtime pending)
+
+Separate condition/case-scoped SQLite and strict manifest, externally pinned manifest digest, source and selected database hash, validated UTC interval and bounded read-only CaseTools. No paired full DB or raw CSV read by reduced binding. No actual evaluation snapshot or baseline implemented yet. Reuses Phase 2 tools and structured Phase 3 request contract; Phase 3 source unchanged. See PHASE4_EVALUATION.md for limitations and test gate.

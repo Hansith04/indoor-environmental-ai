@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 pending; hardware verification deferred
+Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 pending; hardware verification deferred
 
 ## Verified progress
 
@@ -331,3 +331,9 @@ Next: Step 9.2.1 verify all five pinned SHA256 digests and Step 9.2.2 extract ag
 User Codespaces transcript 2026-12-02: clean main before fast-forward 467bc9b to 9a20fa8, HEAD 9a20fa8 on main/origin/main; active .venv. All three original CSVs and both development SQLite files match five pinned SHA256 values. Existing profile source linkage PASS, 21 aggregate rows. Transcript paste display is visually garbled near final command; actual aggregate output is complete, final git status command not separately legible. No independent filesystem access or fresh profiler recomputation. Step 9.2 PASS for byte identity and aggregate feasibility; final clean status to recheck next. All 21 profiles have zero 8h/24h rolling and disjoint windows. Joint eligible slots 91177/87791/90111; longest runs 23/18/22; 1h rolling counts 12467/5476/5855 (23798 total), disjoint 6907/4917/5257 (17081 total). Individual metric profiles also zero long windows. Olivetti PM10 screen excludes one row, Turing CO2 excludes 35, Von Neumann no screened exclusions. Counts span original source year; not held-out counts or independent sample sizes. No new measurements, hosted calls or scientific model results.
 
 Next: Step 9.3.1–9.3.2 per PHASE4_EVALUATION.md; sync clean main and run new aggregate-only sampling feasibility script self-test and real source counts. Draft 30 paired question IDs, six disjoint strata per room, no candidate selection or protocol freeze. New script untested. Stop on error/zero counts; no hosted requests or importer. Final hosted tested checkpoint 786e74b. Hardware, MLflow/noise, reviewed gold, quota and supervisor verification pending.
+
+## 2026-12-02 — Step 9.3 acceptance and Step 9.4 implementation
+
+User Codespaces transcript 2026-12-02: clean main before fast-forward 9a20fa8 to f256be3, HEAD f256be3, active .venv. Synthetic sampling feasibility self-test PASS; real count script PASS, final git status --short empty. All 18 room/stratum counts positive. In order assessment24, assessment8, stale_latest, numeric_shared, numeric_pollutant, masked_latest: Olivetti 59/183/27/142/147/157 (715); Turing 59/172/37/54/50/52 (424); Von Neumann 57/183/26/58/58/53 (435). Column totals 175/538/90/254/255/262, grand total 1574, smallest stratum 26. Original checksums checked by script. No actual held-out selection, values, output labels, importer or hosted calls. Feasibility gate PASS, not scientific model performance. Prior Step 9.2 status ambiguity resolved by clean status in this transcript.
+
+Next: Step 9.4 synthetic evaluation binding tests, full regression and unchanged development replay regression per PHASE4_EVALUATION.md. New phase4_binding.py and test_phase4_binding.py authored, not executed. No existing source/replay or Phase 3 code changes. Expected 17 new/70 total tests and 66 offline graph invocations, not actual results. No selection, snapshot generation, hosted calls or held-out runs. Protocol unfrozen. Hardware, MLflow/noise, gold review, quota and supervisor verification pending.
