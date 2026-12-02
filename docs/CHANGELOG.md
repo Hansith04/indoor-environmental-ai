@@ -183,3 +183,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-02 — Reconciled interrupted documentation update at db6e975: recorded reported Step 9.9.1 PASS, latest review integrity check PASS with all 60 decisions pending; human review continuation and reference isolation reminder. Documentation only; no code, data, provider or protocol freeze changes.
 
 2026-12-02 — Two recorded worksheet decisions verified structurally; added local interactive review helper (runtime pending). No scientific or replay changes.
+
+2026-12-02 — Recorded two student reference approvals; added read-only batch raw/replay reconciliation helper (runtime pending). No scientific results or data changes.

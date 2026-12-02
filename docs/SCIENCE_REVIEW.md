@@ -260,3 +260,5 @@ PASS for user-reported 128-test regression and automated reference consistency a
 ## Step 9.9.2 — First recorded review decisions
 
 PASS for worksheet integrity, CONDITIONAL for completeness of actual human evidence checks. Two recorded approvals are not supervisor verification. No scientific evaluation. Local helper is an editing aid, not a reviewer; runtime pending.
+
+Step 9.9.5 PASS for reported worksheet integrity and OL-N1 source checks; two student approvals recorded. CONDITIONAL for remaining references and independent supervisor verification. Batch source consistency tool authored, runtime pending; reuse of reference policy not independent validation. No scientific evaluation.
