@@ -193,3 +193,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 
 - Added --paired mode to scripts/edit_phase4_review.py; limit counts pairs, existing nonpending decisions preserved, each pending condition requires explicit human decision and notes, existing validated save retained.
 - Added synthetic tests in backend/tests/test_phase4_paired_review.py; runtime pending. No reference, replay, inference or scoring changes.
+
+2026-12-02 — Added read-only batch reference audit and 12 synthetic test cases; runtime pending. Refactored source reconciliation into callable summary. Human decisions and reference artifacts unchanged.
