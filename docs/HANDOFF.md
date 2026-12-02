@@ -2,7 +2,7 @@
 
 Date: 2026-12-02 (Asia/Colombo)
 
-Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 PASS; Step 9.5 pending; hardware verification deferred
+Current phase: Phase 3B.2 scoped development acceptance PASS — Phase 4A Step 9.1 readiness PASS; Step 9.2 PASS; Step 9.3 PASS; Step 9.4 PASS; Step 9.5 PASS; Step 9.6 pending; hardware verification deferred
 
 ## Verified progress
 
@@ -338,4 +338,14 @@ User Codespaces transcript 2026-12-02: clean main before fast-forward 9a20fa8 to
 
 Next: Step 9.4 synthetic evaluation binding tests, full regression and unchanged development replay regression per PHASE4_EVALUATION.md. New phase4_binding.py and test_phase4_binding.py authored, not executed. No existing source/replay or Phase 3 code changes. Expected 17 new/70 total tests and 66 offline graph invocations, not actual results. No selection, snapshot generation, hosted calls or held-out runs. Protocol unfrozen. Hardware, MLflow/noise, gold review, quota and supervisor verification pending.
 
-## 2026-12-02 — Step 9.4 acceptance and Step 9.5 preparation\n\nUser Codespaces transcript 2026-12-02: clean main before fast-forward f256be3 to 55ca568; HEAD 55ca568, active .venv. Targeted binding tests 17 passed, 17 LangSmith deprecation warnings, 0.29s. Full regression 70 passed, 18 warnings (17 LangSmith + 1 Chroma), 5.79s. Existing offline development replay 66 graph invocations PASS, three classrooms and both conditions, scientific_evaluation false, hosted_requests 0. Final git status --short empty. Step 9.4 software gate PASS. No actual held-out snapshot or model performance; no new hosted requests. Transcript only; no independent Codespaces execution.\n\nNext: Step 9.5.1–9.5.2 per PHASE4_EVALUATION.md, clean sync, synthetic snapshot self-test then one local actual snapshot preparation if pass. New script authored, not run. Selection serialization fixed before execution. No held-out inference, gold/model outputs, paid services, existing replay recreation or protocol freeze. Share counts/digest only. Hardware, MLflow/noise, quota, reviewed labels and supervisor verification pending.
+## 2026-12-02 — Step 9.4 acceptance and Step 9.5 preparation
+
+User Codespaces transcript 2026-12-02: clean main before fast-forward f256be3 to 55ca568; HEAD 55ca568, active .venv. Targeted binding tests 17 passed, 17 LangSmith deprecation warnings, 0.29s. Full regression 70 passed, 18 warnings (17 LangSmith + 1 Chroma), 5.79s. Existing offline development replay 66 graph invocations PASS, three classrooms and both conditions, scientific_evaluation false, hosted_requests 0. Final git status --short empty. Step 9.4 software gate PASS. No actual held-out snapshot or model performance; no new hosted requests. Transcript only; no independent Codespaces execution.
+
+Next: Step 9.5.1–9.5.2 per PHASE4_EVALUATION.md, clean sync, synthetic snapshot self-test then one local actual snapshot preparation if pass. New script authored, not run. Selection serialization fixed before execution. No held-out inference, gold/model outputs, paid services, existing replay recreation or protocol freeze. Share counts/digest only. Hardware, MLflow/noise, quota, reviewed labels and supervisor verification pending.
+
+## 2026-12-02 — Step 9.5 acceptance and Step 9.6 baseline development
+
+User Codespaces transcript 2026-12-02: clean main before fast-forward 55ca568 to 058212c, HEAD 058212c, active .venv. Synthetic selection and six paired snapshot cases PASS. Actual preparation summary PASS: 18 paired intervals, 36 databases, 36 manifests, full rows 5460, reduced rows 2184 (1092 timestamps, 3276 withheld pollutant rows; derived 60% row reduction, not hardware cost). preparation_pins.json SHA256 5f1779ba4ae569f7bdd3983169da78b10e70872c8ed2229f92b41b6e2a22e580. hosted_requests 0, scientific_evaluation false, final git status --short empty. Actual selected snapshots accepted for preparation scope from user transcript; no independent filesystem access. Preserve existing data/replay/urbino-v1-evaluation-01 and development snapshot; no regeneration. No candidate values/timestamps or gold answers disclosed. Protocol unfrozen.
+
+Next: Step 9.6.1–9.6.2 per PHASE4_EVALUATION.md, clean sync and test new baseline A/B adapters using synthetic bindings and mock HTTP only, full regression, unchanged offline development replay. Expected 18 new/88 total/66 replay, not executed here. No actual held-out model requests, no replay recreation, no paid services. Next runner, reviewed gold, rubric, quota and protocol freeze pending; hardware, MLflow/noise, supervisor verification pending.

@@ -120,4 +120,10 @@ Phase 3B.2 scoped hosted development acceptance passed at final tested commit 78
 
 Separate condition/case-scoped SQLite and strict manifest, externally pinned manifest digest, source and selected database hash, validated UTC interval and bounded read-only CaseTools. No paired full DB or raw CSV read by reduced binding. No actual evaluation snapshot or baseline implemented yet. Reuses Phase 2 tools and structured Phase 3 request contract; Phase 3 source unchanged. See PHASE4_EVALUATION.md for limitations and test gate.
 
-## Phase 4A snapshot preparation (authored, runtime pending)\n\nSynthetic binding acceptance PASS at 55ca568 (17 new tests, 70 regression, 66 development graph invocations). New trusted preparation script selects one block per room/stratum, writes separate full/reduced per-case snapshots, validates exact source-derived rows and matched shared rows, and emits operator-only manifest pins. No inference, gold answers, actual prepared snapshots or final protocol freeze yet. See PHASE4_EVALUATION.md.
+## Phase 4A snapshot preparation (authored, runtime pending)
+
+Synthetic binding acceptance PASS at 55ca568 (17 new tests, 70 regression, 66 development graph invocations). New trusted preparation script selects one block per room/stratum, writes separate full/reduced per-case snapshots, validates exact source-derived rows and matched shared rows, and emits operator-only manifest pins. No inference, gold answers, actual prepared snapshots or final protocol freeze yet. See PHASE4_EVALUATION.md.
+
+## Phase 4A baseline adapters (authored, runtime pending)
+
+Actual snapshot preparation PASS at 058212c, 18 case pairs, 36 databases/36 manifests, pin digest recorded in PHASE4_EVALUATION.md. System A fixed measurement tools/no corpus, System B same tools and generation prompt plus raw semantic top-2; C unchanged bounded LangGraph and deterministic gates. A/B preserve output for scoring and separate failures from abstention. No live runner, protocol freeze or scientific output yet.

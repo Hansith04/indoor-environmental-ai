@@ -195,3 +195,7 @@ US EPA, Quality Assurance for Air Sensors (https://www.epa.gov/air-sensor-toolbo
 See MODEL_SELECTION.md for OpenAI 2025 model card (arXiv:2508.10925), NVIDIA model/API documentation, conditional provider acceptance and candidate Urbino dataset DOI 10.5281/zenodo.17487080 (CC BY 4.0). Vendor benchmark evidence is not local evaluation. Freeze model/settings and corpus before held-out comparisons; do not switch models mid-run.
 
 Phase 3B.1 canonical response reproduction is a conservative output constraint, not general entailment verification. Freeze answer formats and match generation policies across A/B/C where possible; otherwise describe the combined workflow intervention. Mock cases and development replay are not held-out scoring cases.
+
+## Phase 4A operational baseline clarification (proposed, 2026-12-02)
+
+A/B share generation prompt/model/settings, deterministic evidence and output structure. B adds raw top-two semantic retrieval, without C relevance/answer gate. A/B may report clearly unverified recalled guideline facts; factual correctness and supplied-evidence grounding must be scored separately. C canonical generation and abstention constraints differ; evaluate combined intervention, not isolated orchestration. Retain malformed/failed executions separately from valid abstentions and score all model text including abstention explanations. No actual held-out inference or final rubric freeze. See PHASE4_EVALUATION.md.
