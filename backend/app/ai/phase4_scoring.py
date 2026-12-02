@@ -49,7 +49,7 @@ def score_run(identity, label, output=None, judgment=None):
     row = dict(question_id=q, condition=condition, system=system, category=label["category"],
                answerable=label["answerable"], execution_status="unrun", supported=False,
                appropriate_abstention=False, factual_correct=None, grounded=None,
-               unsupported_claim=None, citation_supported=0, citation_total=0,
+               unsupported_claim=None, unknown_citation=False, citation_supported=0, citation_total=0,
                retrieval_relevant=system != "A" and label.get("relevant_guideline_id") is not None,
                retrieval_attempted=False, retrieval_hit=False, accepted_hit=None,
                seconds=None, provider_attempts=None)
@@ -101,13 +101,13 @@ def score_run(identity, label, output=None, judgment=None):
             require(bool(needed) and needed<=set(supported), "Incomplete telemetry citations")
     # Duplicate IDs cannot inflate precision; count unique cited IDs.
     row.update(factual_correct=judgment["factual_correct"], grounded=grounded,
-               unsupported_claim=judgment["unsupported_claim"] or bool(unknown),
+               unsupported_claim=judgment["unsupported_claim"], unknown_citation=bool(unknown),
                citation_supported=len(supported), citation_total=len(set(cited)),
                review_kind=judgment["review_kind"])
     row["supported"] = (row["answerable"] and not output["abstained"] and row["factual_correct"]
-                        and grounded and not row["unsupported_claim"])
+                        and grounded and not row["unsupported_claim"] and not row["unknown_citation"])
     row["appropriate_abstention"] = (not row["answerable"] and output["abstained"]
-                                     and judgment["limitation_correct"] and not row["unsupported_claim"])
+                                     and judgment["limitation_correct"] and not row["unsupported_claim"] and not row["unknown_citation"])
     return row
 
 
@@ -127,6 +127,7 @@ def summarize(rows):
                 factual_correctness_completed=ratio(sum(r["factual_correct"] for r in completed),len(completed)),
                 unsupported_claims_completed=ratio(sum(r["unsupported_claim"] for r in completed),len(completed)),
                 unsupported_claims_planned=ratio(sum(r["unsupported_claim"] for r in completed),len(rows)),
+                unknown_citation_rate=ratio(sum(r["unknown_citation"] for r in completed),len(completed)),
                 citation_precision=ratio(sum(r["citation_supported"] for r in completed),sum(r["citation_total"] for r in completed)),
                 citation_coverage=ratio(sum(r["citation_total"]>0 for r in completed),len(completed)),
                 recall_at_2_planned=ratio(sum(r["retrieval_hit"] for r in relevant),len(relevant)),
@@ -154,6 +155,7 @@ def paired(rows, field, dimension, first, second, eligibility):
 
 def evaluate(schedule, labels, outputs, judgments):
     planned = tuple(schedule)
+    require(all(len(k)==3 and k[1] in CONDITIONS and k[2] in SYSTEMS for k in planned), "Invalid scheduled identity")
     require(len(set(planned))==len(planned), "Duplicate scheduled run")
     refs = index_unique(labels,lambda r:(r["question_id"],r["condition"]))
     actual = index_unique(outputs,key)
