@@ -8,13 +8,15 @@ import json
 import re
 
 from backend.app.ai.phase4_comparison import schedule
-from backend.app.ai.phase4_ledger import MockLedger
+from backend.app.ai.phase4_ledger import MockLedger, HostedLedger
 from backend.app.ai.phase4_runner import BudgetStop
 
 
-class MockJournal:
+class _Journal:
+    ledger_type = MockLedger
+    environment = "mock_http_only"
     def __init__(self, ledger, experiment_pin):
-        if not isinstance(ledger, MockLedger):
+        if not isinstance(ledger, self.ledger_type):
             raise ValueError("Mock ledger required")
         if type(experiment_pin) is not str or not re.fullmatch(r"[a-f0-9]{64}", experiment_pin):
             raise ValueError("Experiment SHA256 pin required")
@@ -64,9 +66,10 @@ class MockJournal:
             raise ValueError("Invalid run index")
         if (not isinstance(output,dict)
                 or tuple(output.get(k) for k in ("question_id","condition","system"))!=self.planned[i]
-                or output.get("execution_environment")!="mock_http_only"
+                or output.get("execution_environment")!=self.environment
                 or output.get("scientific_evaluation") is not False
-                or type(output.get("hosted_requests")) is not int or output["hosted_requests"]!=0
+                or type(output.get("hosted_requests")) is not int or output["hosted_requests"]<0
+                or (self.environment=="mock_http_only" and output["hosted_requests"]!=0)
                 or output.get("execution_status") not in ("completed","failed")
                 or (output["execution_status"]=="failed" and output.get("abstained") is not None)
                 or (output["execution_status"]=="completed" and type(output.get("abstained")) is not bool)):
@@ -86,5 +89,14 @@ class MockJournal:
                     outputs=[json.loads(raw) for _,_,raw in rows if raw is not None],
                     pending=[list(self.planned[i]) for i,s,_ in rows if s=="pending"],
                     execution_counts=counts, attempted=len(rows), planned=len(self.planned),
-                    unrun=len(self.planned)-len(rows), hosted_requests=0,
-                    scientific_evaluation=False, execution_environment="mock_http_only")
+                    unrun=len(self.planned)-len(rows), hosted_requests=self.ledger.summary()["hosted_requests"],
+                    scientific_evaluation=False, execution_environment=self.environment)
+
+
+class MockJournal(_Journal):
+    pass
+
+
+class HostedJournal(_Journal):
+    ledger_type = HostedLedger
+    environment = "hosted_http"

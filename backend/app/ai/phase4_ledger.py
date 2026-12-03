@@ -31,7 +31,8 @@ class PersistentLimits:
             raise ValueError("Positive integer limits required")
 
 
-class MockLedger:
+class _Ledger:
+    mode = "mock_only"
     def __init__(self, path, limits, *, clock=time.time):
         self.path = Path(path)
         if self.path.is_symlink() or not self.path.parent.is_dir():
@@ -46,8 +47,8 @@ class MockLedger:
                 id INTEGER PRIMARY KEY, provider TEXT NOT NULL,
                 stamp REAL NOT NULL, reservation INTEGER NOT NULL,
                 status TEXT NOT NULL CHECK(status IN ('pending','ok','failed')))""")
-            db.execute("INSERT OR IGNORE INTO settings VALUES (1, 'mock_only', ?)", (settings,))
-            if db.execute("SELECT mode, limits FROM settings WHERE id=1").fetchone() != ("mock_only", settings):
+            db.execute("INSERT OR IGNORE INTO settings VALUES (1, ?, ?)", (self.mode, settings))
+            if db.execute("SELECT mode, limits FROM settings WHERE id=1").fetchone() != (self.mode, settings):
                 raise ValueError("Ledger mode or budget changed")
 
     @contextmanager
@@ -114,5 +115,14 @@ class MockLedger:
     def summary(self):
         with self.transaction() as db:
             rows = db.execute("SELECT provider,status,COUNT(*),SUM(reservation) FROM requests GROUP BY provider,status ORDER BY provider,status").fetchall()
-        return {"mode":"mock_only","records":[dict(provider=p,status=s,count=n,reservation=r)
-                for p,s,n,r in rows],"hosted_requests":0,"scientific_evaluation":False}
+        return {"mode":self.mode,"records":[dict(provider=p,status=s,count=n,reservation=r)
+                for p,s,n,r in rows],"hosted_requests":0 if self.mode=="mock_only" else sum(n for _,_,n,_ in rows),
+                "scientific_evaluation":False}
+
+
+class MockLedger(_Ledger):
+    mode = "mock_only"
+
+
+class HostedLedger(_Ledger):
+    mode = "hosted_only"

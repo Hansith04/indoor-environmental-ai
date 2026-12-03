@@ -209,3 +209,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 
 
 2026-12-03 — Step 9.11B runtime PASS (12 targeted/213 full); added proposed pilot protocol and read-only candidate preflight, 7 tests pending. No approved amendment, freeze, hosted inference or scientific results.
+
+2026-12-03 — Recorded Step 9.12 reported PASS (7/220); authored Step 9.13 hosted quota runner and local freeze gate, 8 synthetic tests pending. No paid calls, reference edits or scientific results.

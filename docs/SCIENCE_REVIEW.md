@@ -296,3 +296,7 @@ PASS for reported ledger runtime (201 regression tests). CONDITIONAL for mock jo
 ## 2026-12-03 — Step 9.12
 
 PASS for reported journal runtime. CONDITIONAL for candidate protocol and preflight; spot-check amendment proposed only, primary consistent scorer judgments selected to avoid asymmetric automatic grading, account quotas not verified. No scientific inference or results. Seven new tests pending.
+
+## 2026-12-03 — Step 9.13
+
+PASS for reported Step 9.12 software readiness only. CONDITIONAL for hosted implementation pending synthetic runtime, genuine independent reference review/amendment, supervisor/rubric acceptance, actual free account quota and frozen execution. Local conservative byte accounting is not a tokenizer or billing guarantee. No scientific results or new approvals.
