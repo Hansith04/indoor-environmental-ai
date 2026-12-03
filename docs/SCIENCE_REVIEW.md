@@ -300,3 +300,7 @@ PASS for reported journal runtime. CONDITIONAL for candidate protocol and prefli
 ## 2026-12-03 — Step 9.13
 
 PASS for reported Step 9.12 software readiness only. CONDITIONAL for hosted implementation pending synthetic runtime, genuine independent reference review/amendment, supervisor/rubric acceptance, actual free account quota and frozen execution. Local conservative byte accounting is not a tokenizer or billing guarantee. No scientific results or new approvals.
+
+## 2026-12-03 — Step 9.13.4 acceptance
+
+PASS for user-reported synthetic hosted runner and regression gates (8/228 tests). CONDITIONAL for account-specific quotas, supervisor-approved review method and rubric, genuine independent review or full reference review, final protocol freeze, actual hosted execution and hosted scoring integration. 60 machine checks are not 60 independent approvals; no hosted requests or scientific results. Software test timing is not inference latency.
