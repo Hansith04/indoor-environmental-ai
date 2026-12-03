@@ -203,3 +203,6 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 
 
 2026-12-02 — Step 9.10 runtime PASS at 6d0aa51 (15 targeted/187 regression, schedule 180, clean tree); added persistent mock quota ledger and integration, 14 synthetic tests pending. No held-out runs or data changes.
+
+
+2026-12-03 — Recorded reported ledger runtime PASS (14 targeted/201 regressions); implemented durable mock execution journal and integration, 12 synthetic tests pending. No changes to reference/replay or real inference.

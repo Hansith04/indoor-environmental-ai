@@ -1,8 +1,8 @@
 # Living Project Handoff
 
-Date: 2026-12-02 (Asia/Colombo)
+Date: 2026-12-03 (Asia/Colombo)
 
-Current phase: Phase 4A Step 9.10 runtime PASS; Step 9.11A persistent mock quota ledger runtime pending; protocol and held-out authorization pending
+Current phase: Phase 4A Step 9.11A runtime PASS; Step 9.11B durable mock execution journal runtime pending; protocol freeze and held-out authorization pending
 
 ## Verified progress
 
@@ -510,3 +510,14 @@ Next chat: Continue repository https://github.com/Hansith04/indoor-environmental
 User Codespaces transcript confirms clean fast-forward from 6d0aa51 to e441e19. Both pytest commands exited at import with /home/codespace/.python/current/bin/python: No module named pytest; prompt lacks (.venv). The existing virtual environment was not activated; previous instructions omitted activation after reopening. This is an environment issue, not a ledger test failure; 14/201 tests remain unverified. Last accepted runtime is 187 tests at 6d0aa51. Next in current terminal: source .venv/bin/activate; python -m pytest -q backend/tests/test_phase4_ledger.py; if PASS, python -m pytest -q backend/tests; git status --short. Do not reinstall or recreate the environment unless activation/diagnostics establish a problem. No code, data, provider or protocol changes. No hosted inference or scientific results. Continue from actual test output; no repeat pull needed for this documentation-only checkpoint.
 
 Next chat: Continue https://github.com/Hansith04/indoor-environmental-ai, read AGENTS.md, README.md and all relevant docs including HANDOFF.md, PHASE4_EVALUATION.md, PROJECT_RULES.md, RESEARCH_PLAN.md, LITERATURE_AND_PROTOCOL.md, ARCHITECTURE.md and SCIENCE_REVIEW.md. Step 9.11A code e441e19 synchronized; activate existing .venv and verify pending 14 targeted/201 regression tests. Proceed to durable run journal and protocol/free-tier preflight only after acceptance. No paid services, repeated manual reviews, fabricated results or forecasting.
+
+
+## 2026-12-03 — Step 9.11A runtime PASS; Step 9.11B journal authored
+
+User transcript: existing .venv activated after prior import failure; 14 targeted tests passed (1.76s), 201 regression tests passed (2.85s), 18 known nonfatal deprecation warnings each, final git status --short empty. Code e441e19 based on preceding fast-forward; no new local log in this transcript. Remote ac49bb2 was documentation-only. No independent execution. Ledger software gate PASS.
+
+Added phase4_journal.py and integrated optional journal into phase4_runner.py, sharing same MockLedger instance and SQLite transaction boundary per operation. Fixed 180-run schedule and supplied SHA256 experiment identifier pinned at initialization; claims commit before dispatch, outputs commit afterward, terminal failed/completed rows not retried, completed batches resume at next scheduled ID. Pending run blocks resume; failed/unresolved ledger requests block claims. Preserves all actual mock outputs, pending separately from completed/failed/unrun; no automatic recovery or concurrent execution. Mock-only; caller-supplied experiment pin not a cryptographic proof of protocol or data identity. Ledger and journal transactions separate, so crash leaves pending; ledger deletion/replacement and external traffic outside scope. Quota denial inside a claimed run remains failed, not successful abstention; future hosted preflight must avoid starting runs without sufficient headroom. 12 synthetic tests authored, runtime pending. Expected 12 targeted/213 full tests. No held-out inference, no new reference decisions.
+
+Next: clean fast-forward, source .venv/bin/activate, python -m pytest -q backend/tests/test_phase4_journal.py, python -m pytest -q backend/tests, git status --short. Stop on failure. Next priority protocol review/amendment and real-execution preflight/authorization, not more manual repetition or unrelated forecasting. Last reference status 60 machine checked, 12 recorded student approvals/48 pending, no independent review or freeze. No hosted calls or scientific results.
+
+Next chat: Continue https://github.com/Hansith04/indoor-environmental-ai; read AGENTS.md, README.md and all relevant docs, especially HANDOFF.md, PHASE4_EVALUATION.md, RESEARCH_PLAN.md, PROJECT_RULES.md, LITERATURE_AND_PROTOCOL.md, ARCHITECTURE.md and SCIENCE_REVIEW.md. Step 9.11A PASS at e441e19: 14 ledger tests, 201 regressions, clean tree. Step 9.11B durable mock schedule journal authored; activate .venv, verify 12 targeted/213 total. Next implement real-execution preflight and protocol authorization; no real held-out calls before approved reference review/amendment, frozen rubric and verified free account quotas. No paid services, fabricated results, replay regeneration or unnecessary forecasting.

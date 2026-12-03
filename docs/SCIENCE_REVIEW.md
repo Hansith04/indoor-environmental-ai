@@ -286,3 +286,8 @@ PASS for reported scoring-core runtime only. CONDITIONAL for offline workflow an
 ## Step 9.11A
 
 PASS for reported Step 9.10 software runtime. CONDITIONAL for persistent mock ledger pending tests; local rolling quota reservations do not certify free account access, actual tokens or billing. Proposed academic review amendment not approved; preserve human decisions. No model performance results.
+
+
+## 2026-12-03 — Step 9.11B
+
+PASS for reported ledger runtime (201 regression tests). CONDITIONAL for mock journal until runtime tests; pending/failed records are not successful scientific answers. Supplied journal pin is not yet frozen protocol verification. Reference review/amendment, scorer comparability, free quota and real execution remain pending. No scientific performance claims.

@@ -95,10 +95,10 @@ def upper_bounds():
     return dict(counts)
 
 
-def run_mock_experiment(limits, binding_for, handler_for, *, max_runs=180, clock=time.monotonic, ledger=None):
+def run_mock_experiment(limits, binding_for, handler_for, *, max_runs=180, clock=time.monotonic, ledger=None, journal=None):
     """Run the fixed schedule prefix only, using caller-supplied synthetic bindings
     and MockTransport handlers. Never read reference labels or provider credentials.
-    Return partial output on quota/provider stop; no resume or real dispatch.
+    Return partial output on quota/provider stop; optional durable mock resume.
     """
     if type(max_runs) is not int or not 1 <= max_runs <= len(schedule()):
         raise ValueError("Invalid run limit")
@@ -107,6 +107,13 @@ def run_mock_experiment(limits, binding_for, handler_for, *, max_runs=180, clock
         from backend.app.ai.phase4_ledger import MockLedger
         if not isinstance(ledger, MockLedger):
             raise ValueError("Mock ledger required")
+
+    start = 0
+    if journal is not None:
+        from backend.app.ai.phase4_journal import MockJournal
+        if not isinstance(journal, MockJournal) or journal.ledger is not ledger:
+            raise ValueError("Journal requires shared ledger instance")
+        start = journal.next_index()
 
     def dispatch(handler, req):
         if ledger is None:
@@ -124,15 +131,22 @@ def run_mock_experiment(limits, binding_for, handler_for, *, max_runs=180, clock
 
     rows = []
     questions = {q.id: q for q in registry()}
-    for identity in schedule()[:max_runs]:
+    for identity in schedule()[start:start+max_runs]:
         qid, condition, system = identity
         binding = binding_for(questions[qid], condition)
         handler = handler_for(identity)
+        run_index = journal.claim(identity) if journal is not None else None
         row = run_mock_case(qid, condition, system, binding,
                             lambda req: guard.request(lambda r: dispatch(handler, r), req))
+        if journal is not None:
+            journal.finish(run_index,row)
         rows.append(row)
         if guard.stop_reason:
             break
+    if journal is not None:
+        return journal.snapshot() | dict(session_attempted=len(rows),
+                session_mock_attempts=dict(guard.counts), groq_reservation=guard.reserved,
+                stop_reason=guard.stop_reason, ledger=ledger.summary())
     return dict(schedule=[list(k) for k in schedule()], outputs=rows,
                 planned=len(schedule()), attempted=len(rows), unrun=len(schedule())-len(rows),
                 mock_requests=dict(guard.counts), groq_reservation=guard.reserved,
