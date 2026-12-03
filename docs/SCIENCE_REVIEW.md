@@ -304,3 +304,7 @@ PASS for reported Step 9.12 software readiness only. CONDITIONAL for hosted impl
 ## 2026-12-03 — Step 9.13.4 acceptance
 
 PASS for user-reported synthetic hosted runner and regression gates (8/228 tests). CONDITIONAL for account-specific quotas, supervisor-approved review method and rubric, genuine independent review or full reference review, final protocol freeze, actual hosted execution and hosted scoring integration. 60 machine checks are not 60 independent approvals; no hosted requests or scientific results. Software test timing is not inference latency.
+
+## 2026-12-03 — Symmetric hosted scoring preparation
+
+CONDITIONAL: reported general supervisor support is not documented specific amendment approval. Explicit scorer judgments for A/B/C align with candidate rubric; hosted import synthetic runtime pending. Independent reference checks, quota limitation acceptance and freeze unresolved. No scientific results.

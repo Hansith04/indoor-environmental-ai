@@ -213,3 +213,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-03 — Recorded Step 9.12 reported PASS (7/220); authored Step 9.13 hosted quota runner and local freeze gate, 8 synthetic tests pending. No paid calls, reference edits or scientific results.
 
 2026-12-03 — Step 9.13.4 reported PASS at b045fb6 (8 targeted/228 regression, readiness-only preflight, blank authorization template created). Documentation only; no implementation, review, freeze or scientific result changes.
+
+2026-12-03 — Recorded reported general supervisor support; added frozen hosted scoring import and explicit primary judgment path, four synthetic tests pending. No protocol approval, inference or data changes.

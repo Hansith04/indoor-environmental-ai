@@ -81,7 +81,7 @@ def structured_judgment(label, output):
     return None
 
 
-def workflow(schedule, labels, outputs, judgments=()):
+def workflow(schedule, labels, outputs, judgments=(), *, allow_structured=True):
     planned = [tuple(k) for k in schedule]
     require(len(set(planned)) == len(planned), "Duplicate schedule")
     refs = index_unique(labels, lambda r: (r["question_id"], r["condition"]))
@@ -89,13 +89,16 @@ def workflow(schedule, labels, outputs, judgments=()):
     reviews = index_unique(judgments, key)
     require(set(refs) == {k[:2] for k in planned}, "Reference coverage mismatch")
     require(set(reviews) <= set(actual) <= set(planned), "Unexpected run or judgment")
+    if not allow_structured:
+        require(all(j.get("review_kind") in ("human", "ai_assisted") for j in reviews.values()),
+                "Primary scoring requires explicit human or AI-assisted judgments")
     from backend.app.ai.phase4_scoring import score_run
     pending, automatic = [], 0
     for identity in planned:
         out = actual.get(identity)
         label = refs[identity[:2]]
         if out is not None and out["execution_status"] == "completed" and identity not in reviews:
-            j = structured_judgment(label, out)
+            j = structured_judgment(label, out) if allow_structured else None
             if j is None:
                 pending.append(identity)
                 continue
