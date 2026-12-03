@@ -65,10 +65,9 @@ def make_candidate(audit, pins, keys, revision):
         recorded_student_decisions=decisions, credential_presence=keys,
         account_quota_verified=False, independent_review_verified=False,
         protocol_frozen=False, heldout_execution_authorized=False,
-        remaining_gates=["reference review or documented approved amendment",
-            "final rubric and symmetric primary scoring review",
-            "verified free account quotas and no paid usage",
-            "real runner implementation and acceptance"],
+        remaining_gates=["researcher authorization of audited pilot and symmetric rubric",
+            "free-only account confirmation, residual NVIDIA daily quota uncertainty accepted",
+            "runtime acceptance of amended gate and final protocol freeze"],
         hosted_requests=0, scientific_evaluation=False)
 
 

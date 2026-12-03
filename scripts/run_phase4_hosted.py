@@ -27,7 +27,7 @@ WORKSHEET = DIR/"phase4_reference_review.csv"
 REFERENCE = DIR/"phase4_reference_draft.json"
 CORPUS = ROOT/"knowledge_base/seed_guidelines.json"
 REPLAY = ROOT/"data/replay"/RUN
-SPOT = {"OL-N2","TU-N2","VN-C1","TU-M2","OL-G1","VN-X1"}
+REVIEW_METHOD = "researcher_authorized_audit"
 
 
 def read(path):
@@ -50,35 +50,40 @@ def require(ok,message):
         raise ValueError(message)
 
 
-def validate_approval(a, candidate, audit):
-    require(a["candidate_sha256"]==candidate["candidate_sha256"],"Candidate digest mismatch")
-    require(a["supervisor_approved"] is True and a["rubric_approved"] is True
-            and a["synthetic_tests_passed"] is True,"Approval or test acceptance missing")
-    for key in ("supervisor","approval_date","approval_evidence","operator","quota_evidence"):
-        require(isinstance(a[key],str) and bool(a[key].strip()),"Approval evidence missing")
-    require(date.fromisoformat(a["approval_date"])<=date.today(),"Future approval date")
+def validate_execution_authorization(a):
+    require(a["review_method"] == REVIEW_METHOD, "Use amended pilot review method")
+    require(a["researcher_authorized"] is True and a["rubric_accepted"] is True
+            and a["synthetic_tests_passed"] is True, "Researcher authorization or test acceptance missing")
+    require(a["independent_review_claimed"] is False
+            and a["nvidia_daily_allowance_unknown_accepted"] is True,
+            "Review or quota limitation not acknowledged")
     require(a["groq_free_only"] is True and a["nvidia_free_only"] is True
-            and a["no_paid_fallback"] is True,"Free-only account confirmation missing")
-    require(a["quota_verified_date"]==date.today().isoformat(),"Verify account quotas today")
-    require(a["review_method"] in ("all_labels","approved_spot_check"),"Unknown review method")
-    decisions = audit["recorded_student_decisions"]
-    if a["review_method"]=="all_labels":
-        require(decisions["approved"]==60,"Full review incomplete")
-    else:
-        require(isinstance(a["independent_reviewer"],str) and bool(a["independent_reviewer"].strip())
-                and a["independent_reviewer"].strip()!=a["operator"].strip()
-                and isinstance(a["spot_check_evidence"],str) and bool(a["spot_check_evidence"].strip())
-                and a["spot_check_scope_confirmed"] is True
-                and set(a["spot_checked_pairs"])==SPOT and a["spot_check_no_discrepancies"] is True,
-                "Independent spot-check evidence incomplete")
+            and a["no_paid_fallback"] is True, "Free-only account confirmation missing")
     return validate_limits(PersistentLimits(**a["limits"]))
 
 
+def validate_approval(a, candidate, audit):
+    require(a["candidate_sha256"] == candidate["candidate_sha256"], "Candidate digest mismatch")
+    limits = validate_execution_authorization(a)
+    for key in ("operator", "authorization_evidence", "quota_evidence"):
+        require(isinstance(a[key], str) and bool(a[key].strip()), "Authorization evidence missing")
+    require(date.fromisoformat(a["authorization_date"]) <= date.today(), "Future authorization date")
+    require(a["quota_verified_date"] == date.today().isoformat(), "Verify free account status today")
+    decisions = audit["recorded_student_decisions"]
+    require(audit["result"] == "PASS" and audit["labels_machine_checked"] == 60
+            and audit["worksheet_modified"] is False
+            and set(decisions) == {"approved", "pending", "needs_correction"}
+            and all(type(v) is int and v >= 0 for v in decisions.values())
+            and sum(decisions.values()) == 60 and decisions["needs_correction"] == 0,
+            "Reference audit incomplete or corrections unresolved")
+    return limits
+
+
 def template():
-    write_new(APPROVAL,dict(candidate_sha256="",supervisor_approved=False,rubric_approved=False,
-        synthetic_tests_passed=False,supervisor="",approval_date="",approval_evidence="",
-        operator="",review_method="",independent_reviewer="",spot_check_evidence="",
-        spot_check_scope_confirmed=False,spot_checked_pairs=[],spot_check_no_discrepancies=False,
+    write_new(APPROVAL,dict(candidate_sha256="",researcher_authorized=False,rubric_accepted=False,
+        synthetic_tests_passed=False,operator="",authorization_date="",authorization_evidence="",
+        review_method=REVIEW_METHOD,independent_review_claimed=False,
+        nvidia_daily_allowance_unknown_accepted=False,
         groq_free_only=False,nvidia_free_only=False,no_paid_fallback=False,quota_verified_date="",
         quota_evidence="",limits={k:0 for k in PersistentLimits.__dataclass_fields__}))
     print("Blank authorization template created; not authorization.")
@@ -117,9 +122,7 @@ def verify_frozen():
     pins = json.loads(raw,object_pairs_hook=unique_object)
     a = body["authorization"]
     # Freeze-time attestations are pinned; fresh per-batch confirmation is separate.
-    require(a["supervisor_approved"] is True and a["groq_free_only"] is True
-            and a["nvidia_free_only"] is True and a["no_paid_fallback"] is True,"Authorization missing")
-    limits = validate_limits(PersistentLimits(**a["limits"]))
+    limits = validate_execution_authorization(a)
     return record["experiment_pin"],limits,pins
 
 
