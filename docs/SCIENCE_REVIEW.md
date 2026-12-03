@@ -308,3 +308,7 @@ PASS for user-reported synthetic hosted runner and regression gates (8/228 tests
 ## 2026-12-03 — Symmetric hosted scoring preparation
 
 CONDITIONAL: reported general supervisor support is not documented specific amendment approval. Explicit scorer judgments for A/B/C align with candidate rubric; hosted import synthetic runtime pending. Independent reference checks, quota limitation acceptance and freeze unresolved. No scientific results.
+
+## 2026-12-03 — Step 9.15 acceptance
+
+PASS for reported synthetic hosted scoring software gate (4/232). CONDITIONAL for actual symmetric judgments, genuine reference review/amendment acceptance, quota uncertainty and final protocol freeze. No scientific outputs or new approvals.

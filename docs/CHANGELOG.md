@@ -215,3 +215,5 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 2026-12-03 — Step 9.13.4 reported PASS at b045fb6 (8 targeted/228 regression, readiness-only preflight, blank authorization template created). Documentation only; no implementation, review, freeze or scientific result changes.
 
 2026-12-03 — Recorded reported general supervisor support; added frozen hosted scoring import and explicit primary judgment path, four synthetic tests pending. No protocol approval, inference or data changes.
+
+2026-12-03 — Step 9.15 synthetic scoring acceptance reported PASS at 1895fef (4 targeted/232 regression). Documentation only; independent review, specific protocol authorization and freeze pending.
