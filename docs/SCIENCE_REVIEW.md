@@ -291,3 +291,8 @@ PASS for reported Step 9.10 software runtime. CONDITIONAL for persistent mock le
 ## 2026-12-03 — Step 9.11B
 
 PASS for reported ledger runtime (201 regression tests). CONDITIONAL for mock journal until runtime tests; pending/failed records are not successful scientific answers. Supplied journal pin is not yet frozen protocol verification. Reference review/amendment, scorer comparability, free quota and real execution remain pending. No scientific performance claims.
+
+
+## 2026-12-03 — Step 9.12
+
+PASS for reported journal runtime. CONDITIONAL for candidate protocol and preflight; spot-check amendment proposed only, primary consistent scorer judgments selected to avoid asymmetric automatic grading, account quotas not verified. No scientific inference or results. Seven new tests pending.

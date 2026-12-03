@@ -206,3 +206,6 @@ User-provided Codespaces transcript: clean tree before fast-forward 1213aee to f
 
 
 2026-12-03 — Recorded reported ledger runtime PASS (14 targeted/201 regressions); implemented durable mock execution journal and integration, 12 synthetic tests pending. No changes to reference/replay or real inference.
+
+
+2026-12-03 — Step 9.11B runtime PASS (12 targeted/213 full); added proposed pilot protocol and read-only candidate preflight, 7 tests pending. No approved amendment, freeze, hosted inference or scientific results.

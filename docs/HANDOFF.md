@@ -2,7 +2,7 @@
 
 Date: 2026-12-03 (Asia/Colombo)
 
-Current phase: Phase 4A Step 9.11A runtime PASS; Step 9.11B durable mock execution journal runtime pending; protocol freeze and held-out authorization pending
+Current phase: Phase 4A Step 9.11B runtime PASS; Step 9.12 proposed protocol and preflight runtime pending; real runner, review authorization and freeze pending
 
 ## Verified progress
 
@@ -521,3 +521,12 @@ Added phase4_journal.py and integrated optional journal into phase4_runner.py, s
 Next: clean fast-forward, source .venv/bin/activate, python -m pytest -q backend/tests/test_phase4_journal.py, python -m pytest -q backend/tests, git status --short. Stop on failure. Next priority protocol review/amendment and real-execution preflight/authorization, not more manual repetition or unrelated forecasting. Last reference status 60 machine checked, 12 recorded student approvals/48 pending, no independent review or freeze. No hosted calls or scientific results.
 
 Next chat: Continue https://github.com/Hansith04/indoor-environmental-ai; read AGENTS.md, README.md and all relevant docs, especially HANDOFF.md, PHASE4_EVALUATION.md, RESEARCH_PLAN.md, PROJECT_RULES.md, LITERATURE_AND_PROTOCOL.md, ARCHITECTURE.md and SCIENCE_REVIEW.md. Step 9.11A PASS at e441e19: 14 ledger tests, 201 regressions, clean tree. Step 9.11B durable mock schedule journal authored; activate .venv, verify 12 targeted/213 total. Next implement real-execution preflight and protocol authorization; no real held-out calls before approved reference review/amendment, frozen rubric and verified free account quotas. No paid services, fabricated results, replay regeneration or unnecessary forecasting.
+
+
+## 2026-12-03 — Step 9.11B runtime PASS; Step 9.12 protocol preflight
+
+User transcript: 12 journal tests passed in 1.12s; 213 full tests passed in 2.84s; 18 known nonfatal warnings each; clean status. Tested revision inferred 5197bcc from preceding step; remote confirmed at 5197bcc, no fresh local log. No independent run. Added docs/PHASE4_PROTOCOL_CANDIDATE.md, scripts/preflight_phase4.py and seven synthetic preflight tests. Proposal: 6 paired independent spot-check questions/12 labels covering categories and rooms, verify actual scope before approval; preserve original 12 student approvals and 48 pending, no automatic approvals. Primary scoring explicit consistent judgments across A/B/C; structured C automation supplementary only. Read-only preflight reuses existing batch audit once, computes candidate SHA256 over tracked implementation, corpus, reference, worksheet, preparation pin, schedule, model settings and code revision; checks key presence only, no network or frozen authorization. Candidate digest intentionally changes when implementation changes. Public Groq free plan 30 RPM/1000 RPD/8000 TPM/200000 TPD and NVIDIA Free Endpoint rechecked 2026-12-03, actual accounts unverified. 7 tests authored, expected 220 full regression, not executed.
+
+Next: clean fast-forward, activate .venv; python -m pytest -q backend/tests/test_phase4_preflight.py; python -m pytest -q backend/tests; python scripts/preflight_phase4.py; git status --short. Share aggregate only. In parallel ask supervisor about proposed reference amendment and verify actual free-tier quotas in dashboards (no keys or private IDs). No hosted inference until genuine approval, final protocol freeze and real runner acceptance.
+
+Next chat: Continue https://github.com/Hansith04/indoor-environmental-ai; read AGENTS.md, README.md and docs including HANDOFF.md, PHASE4_PROTOCOL_CANDIDATE.md, PHASE4_EVALUATION.md, RESEARCH_PLAN.md, PROJECT_RULES.md, LITERATURE_AND_PROTOCOL.md, ARCHITECTURE.md, SCIENCE_REVIEW.md. Step 9.11B PASS: 12 journal tests/213 regression, clean tree, inferred tested 5197bcc. Step 9.12 candidate protocol and read-only preflight authored. Verify 7 new/220 total tests and preflight aggregate, obtain actual free quota and supervisor reference amendment decision. Implement actual quota-controlled runner and finalize protocol pin before held-out inference. No paid services, fabricated approval/results, repeated manual review or forecasting.
