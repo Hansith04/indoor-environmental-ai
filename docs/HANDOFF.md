@@ -655,3 +655,8 @@ User screenshots confirm Windows clone in D:\NIBM\HNDDS\THE FINAL\indoor-environ
 ## 2026-12-05 — Step 10.3.1–10.3.2 USB enumeration PASS
 
 User Windows screenshot reports before bare ESP32 connection one port COM6 (Samsung Mobile USB Modem), after connection COM3 Silicon Labs CP210x USB to UART Bridge (VID:PID 10C4:EA60) and unchanged COM6. USB data path and driver enumeration demonstrated; ESP32 MCU variant, firmware upload, serial payload, sensor pins and physical measurement functionality remain unverified. Do not record phone serial identifier. Next Step 10.3.3: open existing Arduino IDE, check Tools > Board and Tools > Port (COM3), verify actual module/board markings (photos or transcribed labels) before selecting board or wiring; no sensors attached yet. Confirm ESP32 board package availability. No firmware compilation or upload claimed. Local prototype branch 0a88007 with five synthetic tests passed; frozen experiment remains 38/180 last reported, no pull/refreeze. No new hosted requests or scientific scores. Parallel experiment resumption available subject to actual rolling quota/free-tier confirmation.
+
+
+## 2026-12-05 — Step 10.3.3(B) IDE package check
+
+User screenshot confirms Arduino IDE 2.3.11, esp32 board package installed (package version not shown), existing selection ESP32 Dev Module, configured flash 4 MB (not measured), stale COM11 not connected. Next select COM3, previously enumerated CP210x, and confirm physical module markings before board-specific compilation/upload or wiring. No firmware changes/upload or real measurements. Frozen experiment unchanged (38/180 last reported). Local hardware branch remains 0a88007.
