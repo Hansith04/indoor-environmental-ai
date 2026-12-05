@@ -660,3 +660,8 @@ User Windows screenshot reports before bare ESP32 connection one port COM6 (Sams
 ## 2026-12-05 — Step 10.3.3(B) IDE package check
 
 User screenshot confirms Arduino IDE 2.3.11, esp32 board package installed (package version not shown), existing selection ESP32 Dev Module, configured flash 4 MB (not measured), stale COM11 not connected. Next select COM3, previously enumerated CP210x, and confirm physical module markings before board-specific compilation/upload or wiring. No firmware changes/upload or real measurements. Frozen experiment unchanged (38/180 last reported). Local hardware branch remains 0a88007.
+
+
+## 2026-12-05 — Step 10.3.4 board photo inspection
+
+User photo shows shield ESP-32 / WiFi+BT SoC Inside, generic classic ESP32-style development board, D4, D21, D22 labels visible and powered indicator lit. Exact module/MCU revision and flash capacity remain unverified; generic ESP32 Dev Module is a reasonable provisional selection, not proof of chip identity. Confirm COM3 selected, save previous sketch, create separate bare-board serial smoke test (115200 baud, no sensor libraries or pins), verify/compile then upload only if previous firmware may be replaced; verify serial output and upload-reported chip details. Do not wire sensors before separate module pin/voltage checks; disconnect USB before wiring. No physical measurements or successful firmware upload yet. Local prototype branch 0a88007; five synthetic tests passed, frozen experiment last reported 38/180. No changes to frozen code or hosted calls.
