@@ -1,4 +1,5 @@
 import sqlite3
+from contextlib import closing
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,7 +9,7 @@ class TestDashboard(unittest.TestCase):
     def test_snapshot(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "bench.sqlite"
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db, db:
                 db.execute("CREATE TABLE observations (room,device,source,kind,run,metric,unit,observed_at,value,quality)")
                 db.execute("INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?)", ("<bench>","device","usb_serial_host_receipt","live","fixture","temperature","degC","2026-12-06T00:00:00+00:00",30.1,"valid"))
             stream, grouped = read_capture(path)
@@ -22,7 +23,7 @@ class TestDashboard(unittest.TestCase):
     def test_reject_replay(self):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "replay.sqlite"
-            with sqlite3.connect(path) as db:
+            with closing(sqlite3.connect(path)) as db, db:
                 db.execute("CREATE TABLE observations (room,device,source,kind,run,metric,unit,observed_at,value,quality)")
                 db.execute("INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?)", ("bench","device","historical","replay","fixture","temperature","degC","2026-12-06T00:00:00+00:00",30.1,"valid"))
             with self.assertRaises(ValueError):

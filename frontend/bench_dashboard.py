@@ -1,6 +1,7 @@
 """Offline, read-only dashboard for one explicitly selected physical bench capture."""
 import argparse
 from collections import defaultdict
+from contextlib import closing
 from datetime import datetime, timezone
 from html import escape
 from pathlib import Path
@@ -15,7 +16,7 @@ def read_capture(path):
     path = Path(path).resolve(strict=True)
     if not path.is_file():
         raise ValueError("Capture file required")
-    with sqlite3.connect(path.as_uri() + "?mode=ro", uri=True) as db:
+    with closing(sqlite3.connect(path.as_uri() + "?mode=ro", uri=True)) as db:
         if db.execute("PRAGMA integrity_check").fetchall() != [("ok",)]:
             raise ValueError("Database integrity check failed")
         rows = db.execute("""SELECT room,device,source,kind,run,metric,unit,
