@@ -37,7 +37,7 @@ def read_capture(path):
         grouped[metric].append((stamp, value, quality))
     return stream, grouped
 
-def render(stream, grouped):
+def render(stream, grouped, evidence_panel=""):
     h = lambda s: escape(str(s))
     sections = []
     for key, (label, unit, _) in METRICS.items():
@@ -63,7 +63,7 @@ def render(stream, grouped):
     <div class="grid">{''.join(sections)}</div>
     <div class="note"><h2>Unavailable sensor measurements</h2><p>CO₂, PM2.5, PM10 and noise: not measured in this capture. No estimates or substitutions.</p>
     <p>Measurements are sensor-reported and uncalibrated. Timestamps are host receipt times. Summary statistics describe only the selected capture, not guideline averaging windows or room-wide exposure.</p>
-    <p>Agentic RAG and threshold alerts are not connected to this dashboard yet.</p></div></html>"""
+    <p>Hosted Agentic RAG and threshold alerts are not connected to this dashboard yet.</p></div>{evidence_panel}</html>"""
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
